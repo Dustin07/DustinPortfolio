@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-04 — Put the lab photograph and portrait on the homepage
+
+- The hero now uses the supplied welding photograph and shows the original portrait at a larger size. The first screen has a single photo backdrop at desktop widths and an uncrowded image below the copy on phones.
+- Moved the labeled CAD-based illustration into The WAAM Cell on the research case; retained the full-size image and its credits. Identified and linked PCC Structurals as the award issuer.
+- Files: index.html, editorial.css, projects/waam-thermal-planning.html, the optimized lab photograph, tests/engineering.test.cjs, and this record. The research email and original portrait file are unchanged.
+
 ## 2026-12-04 — Lead with a WAAM cell illustration and current research
 
 - Opened the homepage with current Michigan research and a labeled cell illustration. The render uses the supplied fixture geometry, a representative KUKA arc-welding arm, and a modeled Fronius TPS 500i enclosure.

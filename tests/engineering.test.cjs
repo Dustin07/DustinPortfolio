@@ -51,9 +51,13 @@ test('the homepage leads with the WAAM cell, preserves the portrait and links th
   assert.match(hero,/Same part\.<br>Different print order\./);
   assert.match(hero,/href="#research"/);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
-  assert.match(hero,/waam-cell-illustration\.webp/);
-  assert.match(hero,/<figcaption>WAAM cell illustration · modeled from the fixture CAD<\/figcaption>/);
-  assert.doesNotMatch(hero,/waam-cell-preview\.png/);
+  assert.match(hero,/waam-cell-in-operation\.webp/);
+  assert.match(hero,/<figcaption>WAAM cell in operation<\/figcaption>/);
+  assert.doesNotMatch(hero,/waam-cell-illustration\.webp/);
+  const research=read('projects/waam-thermal-planning.html');
+  assert.match(research,/waam-cell-illustration\.webp/);
+  assert.match(research,/representative models, not a recreation of the exact cell/);
+  assert.match(home,/class="award-issuer"><a href="https:\/\/www\.pccstructurals\.com\/">PCC Structurals<\/a>/);
   const feature=home.match(/<section class="shell editorial-feature"[\s\S]*?<\/section>/)[0];
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
   assert.ok(home.indexOf('id="research"')<home.indexOf(feature));
