@@ -48,11 +48,12 @@ test('current WAAM research has a spotlight and leads the library',()=>{
 });
 test('the homepage leads with NASA and Michigan, and keeps the portrait visible',()=>{
   const hero=home.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-  assert.match(hero,/At NASA, I built a system to monitor metal deposition as it happened\. At Michigan, I use simulations/);
+  assert.match(hero,/At NASA Marshall, I built a system that watched a metal print with multiple cameras and used LEDs to give the operator feedback\. At Michigan,/);
   assert.match(hero,/class="hero-portrait"><img src="images\/dustin-leung-headshot\.jpg"/);
   const feature=home.match(/<section class="shell editorial-feature"[\s\S]*?<\/section>/)[0];
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
-  assert.match(feature,/<figcaption>.*?Camera sensing.*?GPU inference.*?Operator feedback/);
+  assert.match(feature,/each could run at its own rate/);
+  assert.doesNotMatch(feature,/<svg|<img|editorial-diagram/);
   assert.ok(home.indexOf(feature)<home.indexOf('id="research"'));
   assert.ok(home.indexOf('id="research"')<home.indexOf('id="more-work"'));
 });

@@ -6,35 +6,27 @@
  .portfolio-home .brand b {background:var(--ink);color:#fff;border:0;border-radius:3px}
  .portfolio-home h1,.portfolio-home h2,.portfolio-home h3 {color:var(--ink)}
  .portfolio-home .hero {justify-content:space-between;align-items:center;grid-template-columns:minmax(0,1fr) 236px;gap:clamp(36px,8vw,112px);padding:clamp(40px,6vw,78px) 0 clamp(28px,4vw,48px)}
- .portfolio-home .hero h1 {font-size:clamp(3.35rem,7.4vw,6.25rem);letter-spacing:-.065em;line-height:1.02;margin-bottom:.18em}
- .portfolio-home .hero .profession {color:var(--editorial-red);font-size:.88rem;line-height:1.55;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin:0 0 18px}
+ .portfolio-home .hero h1 {font-size:clamp(2.95rem,5.4vw,4.65rem);letter-spacing:-.049em;line-height:1.02;margin-bottom:.18em}
+ .portfolio-home .hero .profession {color:var(--editorial-red);font-size:1rem;line-height:1.55;letter-spacing:normal;text-transform:none;font-weight:650;margin:0 0 18px}
  .portfolio-home .hero .intro {max-width:49ch;font-size:clamp(1.03rem,1.4vw,1.21rem);line-height:1.68;color:var(--muted);margin:0 0 15px}
  .portfolio-home .hero-portrait {width:100%;border:0;border-radius:2px}
  .portfolio-home .hero .actions {gap:0 22px;margin:0}
  .portfolio-home .actions>a {font-size:.87rem;font-weight:650;white-space:normal;background:transparent;box-shadow:none}
  .portfolio-home .editorial-link {color:var(--editorial-red);font-weight:700;text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px}
  .portfolio-home .editorial-link:hover {text-decoration-thickness:2px}
- .portfolio-home .credibility {margin:0;padding:16px 0;min-height:0;border:0;border-top:1px solid var(--editorial-line);background:none;box-shadow:none}
- .portfolio-home .credibility-list {justify-content:flex-start;gap:8px 22px;flex-wrap:wrap}
- .portfolio-home .credibility-label,.portfolio-home .credibility-list {font-size:.81rem}
  .portfolio-home .editorial-feature,.portfolio-home .current-research {
    border-top:1px solid var(--editorial-line);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
    align-items:center;column-gap:clamp(32px,7vw,94px);row-gap:22px;padding-block:clamp(36px,6vw,76px)
  }
  .portfolio-home .editorial-kicker,.portfolio-home .current-research .editorial-kicker {
-   margin:0 0 .85rem;color:var(--editorial-red);font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;line-height:1.5
+   margin:0 0 .85rem;color:var(--editorial-red);font-size:.875rem;text-transform:none;letter-spacing:normal;font-weight:650;line-height:1.5
  }
- .portfolio-home .editorial-kicker span {font-family:ui-monospace,Consolas,monospace;font-weight:600;margin-right:.3em}
+ .portfolio-home .editorial-feature {display:block;padding-block:clamp(28px,4vw,50px)}
  .portfolio-home .editorial-copy h2,.portfolio-home .current-research h2 {
    font-size:clamp(1.9rem,4.1vw,3.35rem);line-height:1.09;letter-spacing:-.042em;max-width:19ch;margin:0 0 .32em;text-wrap:balance
  }
- .portfolio-home .editorial-copy p:not(.editorial-kicker) {color:var(--muted);max-width:48ch;margin:0 0 9px}
+ .portfolio-home .editorial-copy p:not(.editorial-kicker) {color:var(--muted);max-width:61ch;margin:0 0 9px}
  .portfolio-home .editorial-copy>a {display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
- .portfolio-home .editorial-diagram {min-width:0;margin:0}
- .portfolio-home .editorial-schematic {border-block:1px solid var(--editorial-line);background:#f4f7fa}
- .portfolio-home .editorial-schematic svg {display:block;width:100%;height:auto;max-height:210px;stroke:#40586f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
- .portfolio-home .editorial-schematic .preview-accent {stroke:var(--editorial-red);fill:var(--editorial-red)}
- .portfolio-home .editorial-diagram figcaption {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;margin:8px 0 0;font-size:.73rem;line-height:1.35;color:var(--muted)}
  .portfolio-home .current-research-figure .waam-photo-window {border:0;border-radius:2px;box-shadow:none}
  .portfolio-home .editorial-more {border-top:1px solid var(--editorial-line);border-bottom:0;padding-block:clamp(36px,5vw,60px)}
  .portfolio-home .editorial-more .section-heading {margin-bottom:18px}
@@ -74,6 +66,4 @@
  .portfolio-home .hero {display:flex;align-items:flex-start;flex-direction:column;gap:20px;padding-top:30px}
  .portfolio-home .hero-portrait {width:144px;order:-1}
  .portfolio-home .hero h1 {font-size:clamp(2.6rem,12vw,3.9rem)}
- .portfolio-home .credibility {flex-direction:column;gap:4px}
- .portfolio-home .credibility-label {margin:0}
 }

@@ -38,6 +38,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Files: index.html, editorial.css, tools/version_assets.py, homepage regression tests, and this record.
 - Deployment gate: preview only; main and the public site are unchanged.
 
+## 2026-12-04 — Make the homepage about the engineering, not the template
+
+- Kept the original headshot, familiar navigation, project index, and static palette. Reduced the oversized name and removed ornamental chapter numbers, the repeated employer strip, and the homepage-only NASA diagram. The NASA case study remains intact; it has no cleared project photo to reuse.
+- Rewrote the introduction, NASA feature, Michigan research, and About copy around documented work. Kept the research validation note and documented result boundaries.
+- Files: index.html, editorial.css, tests/engineering.test.cjs, and this record. Deployment gate: verify the public copy and stylesheet through GitHub Pages.
+
 ## Completed capability map
 
 These behaviors already exist. Improve a verified defect in them; do not recreate them as new features.
