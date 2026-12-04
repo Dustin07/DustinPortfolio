@@ -171,11 +171,10 @@ test('single results and unrelated cases retain ordinary project navigation',()=
 test('saved selections reject external and malformed project paths',()=>{for(const href of ['https://example.invalid/steal.html','javascript:alert(1)','../index.html','projects/../index.html','projects/ergonomic-tools.html?q=redirect']){const saved={...selectedBoeing,matches:[selectedBoeing.matches[0],{href,title:'Invalid'}]};assert.equal(caseNavigationFixture(saved).next.attrs['aria-label'],'Next Project: Other Project');}});
 test('duplicate saved entries cannot turn Next into the same case',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],selectedBoeing.matches[0]]});assert.equal(f.next.attrs['aria-label'],'Next Project: Other Project');});
 test('saved labels are bounded and inserted as plain text',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],{href:'projects/ergonomic-tools.html',title:'<b>'+ 'x'.repeat(200)+'</b>'}]});assert.equal(f.next.textContent.length,'Next Result: '.length+160+' →'.length);assert.ok(f.next.textContent.startsWith('Next Result: <b>'));assert.equal(f.next.innerHTML,undefined);});
-test('selected work features research, production design, and experimental evidence',()=>{
-  const featured=home.match(/<div class="featured-grid"[^>]*>([\s\S]*?)<\/div>\s*<details class="project-library"/)[1];
-  assert.equal((featured.match(/class="featured-card"/g)||[]).length,3);
-  assert.doesNotMatch(featured,/projects\/waam-thermal-planning\.html/);
-  for(const page of ['protective-covers','nasa-manufacturing','rocket-structures']) assert.ok(featured.includes('projects/'+page+'.html'));
+test('the homepage separates the primary case, research, and project index',()=>{
+  const rows=home.match(/<ul class="editorial-index">([\s\S]*?)<\/ul>/)[1];
+  assert.deepEqual([...rows.matchAll(/class="editorial-row" href="([^"]+)"/g)].map(match=>match[1]),['projects/protective-covers.html','projects/rocket-structures.html']);
+  assert.equal((home.match(/class="shell editorial-feature"/g)||[]).length,1);
   assert.match(home,/<details class="project-library" id="project-library"><summary>Browse All 13 Projects/);
 });
 test('full degree details appear once, in the timeline',()=>{

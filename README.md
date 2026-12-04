@@ -8,6 +8,7 @@ Project memory: read [CHANGELOG.md](CHANGELOG.md) for completed improvements, re
 
 - `index.html`: introduction, Michigan research spotlight, project library, experience timeline, education, capabilities, and contact.
 - `projects/`: case studies with contribution, decision, outcome, and evidence summaries.
+- `editorial.css`: homepage-only palette, feature schematic, and project-row layout; project-page reading styles are unchanged.
 - `styles.css`: responsive visual system, restrained surfaces, reading panels, and accessibility fallbacks.
 - `ambient.js`: site-wide motion preferences on a static neutral background. The tab-local pause control covers explanatory animations, smooth scrolling, and hover movement; system reduced motion takes priority. No decorative waves or scroll-linked background work is rendered.
 - `portfolio.js`: searchable project library, shareable filters, tab-local return preferences, compact phone navigation, active sections, and case-study print controls. No data is sent to an analytics service.

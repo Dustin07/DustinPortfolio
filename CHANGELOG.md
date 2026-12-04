@@ -31,6 +31,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Files: index.html, styles.css and its version references, README.md, tests/engineering.test.cjs, and this record.
 - Deployment gate: this is a preview-branch change. Production is unchanged.
 
+## 2026-12-04 — Preview a flatter portfolio homepage
+
+- Kept the NASA-first narrative and original portrait. One wide NASA feature now pairs the case with its monitoring schematic, followed by Michigan research and a simple Boeing and Oregon State project index. The complete searchable project library remains available.
+- Replaced the cool-gray homepage and filled hero controls with white, navy type, and a muted red for prominent links and section labels. Replaced broad boxes with rules and spacing. Case-study surfaces, page fade, and motion preferences are unchanged.
+- Files: index.html, editorial.css, tools/version_assets.py, homepage regression tests, and this record.
+- Deployment gate: preview only; main and the public site are unchanged.
+
 ## Completed capability map
 
 These behaviors already exist. Improve a verified defect in them; do not recreate them as new features.
