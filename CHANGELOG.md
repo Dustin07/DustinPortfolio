@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-04 — Lead with NASA monitoring and Michigan research
+
+- The homepage now opens with the NASA metal deposition monitoring system and connects it to current Michigan research. NASA leads Selected Projects, Boeing remains as production evidence, and the existing portrait stays in the hero.
+- Kept the cool neutral background and flat navigation from the first pass. A solid blue tint distinguishes the NASA schematic, without a background gradient. A 140 ms native content crossfade replaces the 180 ms transition, with no fade on the navigation bar. The page pause and system reduced-motion settings still apply.
+- Files: index.html, styles.css and its version references, README.md, tests/engineering.test.cjs, and this record.
+- Deployment gate: this is a preview-branch change. Production is unchanged.
+
 ## Completed capability map
 
 These behaviors already exist. Improve a verified defect in them; do not recreate them as new features.
@@ -40,7 +47,7 @@ These behaviors already exist. Improve a verified defect in them; do not recreat
 | Tables and hierarchy | Wide tables keep their data, expose horizontal scrolling only when needed, have scoped headers/captions and distinct region labels. Aircraft team sub-analyses retain their nested heading hierarchy. | portfolio.js, styles.css, case HTML; site/engineering checks |
 | Documents | Project PDFs use readable document rows with format, rounded transfer size, and new-tab cues. Size labels are checked against the source files. | case HTML; tests/documents.test.cjs |
 | Technical figures | Existing raster/SVG figures open in one native modal. Fit/actual-size modes, keyboard panning, Tab containment, Escape/backdrop dismissal, original dimensions, captions, detailed vector alternatives, and return focus are implemented. The enlargement cue sits below the data. A stable scrollbar gutter prevents sideways page movement. | figures.js, styles.css; tests/figures.test.cjs |
-| Motion | One-time entrances never hide content pending JavaScript. Filtering remains immediate. Native same-origin page changes use a brief 180ms transition with a stable header. Direct fragment links settle immediately; interactive same-page links scroll smoothly. History restores the latest page-motion preference. | ambient.js, motion.js, styles.css; motion tests |
+| Motion | One-time entrances never hide content pending JavaScript. Filtering remains immediate. Native same-origin page changes use a brief 140ms transition with a non-fading header. Direct fragment links settle immediately; interactive same-page links scroll smoothly. History restores the latest page-motion preference. | ambient.js, motion.js, styles.css; motion tests |
 | Process summaries | NASA, protective-cover, and reverse-engineering workflows have optional step highlights. Ergonomic-tool, gating, and die-design workflows are static summaries grounded in the published descriptions. | workflow.js and case HTML |
 | Technical illustrations | A labeled dogbone tensile sequence, six-stage putter sequence with original CAM references, and three-variant carabiner comparison explain the documented work. They retain static inspection, source qualifiers, local/page/system pause behavior, and offscreen/hidden-tab limits. | tensile.js, putter.js, carabiner.js and their tests |
 | Performance and reliability | Images reserve their dimensions, load lazily, and request async decoding. Unused legacy component rules were removed. Content-hash asset versions prevent stale CSS/JS. The 404 page, canonical metadata, sitemap, branded sharing image, curated related work, and project-specific email contexts already exist. | tools/version_assets.py, tools/build_related.cjs, tests/, .github/workflows/validate.yml |

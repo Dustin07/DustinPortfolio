@@ -1139,7 +1139,9 @@ h1,h2,h3 {overflow-wrap:anywhere}
 @media screen and (prefers-reduced-motion:no-preference) {
  @view-transition {navigation:auto}
  .topbar {view-transition-name:site-navigation}
- ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation-duration:180ms;animation-timing-function:var(--ease-control)}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation-duration:140ms;animation-timing-function:var(--ease-control)}
+ ::view-transition-old(site-navigation) {display:none}
+ ::view-transition-group(site-navigation),::view-transition-new(site-navigation) {animation:none}
 }
 html.motion-disabled::view-transition-group(*),
 html.motion-disabled::view-transition-old(*),
@@ -1261,6 +1263,8 @@ html.motion-disabled::view-transition-new(*) {animation:none!important}
  .hero-proof {margin:16px 0 0;font-size:.9rem;line-height:1.55}
  .hero-proof a {color:var(--blue);font-weight:650;text-underline-offset:4px}
  .featured-card {border-radius:8px}
+ .featured-card[href="projects/nasa-manufacturing.html"] .featured-visual {background:#e6eef6;color:#223b55}
+ .featured-card[href="projects/nasa-manufacturing.html"] .featured-visual svg {stroke:#395c7e}
  .featured-card:hover,.featured-card:focus-visible {box-shadow:none}
  .featured-card:hover,.featured-card:hover .featured-visual svg,.featured-card:hover .featured-action>span:last-child {transform:none}
  .featured-card.motion-enter,.featured-card .preview-trace {animation:none}
@@ -1269,4 +1273,5 @@ html.motion-disabled::view-transition-new(*) {animation:none!important}
 @media screen and (max-width:760px) and (forced-colors:none) {
  .hero {padding-top:32px}
  .topbar .navlinks a {text-underline-offset:3px}
+ .hero .intro {text-wrap:pretty}
 }

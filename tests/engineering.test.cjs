@@ -45,7 +45,13 @@ test('current WAAM research has a spotlight and leads the library',()=>{
   assert.equal(cards[0].target,'projects/waam-thermal-planning.html');
   const spotlight=home.match(/<section class="current-research shell"[\s\S]*?<\/section>/)[0];
   assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
-  assert.equal(home.match(/<a class="featured-card" href="([^"]+)"/)[1],'projects/protective-covers.html');
+});
+test('the homepage leads with NASA and Michigan, and keeps the portrait visible',()=>{
+  const hero=home.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
+  assert.match(hero,/At NASA, I built a system to monitor metal deposition as it happened\. At Michigan, I use simulations/);
+  assert.match(hero,/class="hero-proof"><a href="projects\/nasa-manufacturing\.html"/);
+  assert.match(hero,/class="hero-portrait"><img src="images\/dustin-leung-headshot\.jpg"/);
+  assert.deepEqual([...home.matchAll(/<a class="featured-card" href="([^"]+)"/g)].map(match=>match[1]),['projects/nasa-manufacturing.html','projects/protective-covers.html','projects/rocket-structures.html']);
 });
 
 test('NASA monitoring and documentation retain distinct implementation scopes',()=>{
