@@ -964,7 +964,7 @@ html.figure-viewer-open .ambient-field * {animation-play-state:paused!important}
 @media print {.motion-enter{animation:none!important;transform:none!important;opacity:1!important}}
 
 /* Lightweight project previews use only documented workflows and a labeled schematic. */
-.featured-visual {order:-1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1.8;background:linear-gradient(150deg,#f1f5f8,#fafbfc);border-radius:12px;overflow:hidden;margin:-12px -12px 4px;color:#425568}
+.featured-visual {order:-1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1.8;background:#f1f4f7;border-radius:6px;overflow:hidden;margin:-12px -12px 4px;color:#425568}
 .featured-visual svg {display:block;width:100%;height:auto;max-height:156px;stroke:#60788d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease-settle)}
 .featured-visual svg rect,.featured-visual svg circle {fill:#fafcfd}
 .featured-visual .preview-accent {stroke:#00274c;fill:#00274c}
@@ -1041,7 +1041,7 @@ html.motion-disabled .related-card:hover .related-action>span:last-child {transf
 
 /* Static neutral ground gives text and engineering evidence a clean surface. */
 @media screen and (forced-colors:none) {
- body,.ambient-field {background:#f7f6f2}
+ body,.ambient-field {background:#f8f9fa}
  .ambient-field {opacity:1}
  .projects,.about {background:#fff;border-top:1px solid #e5e9ed;border-bottom:1px solid #e5e9ed}
  .timeline-heading {width:100%;max-width:none}
@@ -1247,4 +1247,26 @@ html.motion-disabled::view-transition-new(*) {animation:none!important}
 @media screen and (max-width:760px) and (max-height:360px) {
  html:not(:has(.nav-enhanced)) {--nav-clearance:16px;--case-toc-clearance:0px}
  .topbar:not(:has(.nav-enhanced)) {position:static}
+}
+
+/* Flat navigation and a quieter opening put project evidence first. */
+@media screen and (forced-colors:none) {
+ .topbar {top:0;width:100%;margin:0;background:#f8f9fa;border:0;border-bottom:1px solid #dce4eb;border-radius:0;box-shadow:none}
+ .navlinks a {border-radius:4px}
+ .navlinks a:hover {background:transparent;text-decoration:underline;text-underline-offset:4px}
+ .navlinks a[aria-current="location"] {background:transparent;box-shadow:inset 0 -2px 0 var(--blue)}
+ .hero {padding-top:clamp(40px,5.2vw,78px)}
+ .hero-portrait {border-radius:8px}
+ .hero .intro {max-width:48ch}
+ .hero-proof {margin:16px 0 0;font-size:.9rem;line-height:1.55}
+ .hero-proof a {color:var(--blue);font-weight:650;text-underline-offset:4px}
+ .featured-card {border-radius:8px}
+ .featured-card:hover,.featured-card:focus-visible {box-shadow:none}
+ .featured-card:hover,.featured-card:hover .featured-visual svg,.featured-card:hover .featured-action>span:last-child {transform:none}
+ .featured-card.motion-enter,.featured-card .preview-trace {animation:none}
+}
+.featured-photo img {width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+@media screen and (max-width:760px) and (forced-colors:none) {
+ .hero {padding-top:32px}
+ .topbar .navlinks a {text-underline-offset:3px}
 }

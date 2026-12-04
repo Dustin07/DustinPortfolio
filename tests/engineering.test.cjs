@@ -41,9 +41,11 @@ test('every case appears exactly once in the library',()=>{
 });
 test('project numbers are sequential',()=>cards.forEach((card,index)=>assert.equal(card.html.match(/class="number">(\d+)/)[1],String(index+1).padStart(2,'0'))));
 
-test('current WAAM research leads the library and featured projects',()=>{
+test('current WAAM research has a spotlight and leads the library',()=>{
   assert.equal(cards[0].target,'projects/waam-thermal-planning.html');
-  assert.equal(home.match(/<a class="featured-card" href="([^"]+)"/)[1],cards[0].target);
+  const spotlight=home.match(/<section class="current-research shell"[\s\S]*?<\/section>/)[0];
+  assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
+  assert.equal(home.match(/<a class="featured-card" href="([^"]+)"/)[1],'projects/protective-covers.html');
 });
 
 test('NASA monitoring and documentation retain distinct implementation scopes',()=>{

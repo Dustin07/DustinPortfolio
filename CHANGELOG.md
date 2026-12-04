@@ -734,3 +734,11 @@ Dates below use the commit's UTC author timestamp. This index records 183 commit
 - Previous fallback update verified: a2b51038c5c7b8c73fdf1c5ea04d8e858dfb05c5 passed Portfolio Checks and Pages. Live short-screen review confirmed enhanced navigation remained sticky and its expanded menu was bounded; the script-free local view and temporary-fixture removal were verified. This supersedes its pending gate above.
 - Files: projects/gating-optimization.html, projects/die-design.html, README.md, and this record. Deployment gate: required checks, Pages, and live overview verification remain required.
 - Required local checks passed: 25 engineering checks, 15 original-document integrity checks and 13 size cues, 17 social checks, 16-page/527-reference/19-image site checks, generated related work, and 85 asset references.
+
+## 2026-12-03 — Put project evidence before portfolio styling
+
+- Superseded the selected warm off-white screen canvas with a neutral `#F8F9FA` test direction. Replaced the rounded floating header with a flat sticky header and a single divider. The existing palette accents, compact navigation, reduced motion and static-background constraints remain in place.
+- Replaced the homepage slogan with a short first-person introduction and linked the already-published Boeing production outcome beside the primary actions. Kept the WAAM spotlight and first library position; the three featured cases now cover Boeing production tooling, NASA monitoring, and Oregon State material testing.
+- Reused the published Instron test photo, flattened the project-preview surfaces, and disabled decorative entrance and hover movement on featured cards. Kept project and figure interactions, layout-aware navigation, original documents and case-study content unchanged.
+- Files: `index.html`, `styles.css`, regenerated stylesheet references across the site, the featured-work tests, and this record.
+- Verification: all 15 JavaScript suites, 16 pages / 529 references / 20 images, 11 asset tests, 85 asset references, 26 related-work links, and 13 project email contexts passed. The remote browser could not open the local preview. This branch has not been merged or deployed; desktop and phone visual review remain a deployment gate.
