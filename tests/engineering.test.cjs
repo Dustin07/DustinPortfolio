@@ -46,16 +46,18 @@ test('current WAAM research has a spotlight and leads the library',()=>{
   const spotlight=home.match(/<section class="current-research shell"[\s\S]*?<\/section>/)[0];
   assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
 });
-test('the homepage leads with NASA and Michigan, and keeps the portrait visible',()=>{
-  const hero=home.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-  assert.match(hero,/At NASA Marshall, I built a system that watched a metal print with multiple cameras and used LEDs to give the operator feedback\. At Michigan,/);
-  assert.match(hero,/class="hero-portrait"><img src="images\/dustin-leung-headshot\.jpg"/);
+test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
+  const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
+  assert.match(hero,/Same part\.<br>Different print order\./);
+  assert.match(hero,/href="#research"/);
+  assert.match(hero,/dustin-leung-headshot\.jpg/);
+  assert.match(hero,/waam-cell-illustration\.webp/);
+  assert.match(hero,/<figcaption>WAAM cell illustration · modeled from the fixture CAD<\/figcaption>/);
+  assert.doesNotMatch(hero,/waam-cell-preview\.png/);
   const feature=home.match(/<section class="shell editorial-feature"[\s\S]*?<\/section>/)[0];
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
-  assert.match(feature,/each could run at its own rate/);
-  assert.doesNotMatch(feature,/<svg|<img|editorial-diagram/);
-  assert.ok(home.indexOf(feature)<home.indexOf('id="research"'));
-  assert.ok(home.indexOf('id="research"')<home.indexOf('id="more-work"'));
+  assert.ok(home.indexOf('id="research"')<home.indexOf(feature));
+  assert.match(home,/Research inquiries<\/span><a href="mailto:leungdu@umich.edu"/);
 });
 
 test('NASA monitoring and documentation retain distinct implementation scopes',()=>{

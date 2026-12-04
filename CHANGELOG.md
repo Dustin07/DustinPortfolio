@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-04 — Lead with a WAAM cell illustration and current research
+
+- Opened the homepage with current Michigan research and a labeled cell illustration. The render uses the supplied fixture geometry, a representative KUKA arc-welding arm, and a modeled Fronius TPS 500i enclosure.
+- Retained the original portrait, NASA case, and project library. Added the University of Michigan research email in Get in Touch. The raw CAD, original lab photo, and project files are not included.
+- Checked the illustration, content labels, links, published documents, and existing interaction suites.
+- Files: index.html, editorial.css, the optimized WebP and its credits, tests/engineering.test.cjs, tests/portfolio.test.cjs, and this record.
+
 ## 2026-12-04 — Lead with NASA monitoring and Michigan research
 
 - The homepage now opens with the NASA metal deposition monitoring system and connects it to current Michigan research. NASA leads Selected Projects, Boeing remains as production evidence, and the existing portrait stays in the hero.

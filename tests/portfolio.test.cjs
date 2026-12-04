@@ -192,8 +192,8 @@ test('personal interests have a quiet page link rather than a homepage section',
 });
 
 test('the introduction starts with the name instead of the old portfolio eyebrow',()=>{
-  const hero=home.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-  assert.ok(!hero.includes('Mechanical Engineering Portfolio'));assert.ok(hero.includes('<h1>Dustin Leung</h1>'));
+  const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
+  assert.ok(!hero.includes('Mechanical Engineering Portfolio'));assert.ok(/<h1[^>]*>Dustin Leung<\/h1>/.test(hero));
 });
 const decode = text => text.replace(/&amp;/g,'&').replace(/<[^>]*>/g,' ');
 const realLibrary = {
