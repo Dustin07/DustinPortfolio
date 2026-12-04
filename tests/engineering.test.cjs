@@ -55,7 +55,8 @@ test('current WAAM research has a spotlight and leads the library',()=>{
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
   assert.match(hero,/Same part\.<br>Different print order\./);
-  assert.match(hero,/href="#research"/);
+  assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">View WAAM project<\/a>/);
+  assert.match(hero,/class="cell-hero-secondary" href="#project-library">Browse projects<\/a>/);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
   assert.match(hero,/waam-cell-in-operation\.webp/);
   assert.match(hero,/<figcaption>WAAM cell in operation<\/figcaption>/);

@@ -24,6 +24,11 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-04 — Link directly to the WAAM project from the hero
+
+- Made View WAAM project the primary hero action, linking directly to the case study. A quieter Browse projects link opens the existing project library. Kept the homepage content and local Research navigation intact.
+- Files: index.html, editorial.css, tests/engineering.test.cjs, and this record.
+
 ## 2026-12-04 — Connect the WAAM research spotlight to SmartScan
 
 - Replaced the borrowed homepage print photograph with an original stripe-pattern schematic inspired by the lab’s published SmartScan research. It illustrates two possible next passes without selecting a winner or showing results.
