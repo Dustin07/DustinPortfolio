@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-04 — Give the portrait its own space and label both inboxes
+
+- Replaced the small identity thumbnail layout with a large portrait next to the opening text, preserving the original image, its flag backdrop, and the WAAM photograph. Compact screens keep the portrait next to the name, then show the headline and cell photograph.
+- Labeled Gmail as Personal inquiries alongside Research inquiries for the university inbox. The existing Copy Email button still copies the personal address.
+- Files: index.html, editorial.css, tests/engineering.test.cjs, and this record.
+
 ## 2026-12-04 — Put the lab photograph and portrait on the homepage
 
 - The hero now uses the supplied welding photograph and shows the original portrait at a larger size. The first screen has a single photo backdrop at desktop widths and an uncrowded image below the copy on phones.

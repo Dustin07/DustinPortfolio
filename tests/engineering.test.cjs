@@ -62,6 +62,7 @@ test('the homepage leads with the WAAM cell, preserves the portrait and links th
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
   assert.ok(home.indexOf('id="research"')<home.indexOf(feature));
   assert.match(home,/Research inquiries<\/span><a href="mailto:leungdu@umich.edu"/);
+  assert.match(home,/Personal inquiries<\/span><a class="contact-primary" href="mailto:dustinleung07@gmail.com"/);
 });
 
 test('NASA monitoring and documentation retain distinct implementation scopes',()=>{
