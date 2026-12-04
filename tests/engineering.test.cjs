@@ -45,6 +45,12 @@ test('current WAAM research has a spotlight and leads the library',()=>{
   assert.equal(cards[0].target,'projects/waam-thermal-planning.html');
   const spotlight=home.match(/<section class="current-research shell"[\s\S]*?<\/section>/)[0];
   assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
+  assert.match(spotlight,/Which pass goes next\?/);
+  assert.match(spotlight,/https:\/\/doi\.org\/10\.1016\/j\.addma\.2022\.102643/);
+  assert.match(spotlight,/laser should scan next in powder bed fusion/);
+  assert.match(spotlight,/No measured temperatures or print results are shown/);
+  assert.match(spotlight,/haven’t printed a part for this project yet/);
+  assert.doesNotMatch(spotlight,/waam-example-print\.jpg|six-sided wall/);
 });
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];

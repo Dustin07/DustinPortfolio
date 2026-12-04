@@ -27,7 +27,6 @@
  }
  .portfolio-home .editorial-copy p:not(.editorial-kicker) {color:var(--muted);max-width:61ch;margin:0 0 9px}
  .portfolio-home .editorial-copy>a {display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
- .portfolio-home .current-research-figure .waam-photo-window {border:0;border-radius:2px;box-shadow:none}
  .portfolio-home .editorial-more {border-top:1px solid var(--editorial-line);border-bottom:0;padding-block:clamp(36px,5vw,60px)}
  .portfolio-home .editorial-more .section-heading {margin-bottom:18px}
  .portfolio-home .editorial-index {list-style:none;padding:0;margin:0;border-top:1px solid var(--editorial-line)}
@@ -110,3 +109,16 @@
  .cell-hero-portrait,.cell-hero-figure {display:none}
  .portfolio-home .cell-hero-identity h1,.cell-hero p,.cell-hero-action {color:black}
 }
+
+
+/* Static, text-readable illustration of deposition order, not a results plot. */
+.waam-method-card {padding:clamp(16px,2vw,24px);border:1px solid #d6e0e8;background:#f9fbfc;color:#182c3d;border-radius:3px}
+.waam-method-header {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+.waam-method-header strong {font-size:1.05rem}
+.waam-method-header span {font-size:.81rem;color:#465c6e}
+.waam-method-diagram {display:block;width:min(100%,370px);height:auto;margin:14px auto 10px}
+.waam-method-key {display:flex;flex-wrap:wrap;gap:7px 15px;margin:0;padding:8px 0 0;list-style:none;border-top:1px solid #d6e0e8}
+.waam-method-key li {display:flex;align-items:center;gap:5px;font-size:.84rem;font-weight:620}
+.waam-method-key b {display:grid;place-items:center;min-width:1.4rem;min-height:1.4rem;border:1px solid #b9cedc;background:#fff;color:#244d69;font-size:.78rem;border-radius:50%}
+.waam-method-key .waam-first-pass {border-color:#883d43;background:#883d43;color:#fff}
+.waam-method-note {margin:9px 0 0;color:#40576a;font-size:.87rem;line-height:1.6}

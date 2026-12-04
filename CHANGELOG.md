@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-04 — Connect the WAAM research spotlight to SmartScan
+
+- Replaced the borrowed homepage print photograph with an original stripe-pattern schematic inspired by the lab’s published SmartScan research. It illustrates two possible next passes without selecting a winner or showing results.
+- Credited Ramani et al. (2022) and distinguished the lab’s prior laser powder bed fusion work from Dustin’s current WAAM modeling. The spotlight states that Dustin has not yet printed a part for this project.
+- Preserved the homepage hero and research links, plus the CAD illustration and attributed literature images on the case page.
+- Files: index.html, editorial.css, tests/engineering.test.cjs, and this record.
+
 ## 2026-12-04 — Give the portrait its own space and label both inboxes
 
 - Replaced the small identity thumbnail layout with a large portrait next to the opening text, preserving the original image, its flag backdrop, and the WAAM photograph. Compact screens keep the portrait next to the name, then show the headline and cell photograph.
