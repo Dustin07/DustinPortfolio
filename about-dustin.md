@@ -18,6 +18,10 @@ Updated: December 14, 2026. Scope: a factual summary of Dustin’s public portfo
 - **[PCC Structurals gating optimization](https://dustin07.github.io/DustinPortfolio/projects/gating-optimization.html):** Completed three gate designs. Two showed favorable solidification-modeling results at handoff; that is not a claim of measured production improvement. Received the 2025 PCC Innovation & Impact Intern Award.
 - **[Oregon State rocket materials testing](https://dustin07.github.io/DustinPortfolio/projects/rocket-structures.html):** Prepared printed glass-filled nylon specimens and ran Instron tensile tests across five annealing conditions for the capstone team.
 
+## AI-assisted engineering workflow
+
+- [How Dustin uses AI in engineering research](https://dustin07.github.io/DustinPortfolio/projects/ai-research-workflow.html): A workflow around existing MATLAB models for defining matched comparisons, checking saved run evidence, and keeping research decisions traceable. Physical validation and engineering judgment remain separate from AI assistance.
+
 ## Technical areas
 
 - MATLAB, Python, and C++ for simulation, analysis, and engineering tools.
