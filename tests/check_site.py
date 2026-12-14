@@ -36,7 +36,7 @@ for path in root.rglob('*.html'):
     page=Page(path); page.feed(path.read_text(encoding='utf-8')); pages[path.resolve()]=page
     if page.h1!=1: errors.append(f'{path.name}: expected one h1, got {page.h1}')
     text=path.read_text(encoding='utf-8')
-    if 'projects' in path.parts and 'case-brief' not in text: errors.append(f'{path.name}: missing project brief')
+    if 'projects' in path.parts and not any(marker in text for marker in ('case-brief', 'class="lead-evidence"', 'class="ai-flow"')): errors.append(f'{path.name}: missing project brief')
     if 'Mpa' in text or '· Mechanical engineering' in text: errors.append(f'{path.name}: capitalization regression')
     if '<h2 id="section-8">Project Paper</h2>' in text: errors.append(f'{path.name}: empty section')
     if page.tables != page.captions: errors.append(f'{path.name}: table without an accessible caption')
@@ -53,9 +53,11 @@ for path,page in pages.items():
 sitemap=ET.parse(root/'sitemap.xml')
 urls={element.text for element in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 expected_urls={page.canonical for path,page in pages.items() if path.name!='404.html'}
+expected_urls.add('https://dustin07.github.io/DustinPortfolio/about-dustin.md')
+if not (root/'about-dustin.md').is_file(): errors.append('Missing plain-text profile')
 if urls!=expected_urls: errors.append('Sitemap does not match canonical site pages')
 home=(root/'index.html').read_text(encoding='utf-8')
-library=Page(root/'index.html'); library.feed(home)
+library=pages[(root/'index.html').resolve()]
 project_targets={urlsplit(url).path for url in library.refs if url.startswith('projects/')}
 expected_projects={path.relative_to(root).as_posix() for path in root.joinpath('projects').glob('*.html')}
 if project_targets!=expected_projects: errors.append('Project library does not link every case study')

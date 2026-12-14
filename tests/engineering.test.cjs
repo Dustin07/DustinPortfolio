@@ -43,20 +43,14 @@ test('project numbers are sequential',()=>cards.forEach((card,index)=>assert.equ
 
 test('current WAAM research has a spotlight and leads the library',()=>{
   assert.equal(cards[0].target,'projects/waam-thermal-planning.html');
-  const spotlight=home.match(/<section class="current-research shell"[\s\S]*?<\/section>/)[0];
+  const spotlight=home.match(/<section class="shell portfolio-selected"[\s\S]*?<\/section>/)[0];
   assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
-  assert.match(spotlight,/Which pass goes next\?/);
-  assert.match(spotlight,/https:\/\/doi\.org\/10\.1016\/j\.addma\.2022\.102643/);
-  assert.match(spotlight,/laser should scan next in powder bed fusion/);
-  assert.match(spotlight,/No measured temperatures or print results are shown/);
-  assert.match(spotlight,/haven’t printed a part for this project yet/);
-  assert.doesNotMatch(spotlight,/waam-example-print\.jpg|six-sided wall/);
+  assert.match(spotlight,/Planning the next weld/);
 });
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
   assert.match(hero,/Same part\.<br>Different print order\./);
-  assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">View WAAM project<\/a>/);
-  assert.match(hero,/class="cell-hero-secondary" href="#project-library">Browse projects<\/a>/);
+  assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">See how I plan a weld /);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
   assert.match(hero,/waam-cell-in-operation\.webp/);
   assert.match(hero,/<figcaption>WAAM cell in operation<\/figcaption>/);
@@ -64,10 +58,10 @@ test('the homepage leads with the WAAM cell, preserves the portrait and links th
   const research=read('projects/waam-thermal-planning.html');
   assert.match(research,/waam-cell-illustration\.webp/);
   assert.match(research,/representative models, not a recreation of the exact cell/);
-  assert.match(home,/class="award-issuer"><a href="https:\/\/www\.pccstructurals\.com\/">PCC Structurals<\/a>/);
-  const feature=home.match(/<section class="shell editorial-feature"[\s\S]*?<\/section>/)[0];
+  assert.match(home,/Innovation &amp; Impact Intern Award/);
+  const feature=home.match(/<section class="shell portfolio-selected"[\s\S]*?<\/section>/)[0];
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
-  assert.ok(home.indexOf('id="research"')<home.indexOf(feature));
+  assert.ok(feature.indexOf('id="research"')<feature.indexOf('nasa-manufacturing.html'));
   assert.match(home,/Research inquiries<\/span><a href="mailto:leungdu@umich.edu"/);
   assert.match(home,/Personal inquiries<\/span><a class="contact-primary" href="mailto:dustinleung07@gmail.com"/);
 });
@@ -82,19 +76,26 @@ test('NASA monitoring and documentation retain distinct implementation scopes',(
 });
 
 test('every project has its own reflection reachable from its contents',()=>{
-  const reflections=cards.map(card=>{
+  const longCases=cards.filter(card=>!card.target.endsWith("/ai-research-workflow.html"));
+  const reflections=longCases.map(card=>{
     const page=read(card.target);
     assert.equal((page.match(/id="what-i-learned"/g)||[]).length,1,card.target);
     const toc=page.match(/<nav class="case-toc"[\s\S]*?<\/nav>/)[0];
     assert.ok(toc.includes('href="#what-i-learned"'),card.target);
     return page.match(/<section class="project-lessons"[\s\S]*?<p>([\s\S]*?)<\/p>/)[1];
   });
-  assert.equal(new Set(reflections).size,cards.length);
+  assert.equal(new Set(reflections).size,longCases.length);
 });
 
 test('every case offers a valid, specifically labeled project highlight shortcut',()=>{
-  const targets={'waam-thermal-planning':['section-3','View Research Methods'],'nasa-manufacturing':['engineering-decisions','Engineering Decisions'],'nasa-documentation-assistant':['assistant-approach','Explore the Approach'],'protective-covers':['section-4','View Outcome'],'rocket-structures':['section-5','View Results'],'legacy-reverse-engineering':['section-3','View Impact'],'ergonomic-tools':['section-4','View Outcome'],'carabiner-fea':['section-4','View Results'],'cnc-putter':['section-4','View Machining Plan'],'rocket-propulsion':['section-8','View Key Results'],'aircraft-aerodynamics':['section-2','View My Contribution'],'gating-optimization':['section-3','View Deliverables'],'die-design':['section-3','View Deliverables']};
-  assert.equal(Object.keys(targets).length,cards.length);
+  const targets={'nasa-documentation-assistant':['assistant-approach','Explore the Approach'],'protective-covers':['section-4','View Outcome'],'rocket-structures':['section-5','View Results'],'legacy-reverse-engineering':['section-3','View Impact'],'ergonomic-tools':['section-4','View Outcome'],'carabiner-fea':['section-4','View Results'],'cnc-putter':['section-4','View Machining Plan'],'rocket-propulsion':['section-8','View Key Results'],'aircraft-aerodynamics':['section-2','View My Contribution'],'gating-optimization':['section-3','View Deliverables'],'die-design':['section-3','View Deliverables']};
+  assert.equal(Object.keys(targets).length,cards.length-3);
+  for(const name of ['waam-thermal-planning','nasa-manufacturing']){
+    const html=read('projects/'+name+'.html');
+    assert.match(html,/<figure class="lead-evidence" aria-labelledby="[^"]+">[\s\S]*?<figcaption>/);
+    assert.ok(html.indexOf('class="lead-evidence"') < html.indexOf('class="case-toc"'));
+  }
+  assert.match(read('projects/ai-research-workflow.html'),/<ol class="ai-flow" aria-label="Engineering workflow">/);
   for(const [name,[id,label]] of Object.entries(targets)){
     const html=read('projects/'+name+'.html');
     const nav=html.match(/<nav class="case-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1];
@@ -104,9 +105,18 @@ test('every case offers a valid, specifically labeled project highlight shortcut
 });
 
 test('project-file shortcuts appear only when the page hosts project files',()=>cards.forEach(card=>{
-  const html=read(card.target),nav=html.match(/<nav class="case-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const html=read(card.target),nav=html.match(/<nav class="case-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
   assert.equal(nav.includes('href="#project-files-heading"'),html.includes('id="project-files-heading"'));
 }));
+test('project and home navigation use one set of labels and a clear return',()=>{
+  for(const file of ['index.html','outside-engineering.html',...cards.map(card=>card.target)]){
+    const html=read(file);
+    const nav=html.match(/<nav class="shell nav"[^>]*>[\s\S]*?<\/nav>/)[0];
+    assert.deepEqual([...nav.matchAll(/#(work|experience|contact)">([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
+    assert.doesNotMatch(nav,/#(?:about|research)">/);
+    if(file.startsWith('projects/')) assert.match(html,/href="\.\.\/index\.html#project-library">← Back to projects<\/a>/);
+  }
+});
 test('next-project links follow the library and include NASA',()=>cards.forEach((card,index)=>{
   const html=read(card.target);
   const next=html.match(/<a href="([^"]+)" aria-label="Next Project:/);
@@ -188,7 +198,7 @@ test('rocket method connects schematic loading to the reported setup without cla
   assert.match(html,/does not provide the count, scatter/);
   assert.match(html,/These specimen tests are not a flight qualification/);
 });
-test('every library card uses one labeled preview panel',()=>cards.forEach(card=>{
+test('technical library cards use one labeled preview panel',()=>cards.filter(card=>!card.target.endsWith('/ai-research-workflow.html')).forEach(card=>{
   assert.equal((card.html.match(/class="card-preview"/g)||[]).length,1);
   assert.match(card.html,/<div class="preview-label">[^<]+<\/div>/);
 }));

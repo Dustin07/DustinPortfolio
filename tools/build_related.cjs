@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
 const pairs={
+  'ai-research-workflow':['waam-thermal-planning','nasa-documentation-assistant'],
   'waam-thermal-planning':['nasa-manufacturing','gating-optimization'],
   'nasa-manufacturing':['nasa-documentation-assistant','waam-thermal-planning'],
   'nasa-documentation-assistant':['nasa-manufacturing','waam-thermal-planning'],

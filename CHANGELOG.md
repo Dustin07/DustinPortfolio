@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-14 — Put evidence before the case-study outline
+
+- The homepage hero links straight to WAAM without adding text. Experience expands when its navigation link or direct fragment is used; it remains collapsed on a fresh homepage.
+- WAAM opens with an illustrative weld-order comparison, not a production schedule or distortion result. NASA opens with the camera-to-operator pipeline and the reason for separating capture and inference.
+- Standardized the home, project, and Outside Engineering headers. Project return links still open the library and preserve its filters. Registered the existing AI workflow case with the portfolio's metadata and regression checks.
+- Verified the dependency-free test suite, canonical links, and content-hashed assets locally. Production verification is tracked separately.
+
 ## 2026-12-04 — Link directly to the WAAM project from the hero
 
 - Made View WAAM project the primary hero action, linking directly to the case study. A quieter Browse projects link opens the existing project library. Kept the homepage content and local Research navigation intact.
