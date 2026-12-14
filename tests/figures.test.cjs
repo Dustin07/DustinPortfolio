@@ -15,7 +15,7 @@ class Element {
   close(){this.open=false;this.events.close();}
   getBoundingClientRect(){return {left:100,top:100,right:600,bottom:500};}
 }
-function fixture({count=2,supported=true,linked=false,caption=true,currentSrc=true,vector=false,serializer=true,vectorDetails=true}={}) {
+function fixture({count=2,supported=true,linked=false,fallback=false,caption=true,currentSrc=true,vector=false,serializer=true,vectorDetails=true}={}) {
   const body=new Element('body'),root=new Element('html'),created=[];
   const images=Array.from({length:count},(_,index)=>{
     const img=new Element(vector?'svg':'img');img.alt=`Geometry ${index}`;img.src=`https://example.test/image-${index}.jpg`;img.currentSrc=currentSrc?`https://example.test/selected-${index}.jpg`:'';
@@ -23,7 +23,10 @@ function fixture({count=2,supported=true,linked=false,caption=true,currentSrc=tr
     const label=new Element('figcaption',`Figure ${index}. Source and model scope.`);
     label.querySelector=()=>new Element('strong',`Figure ${index}`);
     const figure=new Element('figure');figure.querySelector=()=>caption?label:null;
-    img.closest=selector=>selector==='figure'?figure:linked?new Element('a'):null;
+    const link=linked?new Element('a'):null;
+    if(link){link.href='https://example.test/full.jpg';link.hasAttribute=name=>fallback&&name==='data-figure-fallback';link.remove=()=>{link.removed=true;};}
+    img.fallbackLink=link;
+    img.closest=selector=>selector==='figure'?figure:link;
     return img;
   });
   const context={document:{body,documentElement:root,querySelectorAll:()=>images,createElement:tag=>{const el=new Element(tag);created.push(el);return el;}},HTMLDialogElement:supported?Element:undefined,XMLSerializer:serializer?class{serializeToString(copy){return `<svg width="${copy.attrs.width}" height="${copy.attrs.height}"/>`;}}:undefined};
@@ -36,6 +39,16 @@ test('pages without raster figures are unchanged',()=>assert.equal(fixture({coun
 test('unsupported browsers retain the original readable figures',()=>{const f=fixture({supported:false});assert.equal(f.created.length,0);assert.equal(f.images[0].previous,undefined);});
 test('figure triggers have native button and dialog semantics',()=>{const f=fixture();const b=f.images[0].previous;assert.equal(b.tag,'button');assert.equal(b.type,'button');assert.equal(b.attrs['aria-haspopup'],'dialog');assert.equal(b.attrs['aria-label'],'Enlarge: Geometry 0');});
 test('already linked images are not nested inside a button',()=>assert.equal(fixture({linked:true}).images[0].previous,undefined));
+test('opt-in image links become shared figure controls with full asset and return focus',()=>{
+  const f=fixture({linked:true,fallback:true});
+  const link=f.images[0].fallbackLink, button=link.previous;
+  assert.equal(link.removed,true);
+  assert.equal(button.children[0],f.images[0]);
+  button.events.click();assert.equal(f.image.src,link.href);
+  f.close.events.click();assert.equal(button.focused,true);
+  const unsupported=fixture({supported:false,linked:true,fallback:true});
+  assert.equal(unsupported.images[0].fallbackLink.removed,undefined);
+});
 test('original images are moved rather than duplicated or rewritten',()=>{const f=fixture();assert.equal(f.images[0].previous.children[0],f.images[0]);assert.equal(f.images[0].src,'https://example.test/image-0.jpg');});
 test('opening uses the currently selected source and the source caption',()=>{const f=fixture();f.images[1].previous.events.click();assert.equal(f.dialog.open,true);assert.equal(f.image.src,'https://example.test/selected-1.jpg');assert.equal(f.image.alt,'Geometry 1');assert.equal(f.title.textContent,'Figure 1');assert.equal(f.caption.textContent,'Source and model scope.');});
 test('a missing currentSrc falls back to the source URL',()=>{const f=fixture({currentSrc:false});f.images[0].previous.events.click();assert.equal(f.image.src,f.images[0].src);});

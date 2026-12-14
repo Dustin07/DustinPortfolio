@@ -139,7 +139,9 @@ function caseNavigationFixture(saved = null, storageBlocked = false, page = 'pro
   return {links,next};
 }
 function caseReturnFixture(saved = null, storageBlocked = false) {
-  return caseNavigationFixture(saved,storageBlocked).links.map(link => link.attrs.href);
+  const scoped = saved && !Array.isArray(saved) && !saved.matches
+    ? {...saved,matches:[{href:'projects/protective-covers.html',title:'Protective Covers'}]} : saved;
+  return caseNavigationFixture(scoped,storageBlocked).links.map(link => link.attrs.href);
 }
 test('case return links open the library directly for a fresh visitor', () => {
   assert.deepEqual(caseReturnFixture(), ['../index.html#project-library', '../index.html#project-library']);
@@ -199,7 +201,8 @@ test('personal interests have a quiet page link rather than a homepage section',
   assert.ok(!home.includes('id="outside-engineering"'));
   const personal=fs.readFileSync(path.join(__dirname,'../outside-engineering.html'),'utf8');
   for(const topic of ['Basketball','Sports Statistics','Bouldering'])assert.ok(personal.includes(`<h2>${topic}</h2>`));
-  assert.ok(personal.includes('href="index.html#about"'));
+  assert.equal((personal.match(/href="index\.html">(?:← )?Back to portfolio/g)||[]).length,2);
+  assert.ok(!personal.includes('Back to About'));
 });
 
 test('home offers lightweight responsive hero images and an experience résumé link',()=>{
@@ -230,6 +233,24 @@ test('clearing the selection removes its restricted navigation order',()=>{const
 test('research keywords find the NASA case',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('sensing automation');assert.equal(f.shown().length,1);assert.match(f.shown()[0],/Real-Time In-Space Manufacturing Monitoring/);});
 test('full FEA terms find structural and solidification studies',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('finite element');assert.equal(f.shown().length,2);assert.ok(f.shown().some(text=>/Pocket Carabiner/.test(text)));assert.ok(f.shown().some(text=>/Gating System/.test(text)));});
 test('3D printing search finds both Boeing projects',()=>{const f=fixture(undefined,null,false,realLibrary);f.click('Boeing');f.search('3d printing');assert.equal(f.shown().length,2);});
+test('common spellings of 3D printing return the same project destinations',()=>{
+  const f=fixture(undefined,null,false,realLibrary);
+  f.search('3d printing');const expected=f.stored().matches.map(x=>x.href);assert.equal(expected.length,2);
+  for(const term of ['3-D printing','3 D printing','3–D printing','3‑D printing']){
+    f.search(term);assert.deepEqual(f.stored().matches.map(x=>x.href),expected);
+  }
+});
+test('a case outside the selected results returns to the unfiltered library',()=>{
+  const links=caseNavigationFixture(selectedBoeing,false,'nasa-manufacturing.html').links;
+  for(const link of links)assert.equal(link.attrs.href,'../index.html#project-library');
+});
+test('every library card has exactly one native link to its project',()=>{
+  for (const [,card] of home.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)) {
+    assert.equal((card.match(/<a\b/g)||[]).length,1);
+    assert.match(card,/<h3><a href="projects\//);
+    assert.match(card,/<span class="project-link" aria-hidden="true">/);
+  }
+});
 test('CAM does not match camera sensing',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('CAM');assert.equal(f.shown().length,1);assert.match(f.shown()[0],/Custom CNC Golf Putter/);});
 test('AI finds the research workflow and NASA software projects without matching an aircraft tail',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('AI');assert.equal(f.shown().length,3);assert.ok(f.shown().every(text=>/Manufacturing Monitoring|Documentation Assistant|How I Use AI/.test(text)));});
 test('language-model search finds the documentation assistant independently',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('language model');assert.equal(f.shown().length,1);assert.match(f.shown()[0],/Local Manufacturing Documentation Assistant/);});

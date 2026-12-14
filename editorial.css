@@ -128,3 +128,15 @@
 .waam-method-key b {display:grid;place-items:center;min-width:1.4rem;min-height:1.4rem;border:1px solid #b9cedc;background:#fff;color:#244d69;font-size:.78rem;border-radius:50%}
 .waam-method-key .waam-first-pass {border-color:#883d43;background:#883d43;color:#fff}
 .waam-method-note {margin:9px 0 0;color:#40576a;font-size:.87rem;line-height:1.6}
+
+/* Echo the arc blue into the lighter work section without a decorative fade. */
+@media screen and (forced-colors:none) {
+ .portfolio-home .portfolio-work-band {background:#edf4f8;border-top:3px solid #709bb8}
+ .portfolio-home .portfolio-work-band {--work-rule:#397897}
+}
+@media screen {
+ .portfolio-home .project-card h3 {position:static}
+ .portfolio-home .project-card h3 a::after {content:"";position:absolute;inset:0;z-index:2}
+ .portfolio-home .project-card h3 a:focus-visible::after {outline:2px solid currentColor;outline-offset:-3px}
+ .portfolio-home .project-card:is(:hover,:focus-within) .project-link {text-decoration:underline;text-underline-offset:.18em}
+}

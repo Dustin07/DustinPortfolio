@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-14 — Portfolio audit follow-up
+
+- A cool, flat surface and arc-blue rule soften the move from the unchanged hero photo to Selected Work. Each library card now offers one keyboard link; search treats 3D, 3-D, and 3 D alike, and cases outside a saved result set return to the full library.
+- The WAAM case foregrounds its existing fixture CAD, now using the shared figure viewer with a direct-image fallback, and sends research email to the U-M address. No unpublished thermal output or measurements were added.
+- NASA explains the physical feedback with a labeled schematic, not a hardware photo or new performance claim. Fixed the Outside Engineering return and linked the workflow from the public agent index.
+- Updated regression and link checks. Production verification follows GitHub Pages deployment.
+
 ## 2026-12-14 — Different jobs for the homepage images
 
 - Kept the real welding cell and original portrait. The selected-work card now shows an illustrative weld-order graphic instead of repeating a robot image. Responsive WebP variants reduce narrow-screen transfers without changing the original photos.

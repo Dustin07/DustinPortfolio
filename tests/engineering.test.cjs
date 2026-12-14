@@ -226,4 +226,16 @@ test('carabiner initial mesh evidence is separate from final-case validation',()
   assert.match(html,/initial mesh series is not proof of final-case accuracy/);
   assert.match(html,/These steps were not completed in this study/);
 });
+
+test('published engineering evidence is kept ahead of borrowed examples and labeled honestly',()=>{
+  const waam=read('projects/waam-thermal-planning.html');
+  assert.match(waam, /data-figure-fallback href="\.\.\/images\/waam-cell-illustration\.webp"/);
+  assert.ok(waam.indexOf('id="waam-cell-layout"')<waam.indexOf('id="waam-examples-heading"'));
+  assert.match(waam,/fixture STEP model[\s\S]*?This is CAD, not a temperature result/);
+  const nasa=read('projects/nasa-manufacturing.html');
+  assert.match(nasa,/id="operator-feedback-caption"><strong>From inference to a physical signal/);
+  assert.match(nasa,/not the original panel, indicator meanings, or measured timing/);
+  assert.match(read('llms.txt'),/https:\/\/dustin07\.github\.io\/DustinPortfolio\/projects\/ai-research-workflow\.html/);
+});
+
 console.log(`${total} engineering data and navigation checks passed.`);

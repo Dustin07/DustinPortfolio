@@ -94,6 +94,7 @@
     search.value = (params.get('q') ?? (!hasViewParams ? previous?.query : '') ?? '').slice(0, 120);
     const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
       .replace(/\bc\+\+/g,' cplusplus ').replace(/\bc#/g,' csharp ').replace(/\bgd\s*&\s*t\b/g,' gdt ')
+      .replace(/\b3[\s\-‐‑‒–—−]+d\b/g,'3d')
       .replace(/[^\p{L}\p{N}]+/gu,' ');
     // Engineering acronyms should not match incidental substrings (CAM/camera,
     // AI/tail). Longer descriptive terms retain flexible substring matching.
@@ -197,7 +198,11 @@
   // Case-study return links name the saved view explicitly, so the library
   // opens at its results rather than above the unrelated featured cards.
   if (!cards.length && document.querySelector('.case-content')) {
-    const previous = recalled();
+    const saved = recalled();
+    const current = 'projects/' + location.pathname.split('/').pop();
+    // Preserve the filtered return only while the case belongs to that view.
+    // Browsing into a related case outside the view returns to the full library.
+    const previous = saved?.matches.some(item => item.href === current) ? saved : null;
     const params = new URLSearchParams();
     const categories = ['All', 'NASA', 'Academic', 'Boeing', 'PCC'];
     if (previous && categories.includes(previous.category) && previous.category !== 'All') {
@@ -212,7 +217,6 @@
     const selection = previous?.matches || [];
     if (previous && categories.includes(previous.category) &&
         (previous.category !== 'All' || previous.focus !== 'All' || previous.query.trim()) && selection.length > 1) {
-      const current = 'projects/' + location.pathname.split('/').pop();
       const index = selection.findIndex(item => item.href === current);
       const next = document.querySelector('.case-bottom a[aria-label^="Next Project:"]');
       if (index !== -1 && next) {

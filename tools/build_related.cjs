@@ -43,8 +43,9 @@ function refreshed(name,html){
     html.replace('<div class="case-bottom">',nav+'<div class="case-bottom">');
   const title=plain(library.get(name).title);
   const subject=encodeURIComponent('Engineering Portfolio — '+title);
-  return updated.replace(/<a href="(?:\.\.\/index\.html#contact|mailto:dustinleung07@gmail\.com\?subject=[^"]*)"(?: aria-label="[^"]*")?>Discuss This Work<\/a>/,
-    `<a href="mailto:dustinleung07@gmail.com?subject=${subject}" aria-label="Email Dustin About ${attribute(library.get(name).title)}">Discuss This Work</a>`);
+  const email=name==='waam-thermal-planning'?'leungdu@umich.edu':'dustinleung07@gmail.com';
+  return updated.replace(/<a href="(?:\.\.\/index\.html#contact|mailto:(?:dustinleung07@gmail\.com|leungdu@umich\.edu)\?subject=[^"]*)"(?: aria-label="[^"]*")?>Discuss This Work<\/a>/,
+    `<a href="mailto:${email}?subject=${subject}" aria-label="Email Dustin About ${attribute(library.get(name).title)}">Discuss This Work</a>`);
 }
 function main(){
   const write=process.argv.includes('--write'),changed=[];

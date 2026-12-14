@@ -12,8 +12,9 @@ for(const [name,targets] of Object.entries(pairs))test(`${name} has current, dis
   const expected=relatedHTML(name);assert.ok(html.includes(expected));
   assert.equal((expected.match(/class="related-card"/g)||[]).length,2);
   for(const target of targets){assert.ok(library.has(target));assert.ok(fs.existsSync(path.join(root,'projects',target+'.html')));assert.ok(expected.includes(library.get(target).summary));}
-  const mail=html.match(/href="(mailto:dustinleung07@gmail\.com\?subject=[^"]+)" aria-label="Email Dustin About/);
-  assert.ok(mail);const subject=new URL(mail[1]).searchParams.get('subject');
+  const mail=html.match(/href="(mailto:(?:dustinleung07@gmail\.com|leungdu@umich\.edu)\?subject=[^"]+)" aria-label="Email Dustin About/);
+  assert.ok(mail);const address=new URL(mail[1]);const subject=address.searchParams.get('subject');
+  assert.equal(address.pathname,name==='waam-thermal-planning'?'leungdu@umich.edu':'dustinleung07@gmail.com');
   assert.equal(subject,'Engineering Portfolio — '+library.get(name).title.replace(/&amp;/g,'&'));
   assert.equal((html.match(/id="related-projects-heading"/g)||[]).length,1);
 });

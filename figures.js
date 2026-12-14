@@ -101,7 +101,9 @@
 
   images.forEach(image => {
     const original = image.closest('figure');
-    if (!original || image.closest('a, button')) return;
+    const existingControl = image.closest('a, button');
+    const fallback = existingControl?.hasAttribute?.('data-figure-fallback') ? existingControl : null;
+    if (!original || (existingControl && !fallback)) return;
     const vector = image.tagName?.toLowerCase() === 'svg';
     if (vector && typeof XMLSerializer === 'undefined') return;
     const originalCaption = original.querySelector('figcaption');
@@ -120,8 +122,10 @@
     cue.className = 'figure-zoom-cue';
     cue.textContent = 'View Larger';
     cue.setAttribute('aria-hidden', 'true');
-    image.before(button);
+    if (fallback) fallback.before(button);
+    else image.before(button);
     button.append(image, cue);
+    fallback?.remove();
     button.addEventListener('click', () => {
       opener = button;
       setSize(false);
@@ -139,7 +143,7 @@
         enlarged.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
       } else {
         enlarged.classList.remove('figure-viewer-vector');
-        enlarged.src = image.currentSrc || image.src;
+        enlarged.src = fallback?.href || image.currentSrc || image.src;
       }
       enlarged.alt = enlargedDescription;
       const fullCaption = originalCaption?.textContent.trim() || description;
