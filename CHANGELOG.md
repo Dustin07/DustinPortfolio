@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-14 — Different jobs for the homepage images
+
+- Kept the real welding cell and original portrait. The selected-work card now shows an illustrative weld-order graphic instead of repeating a robot image. Responsive WebP variants reduce narrow-screen transfers without changing the original photos.
+- Linked the WAAM case to the AI research workflow and added a labeled example run record, not private data or an actual experiment.
+- Clarified the personal-email copy control and linked the existing résumé from the expanded Experience area.
+- Added unique 1200 × 630 share previews for WAAM, NASA monitoring, and the AI workflow. Validated link paths and variant byte budgets in the dependency-free checks.
+
 ## 2026-12-14 — Put evidence before the case-study outline
 
 - The homepage hero links straight to WAAM without adding text. Experience expands when its navigation link or direct fragment is used; it remains collapsed on a fresh homepage.

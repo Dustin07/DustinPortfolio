@@ -202,6 +202,15 @@ test('personal interests have a quiet page link rather than a homepage section',
   assert.ok(personal.includes('href="index.html#about"'));
 });
 
+test('home offers lightweight responsive hero images and an experience résumé link',()=>{
+  const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
+  for(const file of ['dustin-leung-headshot-240.webp','waam-cell-in-operation-540.webp']){
+    assert.ok(hero.includes(file),file); assert.ok(fs.statSync(path.join(__dirname,'../images',file)).size < 50000,file);
+  }
+  assert.equal((hero.match(/srcset="/g)||[]).length,2);
+  assert.match(home,/<section class="experience shell"[\s\S]*?<a href="documents\/dustin-leung-resume\.pdf" download>Download résumé/);
+  assert.match(home,/<button class="copy-email"[^>]*>[\s\S]*?Copy personal email<\/button>/);
+});
 test('the introduction starts with the name instead of the old portfolio eyebrow',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
   assert.ok(!hero.includes('Mechanical Engineering Portfolio'));assert.ok(/<h1[^>]*>Dustin Leung<\/h1>/.test(hero));

@@ -2,10 +2,17 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
-const imageURL='https://dustin07.github.io/DustinPortfolio/images/portfolio-social.jpg';
-const image=fs.readFileSync(path.join(root,'images/portfolio-social.jpg'));
+const baseURL='https://dustin07.github.io/DustinPortfolio/images/';
+const defaultPreview='portfolio-social.jpg';
+const projectPreviews={
+  'projects/waam-thermal-planning.html':'portfolio-share-waam.jpg',
+  'projects/nasa-manufacturing.html':'portfolio-share-nasa.jpg',
+  'projects/ai-research-workflow.html':'portfolio-share-workflow.jpg',
+};
 let total=0;const test=(name,fn)=>{fn();total++;console.log('PASS '+name);};
-test('share image has a valid JPEG header and the declared dimensions',()=>{
+for(const file of [defaultPreview,...Object.values(projectPreviews)])test(file+' has the declared dimensions and fits the byte budget',()=>{
+  const image=fs.readFileSync(path.join(root,'images',file));
+  assert.ok(image.length<250000);
   assert.equal(image.subarray(0,2).toString('hex'),'ffd8');
   let offset=2,dimensions=null;
   while(offset+9<image.length){
@@ -16,11 +23,12 @@ test('share image has a valid JPEG header and the declared dimensions',()=>{
   }
   assert.deepEqual(dimensions,{width:1200,height:630});
 });
-test('share image stays small enough for a lightweight static site',()=>assert.ok(image.length<250000));
+
 const pages=['index.html','outside-engineering.html',...fs.readdirSync(path.join(root,'projects')).filter(f=>f.endsWith('.html')).map(f=>'projects/'+f)];
 for(const file of pages)test(`${file} has a complete branded link preview`,()=>{
   const html=fs.readFileSync(path.join(root,file),'utf8');
   const metas=new Map([...html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)">/g)].map(([,key,value])=>[key,value]));
+  const imageURL=baseURL+(projectPreviews[file]||defaultPreview);
   assert.equal(metas.get('og:image'),imageURL);
   assert.equal(metas.get('og:image:type'),'image/jpeg');
   assert.equal(metas.get('og:image:width'),'1200');assert.equal(metas.get('og:image:height'),'630');

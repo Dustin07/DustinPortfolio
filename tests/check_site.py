@@ -27,6 +27,8 @@ class Page(HTMLParser):
             if url: self.refs.append(url)
         if tag=='img':
             self.images+=1
+            if a.get('srcset'):
+                self.refs.extend(item.strip().split()[0] for item in a['srcset'].split(',') if item.strip())
             if not a.get('alt'): errors.append(f'{self.path.name}: missing image description')
             if not a.get('width') or not a.get('height'): errors.append(f'{self.path.name}: missing image dimensions')
 
