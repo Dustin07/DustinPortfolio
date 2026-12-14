@@ -1,0 +1,19 @@
+.evidence-case .case-hero{padding-top:clamp(1rem,3vw,2.25rem);padding-bottom:1rem;border-bottom:0;background:none}
+.evidence-case .case-hero h1{max-width:24ch;margin-block:.28em .25em;line-height:1.08}
+.evidence-case .case-summary{max-width:64ch;margin-bottom:0}
+.lead-evidence{margin:0 0 clamp(1.6rem,4vw,3rem);padding:clamp(1rem,3vw,1.8rem);background:#102334;color:#f8fbff;border-radius:6px}
+.evidence-label,.evidence-pipeline li span{color:#9cd9f4;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lead-evidence h2{margin:.4rem 0 1.2rem;color:inherit;font-size:clamp(1.25rem,3vw,2rem);line-height:1.13}
+.evidence-sequences,.evidence-pipeline{display:grid;gap:clamp(.9rem,2.6vw,1.7rem)}
+.evidence-sequences{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evidence-sequence h3{font-size:1rem;margin:0 0 .55rem;color:inherit}
+.evidence-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.evidence-track span{display:grid;place-items:center;min-height:2rem;color:#f8fbff;border:1px solid #7293aa;border-radius:2px;background:#263d51;font-weight:700}
+.evidence-alternate .evidence-track span:nth-child(2),.evidence-alternate .evidence-track span:nth-child(3){background:#a8e0f5;color:#102334;border-color:#a8e0f5}
+.evidence-sequence p,.evidence-pipeline li p,.lead-evidence figcaption{color:#e0ebf2;font-size:.9rem;margin:.55rem 0 0;line-height:1.48}
+.lead-evidence figcaption{padding-top:.8rem;margin-top:.95rem;border-top:1px solid #5b7487}
+.evidence-pipeline{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.evidence-pipeline li{border-top:1px solid #83b9d0;padding-top:.6rem}
+.evidence-pipeline li strong{display:block;margin-top:.25rem;color:#f8fbff}
+@media(max-width:560px){.evidence-sequences,.evidence-pipeline{grid-template-columns:1fr;gap:.8rem}.evidence-case .case-hero h1{font-size:clamp(1.75rem,7vw,2.3rem)}.lead-evidence h2{margin-bottom:.8rem}.lead-evidence{margin-bottom:1.5rem}}
+@media print{.lead-evidence,.evidence-track span,.evidence-alternate .evidence-track span:nth-child(n){background:#fff;color:#000;border-color:#666}.lead-evidence figcaption,.evidence-sequence p,.evidence-pipeline li p,.evidence-pipeline li strong,.evidence-label,.evidence-pipeline li span{color:#000}}

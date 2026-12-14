@@ -3,6 +3,23 @@
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Open the timeline before fragment navigation measures its position.
+  const experience = document.querySelector('#experience details');
+  if (experience) {
+    const openExperienceFromHash = () => {
+      if (location.hash === '#experience') experience.open = true;
+    };
+    openExperienceFromHash();
+    addEventListener('hashchange', openExperienceFromHash);
+    document.querySelectorAll('a[href="#experience"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+          experience.open = true;
+        }
+      });
+    });
+  }
+
   // Responsive CSS can hide a focused link or toggle and send focus to body.
   // Move only when that control actually loses its rendered box; ordinary
   // focus changes and leaving the browser keep their native behavior.
