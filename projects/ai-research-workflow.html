@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I Use AI in Engineering Research | Dustin Leung</title>
+<meta name="description" content="A practical AI-assisted engineering workflow for preparing MATLAB studies, checking simulation evidence, and keeping research handoffs current.">
+<link rel="canonical" href="https://dustin07.github.io/DustinPortfolio/projects/ai-research-workflow.html"><link rel="stylesheet" href="../styles.css?v=9de07f62c828"><script src="../portfolio.js?v=7ce4abe01415" defer></script>
+<link rel="describedby" type="text/plain" href="../llms.txt">
+<style>
+body{background:#f7f9fb;color:#152233}.ai-case{max-width:980px;margin:auto;padding:clamp(2.25rem,7vw,6rem) max(20px,4vw)}
+.ai-intro{max-width:790px}.ai-kicker{font-size:.85rem;font-weight:700;color:#315e77;margin:1.35rem 0 .65rem}.ai-intro h1{font-size:clamp(2.3rem,6vw,4.75rem);line-height:.99;letter-spacing:-.05em;margin:0 0 1rem}
+.ai-intro p:last-child,.ai-detail p{color:#405264;font-size:1.05rem;line-height:1.65}.ai-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:2rem 0;gap:1px;background:#41586a;border:1px solid #41586a;border-radius:.65rem;overflow:hidden}
+.ai-flow li{background:#122333;padding:clamp(.75rem,2.6vw,1.35rem);color:#fff}.ai-flow span{display:block;color:#8cd6ee;font:700 .78rem ui-monospace,monospace}.ai-flow strong{display:block;margin:.4rem 0}.ai-flow small{display:block;color:#cfdee8;line-height:1.5}
+.ai-detail{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;margin:2.5rem 0}.ai-detail h2{font-size:1.35rem;letter-spacing:-.02em;margin:0 0 .5rem}.ai-detail p{margin:0}.ai-next{border-top:1px solid #dce4eb;padding-top:1.2rem}.ai-next a,.ai-back{color:#154d6c;text-underline-offset:.18em}
+@media(max-width:720px){.ai-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-detail{grid-template-columns:1fr}.ai-case{padding-bottom:2.5rem}}
+</style></head>
+<body><a class="skip" href="#project-content">Skip to Project</a>
+<header class="topbar"><nav class="shell nav" aria-label="Main navigation"><a class="brand" href="../index.html"><b>DL</b>Dustin Leung</a><div class="navlinks"><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></div></nav></header>
+<main class="ai-case" id="project-content">
+<div class="ai-intro"><a class="ai-back" href="../index.html#work">← Selected work</a><p class="ai-kicker">Research workflow · University of Michigan</p><h1>How I use AI in engineering research</h1><p>I built a workflow around the MATLAB models I already use. AI helps prepare studies, compare outputs, and keep the research record current. I decide what to test and what the evidence supports.</p></div>
+<ol class="ai-flow" aria-label="Engineering workflow">
+<li><span>01</span><strong>Frame the test</strong><small>Pick one question, a baseline, and a fair comparison.</small></li>
+<li><span>02</span><strong>Run the model</strong><small>Use MATLAB and save the inputs, code revision, and results.</small></li>
+<li><span>03</span><strong>Check the evidence</strong><small>Confirm the run finished and the cases match where they should.</small></li>
+<li><span>04</span><strong>Record the decision</strong><small>Link the result and name what to do next.</small></li>
+</ol>
+<div class="ai-detail">
+<section><h2>What I built</h2><p>I use GitHub for code, MATLAB for simulations, and Notion for the run history and decisions. AI helps me prepare code and checks, summarize verified results, and flag when the handoff gets out of sync with the evidence. The point is to be able to pick up a study without rereading an entire chat.</p></section>
+<section><h2>Where it matters</h2><p>In my welding research, changing both the path and the order makes it hard to say what caused a difference. I keep those variables separate when I compare runs. A simulation can show that temperature spread changed; it can’t tell me the finished part distorted less until I measure it.</p></section>
+</div>
+<p class="ai-next"><a href="waam-thermal-planning.html">See the WAAM research this supports <span aria-hidden="true">→</span></a></p>
+</main></body></html>
