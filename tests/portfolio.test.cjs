@@ -415,3 +415,53 @@ test('no-match recovery clears every restriction and returns focus to search',()
 test('empty-state recovery offers one action and retains useful keyword widening',()=>{const f=fixture();assert.equal(f.elements['#project-show-all'].hidden,true);f.click('PCC');f.search('FEA');assert.equal(f.elements['#project-show-all'].hidden,true);assert.equal(f.elements['#project-expand-search'].hidden,false);f.search('unmatched');assert.equal(f.elements['#project-show-all'].hidden,false);assert.equal(f.elements['#project-expand-search'].hidden,true);});
 test('empty category-and-focus intersection can recover without a keyword',()=>{const f=fixture('https://example.test/DustinPortfolio/?category=NASA&focus=testing#project-library',null,false,realLibrary);assert.equal(f.shown().length,0);assert.equal(f.elements['#project-show-all'].hidden,false);f.elements['#project-show-all'].events.click();assert.equal(f.shown().length,14);});
 console.log(`${cases} portfolio regression tests passed.`);
+
+test('Selected Work has all case links once with WAAM, NASA, Boeing and PCC first',()=>{
+  const rail=home.match(/id="selected-projects"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const gallery=[...rail.matchAll(/href="(projects\/[^"]+\.html)"/g)].map(m=>m[1]);
+  assert.equal(gallery.length,14);
+  assert.equal(new Set(gallery).size,14);
+  assert.deepEqual(gallery.slice(0,4),['projects/waam-thermal-planning.html','projects/nasa-manufacturing.html','projects/protective-covers.html','projects/gating-optimization.html']);
+  assert.deepEqual([...gallery].sort(),realLibrary.cards.map(card=>card.href).sort());
+  assert.match(home,/id="selected-projects" role="region" aria-label="Scrollable project gallery" tabindex="0"/);
+});
+function workRailFixture({paused=false,reduced=false}={}) {
+  const rail=new Element(), controls=new Element(), prev=new Element(), next=new Element(), position=new Element();
+  const frames=[], timers=[];
+  rail.clientWidth=210;
+  rail.scrollWidth=430;
+  rail.scrollLeft=0;
+  rail.getBoundingClientRect=()=>({left:0,right:210});
+  rail.children=[0,110,220,330].map(x=>({getBoundingClientRect:()=>({left:x-rail.scrollLeft,right:x+100-rail.scrollLeft,width:100})}));
+  rail.firstElementChild=rail.children[0];
+  const scrolled=[];
+  rail.scrollTo=options=>{scrolled.push(options);rail.scrollLeft=options.left;rail.events.scroll();};
+  controls.querySelector=selector=>({'[data-work-prev]':prev,'[data-work-next]':next,'.work-rail-position':position}[selector]);
+  const doc={querySelector:selector=>({'#selected-projects':rail,'.work-rail-tools':controls}[selector]),documentElement:{classList:{contains:()=>false}}};
+  const script=fs.readFileSync(path.join(__dirname,'../work-rail.js'),'utf8');
+  vm.runInNewContext(script,{document:doc,sessionStorage:{getItem:()=>String(paused)},matchMedia:()=>({matches:reduced}),
+    addEventListener(){},requestAnimationFrame(f){frames.push(f);return frames.length;},
+    setTimeout(f){timers.push(f);return timers.length-1;},clearTimeout(i){timers[i]=null;}});
+  return {rail,prev,next,position,scrolled,flush:()=>{while(frames.length) frames.shift()();},finish:()=>timers.forEach(f=>f?.())};
+}
+test('rail arrows advance one card, expose the end controls and never autoplay',()=>{
+  const f=workRailFixture();
+  assert.equal(f.scrolled.length,0);
+  assert.equal(f.prev.getAttribute('aria-disabled'),'true');
+  assert.equal(f.position.textContent,'1–2 / 4');
+  f.next.events.click();f.flush();assert.equal(f.scrolled.at(-1).left,110);
+  f.next.events.click();f.flush();assert.equal(f.scrolled.at(-1).left,220);
+  assert.equal(f.position.textContent,'3–4 / 4');assert.equal(f.next.getAttribute('aria-disabled'),'true');
+  f.next.events.click();assert.equal(f.scrolled.length,2);
+  f.prev.events.click();f.flush();assert.equal(f.scrolled.at(-1).left,110);
+});
+test('rail honors reduced motion, page pause and local keyboard navigation',()=>{
+  for(const options of [{paused:true},{reduced:true}]){
+    const f=workRailFixture(options);let intercepted=0;
+    const key=(target,key)=>f.rail.events.keydown({target,key,preventDefault(){intercepted++;}});
+    key(f.rail,'End');f.flush();assert.equal(f.scrolled[0].behavior,'instant');
+    assert.equal(f.scrolled[0].left,220);
+    key(f.rail,'Home');f.flush();assert.equal(f.scrolled[1].left,0);
+    key({},'ArrowRight');assert.equal(intercepted,2);
+  }
+});

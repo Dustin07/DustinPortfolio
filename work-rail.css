@@ -1,0 +1,37 @@
+/* Selected Work uses native overflow; touch, keyboard and no-JS scanning still work. */
+.portfolio-home .work-rail-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:1rem}
+.portfolio-home .work-rail-heading h2{margin:0}
+.work-rail-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.work-rail-position{color:#465769;font-size:.79rem;min-width:4.7rem;text-align:right;font-variant-numeric:tabular-nums}
+.work-rail-arrow{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #a9bbc9;border-radius:50%;background:#f8fbfe;color:#15364e;cursor:pointer}
+.work-rail-arrow[aria-disabled=true]{opacity:.46;cursor:default}
+.work-rail-arrow[aria-disabled=false]:hover{background:#dcebf3}
+.work-rail-arrow svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.portfolio-home .portfolio-selected-grid{
+  --work-gap:clamp(12px,2vw,24px);
+  display:flex;gap:var(--work-gap);min-width:0;
+  padding:5px 5px 12px;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  scroll-padding-inline:5px;scrollbar-width:thin;scrollbar-color:#8299aa transparent;
+}
+.portfolio-home .portfolio-selected-grid > *{min-width:0;flex:0 0 calc((100% - 2 * var(--work-gap) - 20px)/2);scroll-snap-align:start}
+.work-rail-card{display:block;color:#142131;text-decoration:none}
+.work-rail-card h3{margin:.28rem 0 0;font-size:clamp(1.16rem,2.3vw,1.6rem);line-height:1.2;letter-spacing:-.02em}
+.work-rail-card h3 span{margin-left:.35rem;color:#255e7b}
+.work-rail-card:hover h3,.work-rail-card:focus-visible h3{text-decoration:underline;text-underline-offset:.2em}
+.portfolio-home .work-rail-card:focus-visible,.portfolio-home .portfolio-selected-grid a:focus-visible,.work-rail-arrow:focus-visible,.portfolio-home .portfolio-selected-grid:focus-visible{outline:2px solid #255e7b;outline-offset:2px}
+.work-image-rocket-structures img{object-fit:contain;background:#e8eff4}
+.work-image-carabiner-fea img,.work-image-cnc-putter img,.work-image-rocket-propulsion img{object-fit:contain;background:#f8fafb}
+.work-type{display:grid;align-content:end;justify-items:start;gap:7px;padding:clamp(16px,4vw,44px);color:#193146}
+.work-type span{display:block;border-top:2px solid currentColor;padding-top:.35em;font-size:clamp(1.45rem,4.4vw,3.8rem);font-weight:700;letter-spacing:-.04em;line-height:1.01}
+.work-type small{font-size:clamp(.75rem,1.4vw,1rem);color:inherit}
+.work-tone-0{background:#e0eaf1}.work-tone-1{background:#dfebe9}.work-tone-2{background:#e5eaf1}
+@media(max-width:680px){
+  .portfolio-home .portfolio-selected-grid > *{flex-basis:calc(100% - 24px - var(--work-gap))}
+  .work-rail-position{display:none}
+}
+@media print{
+  .work-rail-tools{display:none!important}
+  .portfolio-home .portfolio-selected-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .portfolio-home .portfolio-selected-grid > *{break-inside:avoid}
+}

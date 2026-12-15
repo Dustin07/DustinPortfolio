@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-14 — Turn Selected Work into a horizontal gallery
+
+- Kept the WAAM fixture image and NASA monitoring diagram first and placed every portfolio case in the gallery. Boeing and PCC are next; their permanent homepage shortcuts and the searchable library remain.
+- Added native horizontal scrolling with a visible next-card edge, arrows, keyboard navigation, a position indicator, and no autoplay. Reduced motion and page-wide pause skip animated scrolling. Project links and native scrolling work without scripting.
+- Reused public photographs, plots, and original design artifacts. Cases without cleared imagery get clean, factual text treatments, not fabricated illustrations.
+- Affected homepage, gallery assets, asset versioning and portfolio tests. Local checks passed; production is verified separately.
+
 ## 2026-12-14 — Make major internships visible and keep Experience upright
 
 - Gave NASA Marshall and the current Michigan research equal-sized Selected Work features. Restored Boeing's 767 protective covers as the first More Projects link and kept PCC's gating case beside it. The hero copy and original photographs are unchanged.
