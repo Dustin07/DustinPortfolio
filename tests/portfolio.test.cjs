@@ -184,12 +184,14 @@ test('single results and unrelated cases retain ordinary project navigation',()=
 test('saved selections reject external and malformed project paths',()=>{for(const href of ['https://example.invalid/steal.html','javascript:alert(1)','../index.html','projects/../index.html','projects/ergonomic-tools.html?q=redirect']){const saved={...selectedBoeing,matches:[selectedBoeing.matches[0],{href,title:'Invalid'}]};assert.equal(caseNavigationFixture(saved).next.attrs['aria-label'],'Next Project: Other Project');}});
 test('duplicate saved entries cannot turn Next into the same case',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],selectedBoeing.matches[0]]});assert.equal(f.next.attrs['aria-label'],'Next Project: Other Project');});
 test('saved labels are bounded and inserted as plain text',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],{href:'projects/ergonomic-tools.html',title:'<b>'+ 'x'.repeat(200)+'</b>'}]});assert.equal(f.next.textContent.length,'Next Result: '.length+160+' →'.length);assert.ok(f.next.textContent.startsWith('Next Result: <b>'));assert.equal(f.next.innerHTML,undefined);});
-test('browse shortcuts replace the repeated list without hiding internships',()=>{
+test('the project library has one entry point and internships stay in the rail',()=>{
   const index=home.match(/id="more-work"[^>]*>([\s\S]*?)<details class="project-library"/)[1];
-  assert.deepEqual([...index.matchAll(/href="(projects\/[^"]+)"/g)].map(match=>match[1]),['projects/protective-covers.html','projects/gating-optimization.html']);
+  assert.doesNotMatch(index,/href="projects\//);
+  const rail=home.split('id="selected-projects"')[1].split('</section>')[0];
+  for(const project of ['nasa-manufacturing','protective-covers','gating-optimization']) assert.ok(rail.includes('projects/'+project+'.html'));
   assert.equal(home.includes('class="editorial-index"'),false);
   assert.equal((home.match(/class="portfolio-feature-link"/g)||[]).length,2);
-  assert.match(home,/<details class="project-library" id="project-library"><summary>Browse all 14 projects/);
+  assert.match(home,/<details class="project-library" id="project-library"><summary>Browse all projects/);
   assert.match(home,/class="work-skip sr-only" href="#more-work"/);
   assert.match(home,/<span class="sr-only" role="status" data-work-status>/);
   assert.match(home,/waam-cell-hero-mobile-540\.webp 540w, images\/waam-cell-hero-mobile\.webp 810w/);
@@ -223,7 +225,7 @@ test('home offers lightweight responsive hero images and an experience résumé 
   assert.match(hero,/<source media="\(max-width: 760px\)" srcset="images\/waam-cell-hero-mobile-540\.webp 540w, images\/waam-cell-hero-mobile\.webp 810w" sizes="100vw"/);
   assert.ok(fs.statSync(path.join(__dirname,'../images/waam-cell-hero-mobile.webp')).size < 70000);
   assert.match(home,/<section class="experience shell"[\s\S]*?<\/details>[\s\S]*?<a[^>]*href="documents\/dustin-leung-resume\.pdf"[^>]*>Resume \(PDF\)/);
-  assert.match(home,/<button class="copy-email"[^>]*>[\s\S]*?Copy personal email<\/button>/);
+  assert.equal((home.match(/Resume \(PDF\)/g)||[]).length,1);
 });
 test('the homepage headline names the research and the byline identifies Dustin',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];

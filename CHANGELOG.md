@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Give the homepage a shorter ending
+
+- Removed repeat Boeing and PCC shortcuts under Selected Work; both remain in the full 14-project rail and searchable library. “Browse all projects” is the single secondary entry under the rail.
+- Kept Experience & Education collapsed, with its adjacent Resume link now the only one on the homepage. Contact has just the two labeled email links and LinkedIn; the copy control and its script are no longer loaded. Tightened the section spacing.
+- The wordmark, hero, research result, professional content, case pages, and quiet footer links are unchanged. Checked links, filters, disclosures, and asset versions; GitHub Pages verification is recorded separately.
+
 ## 2026-12-15 — Give the portfolio a photo-led editorial layout
 
 - Supersedes the plain sans-serif masthead with a small self-hosted Allura script wordmark. The name is still real link text; project copy and navigation remain unscripted.

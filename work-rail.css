@@ -3,9 +3,6 @@
 .portfolio-home .work-rail-heading h2{margin:0;min-width:0}
 .work-skip.sr-only:focus{position:static;display:inline-flex;align-items:center;width:auto;height:auto;min-height:44px;margin:0 0 .4rem;padding:0 .45rem;overflow:visible;clip-path:none;white-space:normal}
 .portfolio-home #more-work{scroll-margin-top:var(--header-offset,5rem)}
-.portfolio-home .work-shortcuts{display:flex;flex-wrap:wrap;gap:0 1.45rem;margin-bottom:.55rem}
-.portfolio-home .work-shortcuts a{display:inline-flex;align-items:center;gap:.4em;min-height:44px;color:#244d69;font-size:.875rem;font-weight:650;text-decoration:none}
-.portfolio-home .work-shortcuts a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
 .work-rail-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .work-rail-position{color:#465769;font-size:.79rem;min-width:4.7rem;text-align:right;font-variant-numeric:tabular-nums}
 .work-rail-arrow{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #a9bbc9;border-radius:50%;background:#f8fbfe;color:#15364e;cursor:pointer}
@@ -102,7 +99,7 @@
 
  .portfolio-home .research-band,.portfolio-home .portfolio-work-band,
  .portfolio-home .editorial-more,.portfolio-home .contact{background:none;border:0}
- .portfolio-home :is(.mi-research-feature,.portfolio-selected,.editorial-more>.shell,.contact-inner){border-top:1px solid var(--page-rule)}
+ .portfolio-home :is(.mi-research-feature,.portfolio-selected,.contact-inner){border-top:1px solid var(--page-rule)}
  .portfolio-home .mi-research-feature{align-items:start;padding-block:clamp(30px,5.5vw,69px)}
  .portfolio-home :is(.research-copy h2,.portfolio-selected h2,.contact h2){
   font:400 clamp(2rem,4vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.04em;
@@ -125,11 +122,15 @@
  .portfolio-home .work-rail-arrow{border-color:transparent;background:transparent;border-radius:0;color:var(--blue)}
  .portfolio-home .work-rail-arrow[aria-disabled=false]:hover{background:none;text-decoration:underline}
  .portfolio-home .work-rail-arrow[aria-disabled=false]:hover svg{stroke-width:2.4}
- .portfolio-home .editorial-more{padding-block:0 clamp(24px,3vw,40px)}
- .portfolio-home .editorial-more>.shell{padding-top:.7rem}
+ .portfolio-home .portfolio-selected{padding-bottom:.6rem}
+ .portfolio-home .editorial-more{padding-block:0 clamp(20px,2.8vw,36px)}
+ .portfolio-home .editorial-more>.shell{padding-top:0}
+ .portfolio-home .project-library:not([open])>summary{border-bottom:0}
  .portfolio-home .timeline-item .timeline-card{border-radius:0!important;box-shadow:none}
  .portfolio-home #contact{padding:0}
- .portfolio-home .contact-inner{padding-block:clamp(24px,4vw,50px)}
+ .portfolio-home .contact-inner{padding-block:clamp(20px,3.5vw,40px);gap:clamp(12px,2.4vw,32px)}
+ .portfolio-home .contact .contact-links{gap:0 1rem}
+ .portfolio-home .contact .contact-links a{display:inline-flex;align-items:center;min-height:44px;min-width:0;padding:0;border:0;border-radius:0;text-decoration:underline;text-underline-offset:.22em}
  .portfolio-home .portfolio-footer{border-top:1px solid var(--page-rule)}
 }
 @media screen and (max-width:760px) and (forced-colors:none){
@@ -148,8 +149,6 @@
  .portfolio-home .project-card,.portfolio-home .project-card:nth-child(even){padding-inline:0;border-inline:0;border-bottom:0;border-radius:0!important}
  .portfolio-home .project-card:hover,.portfolio-home .project-card:focus-within{transform:none;box-shadow:none}
  .portfolio-home .project-card .card-preview{display:none}
- .portfolio-home .contact .copy-email{border:0;padding-inline:0;text-decoration:underline;text-underline-offset:.24em;background:none}
- .portfolio-home .email-copy-fallback label{color:var(--muted)}
 }
 
 @media screen and (forced-colors:none){
