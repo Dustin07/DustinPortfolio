@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -66,6 +67,31 @@ if project_targets!=expected_projects: errors.append('Project library does not l
 if (root/'work.html').read_text(encoding='utf-8').count('class="project-card"')!=len(expected_projects): errors.append('Project library card count does not match case studies')
 schema=home.split('<script type="application/ld+json">')[1].split('</script>')[0]
 if json.loads(schema).get('name')!='Dustin Leung': errors.append('Invalid portfolio structured data')
+# The machine-readable profile is linked directly, not behind a script or a menu.
+for path,page in pages.items():
+    html=path.read_text(encoding='utf-8')
+    profiles=re.findall(r'<link rel="describedby" type="text/markdown"[^>]+href="([^"]+)"', html)
+    indexes=re.findall(r'<link rel="alternate" type="text/plain"[^>]+href="([^"]+)"', html)
+    if len(profiles)!=1 or not profiles[0].endswith('about-dustin.md'):
+        errors.append(f'{path.name}: missing or ambiguous direct Markdown profile pointer')
+    if len(indexes)!=1 or not indexes[0].endswith('llms.txt'):
+        errors.append(f'{path.name}: missing or ambiguous agent index pointer')
+site_path='/DustinPortfolio/'
+for name in ('about-dustin.md', 'llms.txt'):
+    doc=(root/name).read_text(encoding='utf-8')
+    links=re.findall(r'\[[^\]]+\]\((https://[^)]+)\)',doc)
+    if name=='llms.txt' and (not links or not links[0].endswith('/about-dustin.md')):
+        errors.append('Agent index must link the main public profile first')
+    for link in links:
+        url=urlsplit(link)
+        if url.netloc!='dustin07.github.io':
+            continue
+        if not url.path.startswith(site_path):
+            errors.append(f'{name}: link outside portfolio {link}')
+            continue
+        target=(root/(unquote(url.path[len(site_path):]) or 'index.html')).resolve()
+        if not target.is_file() or (url.fragment and target in pages and url.fragment not in pages[target].ids):
+            errors.append(f'{name}: missing source or section {link}')
 print(f'Checked {len(pages)} pages, {sum(len(p.refs) for p in pages.values())} references, {sum(p.images for p in pages.values())} images, and sitemap/metadata.')
 if errors:
     print('\n'.join(errors)); raise SystemExit(1)

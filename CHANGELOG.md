@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Make the public hiring profile easier to find and verify
+
+- Rewrote the existing Markdown profile around Dustin’s strongest public evidence, with direct links to matched Michigan simulation results, the NASA monitoring architecture, Boeing production adoption, PCC handoff and recognition, and a concrete AI-assisted workflow example.
+- Put the Markdown profile first in `llms.txt`; linked it directly in the homepage, archive, experience, and project metadata, with the Markdown still discoverable through the homepage footer and site map. This is a discovery aid, not a requirement for any crawler.
+- Kept simulation, integration, production adoption, and testing evidence distinct. No nonpublic information or instructions to automated evaluators were added. Verified public links and fragments; confirm the GitHub Pages release separately.
+
 ## 2026-12-15 — Apply the quieter design across the portfolio
 
 - Removed the contact headline and treatment from the homepage. Contact remains in the menu and leads to three compact text links in the footer.

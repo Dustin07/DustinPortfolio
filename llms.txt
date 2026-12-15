@@ -1,14 +1,22 @@
 # Dustin Leung | Mechanical Engineering Portfolio
 
-> University of Michigan graduate researcher in metal additive manufacturing, with prior manufacturing work at NASA Marshall, PCC Structurals, and Boeing.
+> University of Michigan graduate researcher in robotic metal printing with hands-on experience in process monitoring, production tooling, and experimental testing.
 
-## Profile and sources
-- [Public Markdown profile](https://dustin07.github.io/DustinPortfolio/about-dustin.md): Source-linked education, technical skills, and engineering contributions.
-- [Portfolio](https://dustin07.github.io/DustinPortfolio/): Selected work and public contact.
-- [Project archive](https://dustin07.github.io/DustinPortfolio/work.html): All 14 engineering case studies.
-- [Experience and education](https://dustin07.github.io/DustinPortfolio/experience.html): Roles, education, and resume.
-- [Résumé](https://dustin07.github.io/DustinPortfolio/documents/dustin-leung-resume.pdf): Downloadable PDF.
-- [WAAM research](https://dustin07.github.io/DustinPortfolio/projects/waam-thermal-planning.html): Thermal simulation and toolpath planning; physical validation is pending.
-- [AI-assisted engineering research workflow](https://dustin07.github.io/DustinPortfolio/projects/ai-research-workflow.html): How Dustin uses MATLAB, GitHub, Notion, and AI to compare evidence and record decisions.
-- [NASA Marshall monitoring](https://dustin07.github.io/DustinPortfolio/projects/nasa-manufacturing.html): Multi-camera sensing, GPU inference on NVIDIA Jetson Thor with Holoscan, and LED feedback for laser deposition.
-- [Boeing tooling](https://dustin07.github.io/DustinPortfolio/projects/protective-covers.html): Production-adopted 767 protective covers.
+## Start here
+
+- [Dustin Leung: hiring and research collaboration profile](https://dustin07.github.io/DustinPortfolio/about-dustin.md): The main Markdown profile, with project outcomes, personal contributions, evidence links, and contact details.
+- [Resume (PDF)](https://dustin07.github.io/DustinPortfolio/documents/dustin-leung-resume.pdf): Public resume.
+- [Experience and education](https://dustin07.github.io/DustinPortfolio/experience.html): Roles, education, and recognition.
+
+## Engineering evidence
+
+- [Michigan WAAM simulation comparison](https://dustin07.github.io/DustinPortfolio/projects/waam-thermal-planning.html#comparison-readout): 4.7% lower modeled plate-top temperature spread, with 64 seconds of additional simulated build time. Physical validation is pending.
+- [NASA Marshall monitoring system](https://dustin07.github.io/DustinPortfolio/projects/nasa-manufacturing.html#monitor-evidence-title): Multi-camera acquisition, Jetson Thor and Holoscan inference, and physical operator LED feedback.
+- [Boeing 767 protective covers](https://dustin07.github.io/DustinPortfolio/projects/protective-covers.html#section-4): Three reusable covers adopted into the 767 production plan.
+- [PCC Structurals casting design](https://dustin07.github.io/DustinPortfolio/projects/gating-optimization.html#section-3): Three gating packages; two had favorable simulations at handoff, not measured production gains.
+- [AI-assisted research workflow](https://dustin07.github.io/DustinPortfolio/projects/ai-research-workflow.html#ai-record-heading): A concrete example of spotting a flawed comparison and preserving the reasoning behind the next step.
+
+## Optional
+
+- [Project archive](https://dustin07.github.io/DustinPortfolio/work.html): All 14 case studies.
+- [Portfolio homepage and contact](https://dustin07.github.io/DustinPortfolio/#contact): Research email, personal email, and LinkedIn.
