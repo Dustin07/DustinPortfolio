@@ -257,3 +257,11 @@ test('the home evidence is a labeled simulation, and employer leads distinguish 
   assert.match(read('projects/protective-covers.html'),/class="case-summary">I designed three reusable TPU covers that Boeing adopted/);
   assert.match(read('projects/gating-optimization.html'),/class="case-summary">[^<]*favorable simulations at handoff\. Customer approval was pending/);
 });
+
+test('the NASA case and homepage identify Jetson Thor and distinguish its reference photo',()=>{
+  const nasa=read('projects/nasa-manufacturing.html');
+  assert.match(nasa,/class="case-summary">[^<]*NVIDIA Jetson Thor[^<]*Holoscan/);
+  assert.match(nasa,/Reference photo of the developer kit, not the NASA unit/);
+  assert.match(nasa,/creativecommons\.org\/licenses\/by-sa\/4\.0/);
+  assert.match(home,/NVIDIA Jetson Thor · Holoscan · Operator LEDs/);
+});

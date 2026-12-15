@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Show the Jetson Thor used at NASA Marshall
+
+- Named NVIDIA Jetson Thor and Holoscan in the case introduction, the pipeline, the Selected Work card, and the machine-readable profile.
+- Added a cropped, CC BY-SA reference photograph of the developer kit with attribution and clear labeling that it does not show the NASA unit. The separate Raspberry Pi documentation case remains unchanged.
+- Verified source links, image dimensions, claims, and project regressions. Production checks are separate.
+
 ## 2026-12-15 — Three portfolio improvement passes
 
 1. First impression. Rebuilt the hero as a clean split instead of laying the welding image behind the headline fade. The real welding photo gets a sharp, independent crop with a small caption. The original NASA portrait and both lead case links remain. The new five-word headline explains the research question without adding a paragraph.

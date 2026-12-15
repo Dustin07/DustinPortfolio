@@ -12,7 +12,7 @@ Updated: December 14, 2026. Scope: a factual summary of Dustin’s public portfo
 ## Selected engineering work
 
 - **[Michigan WAAM thermal planning](https://dustin07.github.io/DustinPortfolio/projects/waam-thermal-planning.html):** Develops MATLAB thermal models, CAD-to-path workflows, and matched deposition-sequence comparisons. The question is how the order of welding changes heat buildup, cooling delays, and modeled print time. The portfolio does not claim a measured reduction in distortion.
-- **[NASA Marshall in-space manufacturing monitoring](https://dustin07.github.io/DustinPortfolio/projects/nasa-manufacturing.html):** Integrated multi-camera sensing, GPU inference with NVIDIA Holoscan, and physical LED feedback for a laser directed energy deposition research system. Separated camera capture from analysis so each could run at its own rate.
+- **[NASA Marshall in-space manufacturing monitoring](https://dustin07.github.io/DustinPortfolio/projects/nasa-manufacturing.html):** Integrated multi-camera sensing, GPU inference with NVIDIA Holoscan on Jetson Thor, and physical LED feedback for a laser directed energy deposition research system. Separated camera capture from analysis so each could run at its own rate.
 - **[NASA Marshall local documentation assistant](https://dustin07.github.io/DustinPortfolio/projects/nasa-documentation-assistant.html):** Built a separate Raspberry Pi assistant that retrieved laser deposition documentation using a local language model. This is distinct from the real-time monitoring system.
 - **[Boeing 767 protective covers](https://dustin07.github.io/DustinPortfolio/projects/protective-covers.html):** Designed reusable TPU protective covers adopted into the 767 production plan, as documented in the case study. Also designed [ergonomic retrofit attachments](https://dustin07.github.io/DustinPortfolio/projects/ergonomic-tools.html) for the production team.
 - **[PCC Structurals gating optimization](https://dustin07.github.io/DustinPortfolio/projects/gating-optimization.html):** Completed three gate designs. Two showed favorable solidification-modeling results at handoff; that is not a claim of measured production improvement. Received the 2025 PCC Innovation & Impact Intern Award.
@@ -27,7 +27,7 @@ Updated: December 14, 2026. Scope: a factual summary of Dustin’s public portfo
 - MATLAB, Python, and C++ for simulation, analysis, and engineering tools.
 - SolidWorks, CATIA, Siemens NX, Fusion 360, Inventor, and Onshape for CAD and tooling.
 - Ansys, ProCAST, PolyWorks, and scan-to-CAD workflows for analysis and inspection.
-- NVIDIA Jetson, Holoscan, Raspberry Pi, Arduino, and computer vision for instrumentation and process monitoring.
+- NVIDIA Jetson Thor, Holoscan, Raspberry Pi, Arduino, and computer vision for instrumentation and process monitoring.
 
 ## Public references
 
