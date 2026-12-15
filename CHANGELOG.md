@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-14 — Make major internships visible and keep Experience upright
+
+- Gave NASA Marshall and the current Michigan research equal-sized Selected Work features. Restored Boeing's 767 protective covers as the first More Projects link and kept PCC's gating case beside it. The hero copy and original photographs are unchanged.
+- Kept the Experience title and plus/minus marker upright on open and close, overriding the legacy rotation for library disclosures only where it affected Experience. Resume remains reachable with the timeline closed.
+- Updated the homepage and navigation tests. Deployment and the real browser toggle are verified separately.
+
 ## 2026-12-14 — Make the engineering decisions easier to see
 
 - Matched the hero action to weld sequencing and added a quiet NASA shortcut. Aligned the hero with Selected Work, reduced the transition rule, and used a tighter mobile crop of the original lab photograph. The portrait and short headline are unchanged.

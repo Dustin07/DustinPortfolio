@@ -186,9 +186,14 @@ test('duplicate saved entries cannot turn Next into the same case',()=>{const f=
 test('saved labels are bounded and inserted as plain text',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],{href:'projects/ergonomic-tools.html',title:'<b>'+ 'x'.repeat(200)+'</b>'}]});assert.equal(f.next.textContent.length,'Next Result: '.length+160+' →'.length);assert.ok(f.next.textContent.startsWith('Next Result: <b>'));assert.equal(f.next.innerHTML,undefined);});
 test('the homepage separates the primary case, research, and project index',()=>{
   const rows=home.match(/<ul class="editorial-index">([\s\S]*?)<\/ul>/)[1];
-  assert.deepEqual([...rows.matchAll(/class="editorial-row" href="([^"]+)"/g)].map(match=>match[1]),['projects/gating-optimization.html','projects/rocket-structures.html','projects/ai-research-workflow.html']);
+  assert.deepEqual([...rows.matchAll(/class="editorial-row" href="([^"]+)"/g)].map(match=>match[1]),['projects/protective-covers.html','projects/gating-optimization.html','projects/rocket-structures.html','projects/ai-research-workflow.html']);
   assert.equal((home.match(/class="portfolio-feature-link"/g)||[]).length,2);
   assert.match(home,/<details class="project-library" id="project-library"><summary>Browse All 14 Projects/);
+});
+test('the experience disclosure changes its symbol without flipping the title',()=>{
+  assert.match(home,/<details class="portfolio-experience"><summary><span>Experience &amp; education<\/span><span class="portfolio-disclosure-icon" aria-hidden="true"><\/span><\/summary>/);
+  assert.match(home,/\.portfolio-home \.portfolio-experience > summary > span\{transform:none;transition:none\}/);
+  assert.match(home,/\.portfolio-experience\[open\] \.portfolio-disclosure-icon::before\{content:"−"\}/);
 });
 test('full degree details appear once, in the timeline',()=>{
   for(const degree of ['B.S. Mechanical Engineering · Aerospace Engineering Option','M.S. Mechanical Engineering · Expected May 2028']) assert.equal(home.split(degree).length-1,1);
