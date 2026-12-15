@@ -162,7 +162,8 @@
 .portfolio-front :is(#research,#work,#contact),.portfolio-archive #project-library,.portfolio-experience-page :is(#experience,#nasa-experience){scroll-margin-top:var(--nav-clearance,5.5rem)}
 .portfolio-front .front-selected,.portfolio-front .front-footer{border-top:1px solid var(--page-rule,#d7dadd)}
 .portfolio-front .front-selected{padding-block:clamp(1.5rem,3.8vw,3rem)}
-.front-selected h2,.portfolio-page-heading h1{font:400 clamp(2.1rem,4.7vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0 0 .65em}
+.front-selected h2{font:650 .875rem/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin:0 0 .8rem}
+.portfolio-page-heading h1{font:400 clamp(2.1rem,4.7vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0 0 .65em}
 .front-selected ul{list-style:none;margin:0;padding:0}
 .front-selected li{border-top:1px solid var(--page-rule,#d7dadd)}
 .front-selected li a{display:grid;grid-template-columns:minmax(7rem,.35fr) minmax(0,1fr) auto;align-items:baseline;gap:.65rem 1.2rem;text-decoration:none;color:var(--ink);min-height:44px;padding:.9rem 0}

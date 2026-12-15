@@ -24,6 +24,11 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Quiet the Selected work heading
+
+- Replaced the homepage’s large serif section heading with a small sans-serif label so the NASA and Boeing titles lead. Capitalized Mechanical Engineering in the byline. The cursive name, hero title, and other pages’ heading styles are unchanged.
+- Verified links, asset versions, and the homepage layout; confirm GitHub Pages separately.
+
 ## 2026-12-15 — Give the homepage, archive, and timeline distinct jobs
 
 - The homepage ends after two direct employer case links (NASA Marshall and Boeing), an All projects link, and compact contact links. Michigan stays first with the original lab photo and portrait; the verified simulation comparison remains in the linked WAAM case rather than being repeated.
