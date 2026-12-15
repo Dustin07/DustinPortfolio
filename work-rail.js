@@ -5,8 +5,9 @@
   const prev = tools.querySelector('[data-work-prev]');
   const next = tools.querySelector('[data-work-next]');
   const position = tools.querySelector('.work-rail-position');
+  const status = tools.querySelector('[data-work-status]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0, pending = null, timer = 0;
+  let frame = 0, pending = null, timer = 0, announceTimer = 0, lastRange = '';
   const limit = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
   function stops() {
     const first = rail.firstElementChild.getBoundingClientRect().left;
@@ -26,7 +27,21 @@
     });
     if (visible.length) {
       const range = visible.length > 1 ? visible[0] + '–' + visible.at(-1) : visible[0];
-      position.textContent = range + ' / ' + rail.children.length;
+      const label = visible.length === 1
+        ? 'Project ' + range
+        : 'Projects ' + visible[0] + ' to ' + visible.at(-1);
+      const message = label + ' of ' + rail.children.length;
+      if (message !== lastRange) {
+        clearTimeout(announceTimer);
+        const hadRange = Boolean(lastRange);
+        lastRange = message;
+        position.textContent = range + ' / ' + rail.children.length;
+        if (hadRange && status) {
+          announceTimer = setTimeout(() => {
+            if (status.textContent !== message) status.textContent = message;
+          }, 220);
+        }
+      }
     }
   }
   function queueRefresh() { if (!frame) frame = requestAnimationFrame(refresh); }

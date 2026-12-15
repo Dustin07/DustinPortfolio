@@ -29,14 +29,6 @@
  .portfolio-home .editorial-copy>a {display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
  .portfolio-home .editorial-more {border-top:1px solid var(--editorial-line);border-bottom:0;padding-block:clamp(36px,5vw,60px)}
  .portfolio-home .editorial-more .section-heading {margin-bottom:18px}
- .portfolio-home .editorial-index {list-style:none;padding:0;margin:0;border-top:1px solid var(--editorial-line)}
- .portfolio-home .editorial-row {
-   display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.2fr) minmax(0,1.65fr) auto;
-   align-items:baseline;gap:8px 18px;min-height:52px;padding:14px 0;text-decoration:none;border-bottom:1px solid var(--editorial-line)
- }
- .portfolio-home .editorial-row span {font-size:.84rem;color:var(--muted)}
- .portfolio-home .editorial-row span:last-child {color:var(--editorial-red);font-size:1rem}
- .portfolio-home .editorial-row:hover strong,.portfolio-home .editorial-row:focus-visible strong {text-decoration:underline}
  .portfolio-home .project-library,.portfolio-home .project-library>summary,.portfolio-home .library-content {background:#fff;border:0;border-radius:0;box-shadow:none}
  .portfolio-home .project-library>summary {padding-inline:0;border-bottom:1px solid var(--editorial-line)}
  .portfolio-home .library-content {padding-inline:0}
@@ -59,9 +51,6 @@
  .portfolio-home .hero-portrait {grid-row:auto;justify-self:end}
  .portfolio-home .hero h1 {font-size:clamp(2.65rem,8vw,4.25rem)}
  .portfolio-home .editorial-feature,.portfolio-home .current-research {grid-template-columns:1fr}
- .portfolio-home .editorial-row {grid-template-columns:minmax(0,1fr) auto}
- .portfolio-home .editorial-row span:not(:last-child),.portfolio-home .editorial-row strong {grid-column:1}
- .portfolio-home .editorial-row span:last-child {grid-column:2;grid-row:2}
 }
 @media screen and (max-width:520px) and (forced-colors:none) {
  .portfolio-home .hero {display:flex;align-items:flex-start;flex-direction:column;gap:20px;padding-top:30px}

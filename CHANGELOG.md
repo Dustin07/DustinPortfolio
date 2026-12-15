@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Shorten the path from the gallery to search
+
+- Replaced the repeated More Projects list with short Boeing and PCC links and a nearby searchable project library. All 14 gallery cards, the first four positions, hero and NASA links stay in place.
+- Added a keyboard skip link past all 14 cards and a polite position update after scrolling settles. The compact visual position cue remains available on phones wider than 360 CSS pixels without shrinking the arrow targets.
+- Added a smaller mobile WebP using the same welding photo crop (30 KB instead of 63 KB when selected); higher-density phones keep the existing variant.
+- Updated homepage, gallery assets and tests. Local checks cover gallery order, accessible feedback, valid links, the searchable library, and responsive image references. Verify GitHub Pages and the live visitor flow separately.
+
 ## 2026-12-14 — Turn Selected Work into a horizontal gallery
 
 - Kept the WAAM fixture image and NASA monitoring diagram first and placed every portfolio case in the gallery. Boeing and PCC are next; their permanent homepage shortcuts and the searchable library remain.

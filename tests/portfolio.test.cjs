@@ -184,11 +184,15 @@ test('single results and unrelated cases retain ordinary project navigation',()=
 test('saved selections reject external and malformed project paths',()=>{for(const href of ['https://example.invalid/steal.html','javascript:alert(1)','../index.html','projects/../index.html','projects/ergonomic-tools.html?q=redirect']){const saved={...selectedBoeing,matches:[selectedBoeing.matches[0],{href,title:'Invalid'}]};assert.equal(caseNavigationFixture(saved).next.attrs['aria-label'],'Next Project: Other Project');}});
 test('duplicate saved entries cannot turn Next into the same case',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],selectedBoeing.matches[0]]});assert.equal(f.next.attrs['aria-label'],'Next Project: Other Project');});
 test('saved labels are bounded and inserted as plain text',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],{href:'projects/ergonomic-tools.html',title:'<b>'+ 'x'.repeat(200)+'</b>'}]});assert.equal(f.next.textContent.length,'Next Result: '.length+160+' →'.length);assert.ok(f.next.textContent.startsWith('Next Result: <b>'));assert.equal(f.next.innerHTML,undefined);});
-test('the homepage separates the primary case, research, and project index',()=>{
-  const rows=home.match(/<ul class="editorial-index">([\s\S]*?)<\/ul>/)[1];
-  assert.deepEqual([...rows.matchAll(/class="editorial-row" href="([^"]+)"/g)].map(match=>match[1]),['projects/protective-covers.html','projects/gating-optimization.html','projects/rocket-structures.html','projects/ai-research-workflow.html']);
+test('browse shortcuts replace the repeated list without hiding internships',()=>{
+  const index=home.match(/id="more-work"[^>]*>([\s\S]*?)<details class="project-library"/)[1];
+  assert.deepEqual([...index.matchAll(/href="(projects\/[^"]+)"/g)].map(match=>match[1]),['projects/protective-covers.html','projects/gating-optimization.html']);
+  assert.equal(home.includes('class="editorial-index"'),false);
   assert.equal((home.match(/class="portfolio-feature-link"/g)||[]).length,2);
-  assert.match(home,/<details class="project-library" id="project-library"><summary>Browse All 14 Projects/);
+  assert.match(home,/<details class="project-library" id="project-library"><summary>Browse all 14 projects/);
+  assert.match(home,/class="work-skip sr-only" href="#more-work"/);
+  assert.match(home,/<span class="sr-only" role="status" data-work-status>/);
+  assert.match(home,/waam-cell-hero-mobile-540\.webp 540w, images\/waam-cell-hero-mobile\.webp 810w/);
 });
 test('the experience disclosure changes its symbol without flipping the title',()=>{
   assert.match(home,/<details class="portfolio-experience"><summary><span>Experience &amp; education<\/span><span class="portfolio-disclosure-icon" aria-hidden="true"><\/span><\/summary>/);
@@ -216,7 +220,7 @@ test('home offers lightweight responsive hero images and an experience résumé 
     assert.ok(hero.includes(file),file); assert.ok(fs.statSync(path.join(__dirname,'../images',file)).size < 50000,file);
   }
   assert.equal((hero.match(/srcset="/g)||[]).length,3);
-  assert.match(hero,/<source media="\(max-width: 760px\)" srcset="images\/waam-cell-hero-mobile\.webp"/);
+  assert.match(hero,/<source media="\(max-width: 760px\)" srcset="images\/waam-cell-hero-mobile-540\.webp 540w, images\/waam-cell-hero-mobile\.webp 810w" sizes="100vw"/);
   assert.ok(fs.statSync(path.join(__dirname,'../images/waam-cell-hero-mobile.webp')).size < 70000);
   assert.match(home,/<section class="experience shell"[\s\S]*?<\/details>[\s\S]*?<a[^>]*href="documents\/dustin-leung-resume\.pdf"[^>]*>Resume \(PDF\)/);
   assert.match(home,/<button class="copy-email"[^>]*>[\s\S]*?Copy personal email<\/button>/);
@@ -426,7 +430,7 @@ test('Selected Work has all case links once with WAAM, NASA, Boeing and PCC firs
   assert.match(home,/id="selected-projects" role="region" aria-label="Scrollable project gallery" tabindex="0"/);
 });
 function workRailFixture({paused=false,reduced=false}={}) {
-  const rail=new Element(), controls=new Element(), prev=new Element(), next=new Element(), position=new Element();
+  const rail=new Element(), controls=new Element(), prev=new Element(), next=new Element(), position=new Element(), status=new Element();
   const frames=[], timers=[];
   rail.clientWidth=210;
   rail.scrollWidth=430;
@@ -436,13 +440,13 @@ function workRailFixture({paused=false,reduced=false}={}) {
   rail.firstElementChild=rail.children[0];
   const scrolled=[];
   rail.scrollTo=options=>{scrolled.push(options);rail.scrollLeft=options.left;rail.events.scroll();};
-  controls.querySelector=selector=>({'[data-work-prev]':prev,'[data-work-next]':next,'.work-rail-position':position}[selector]);
+  controls.querySelector=selector=>({'[data-work-prev]':prev,'[data-work-next]':next,'.work-rail-position':position,'[data-work-status]':status}[selector]);
   const doc={querySelector:selector=>({'#selected-projects':rail,'.work-rail-tools':controls}[selector]),documentElement:{classList:{contains:()=>false}}};
   const script=fs.readFileSync(path.join(__dirname,'../work-rail.js'),'utf8');
   vm.runInNewContext(script,{document:doc,sessionStorage:{getItem:()=>String(paused)},matchMedia:()=>({matches:reduced}),
     addEventListener(){},requestAnimationFrame(f){frames.push(f);return frames.length;},
     setTimeout(f){timers.push(f);return timers.length-1;},clearTimeout(i){timers[i]=null;}});
-  return {rail,prev,next,position,scrolled,flush:()=>{while(frames.length) frames.shift()();},finish:()=>timers.forEach(f=>f?.())};
+  return {rail,prev,next,position,status,scrolled,flush:()=>{while(frames.length) frames.shift()();},finish:()=>timers.forEach(f=>f?.())};
 }
 test('rail arrows advance one card, expose the end controls and never autoplay',()=>{
   const f=workRailFixture();
@@ -464,4 +468,14 @@ test('rail honors reduced motion, page pause and local keyboard navigation',()=>
     key(f.rail,'Home');f.flush();assert.equal(f.scrolled[1].left,0);
     key({},'ArrowRight');assert.equal(intercepted,2);
   }
+});
+
+test('rapid gallery moves announce only the final card range',()=>{
+  const f=workRailFixture();
+  assert.equal(f.status.textContent,'');
+  f.next.events.click();f.flush();
+  f.next.events.click();f.flush();
+  assert.equal(f.status.textContent,'');
+  f.finish();
+  assert.equal(f.status.textContent,'Projects 3 to 4 of 4');
 });
