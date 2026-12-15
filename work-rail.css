@@ -63,7 +63,7 @@
 
 /* One continuous canvas for the homepage. The lab photo supplies the color. */
 @media screen and (forced-colors:none){
- .portfolio-home{--ink:#222829;--muted:#4e585b;--blue:#2b535e;--page-rule:#d7dadd;--page-accent:#79503a}
+ .portfolio-home{--ink:#222829;--muted:#4e585b;--blue:#2b535e;--page-rule:#d7dadd;--page-accent:#3e6275}
  .portfolio-home .cell-hero{
   width:min(1100px,calc(100% - 48px));margin-inline:auto;
   display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);

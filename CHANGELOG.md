@@ -24,6 +24,10 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Cool the homepage research accent
+
+- Switched the homepage research label from brown to muted steel blue. Kept the white background, charcoal text, photos, typography, and layout. Verified the new foreground contrast, site links, and asset versions; confirm the GitHub Pages release separately.
+
 ## 2026-12-15 — Use modern display type and a research-first contact footer
 
 - Switched the homepage, archive, experience and case-study titles from Georgia to the platform sans-serif. Tuned weight and sizing for the longer project titles. The cursive wordmark and layout are unchanged.
