@@ -30,6 +30,7 @@ Current user instructions take precedence. A new request can deliberately replac
 - Paired the existing five-layer result (4.7% lower modeled spread) with its tradeoff (64 additional simulated seconds) and pending physical validation. No new results, partner materials, or print claims were published.
 - Retained all 14 gallery cases; NASA, Boeing and PCC open the rail while Michigan has its dedicated feature above it. The searchable library still starts with Michigan. This supersedes the original gallery ordering.
 - Checked the evidence labels, gallery ordering, local links, and asset versions. GitHub Pages deployment is verified separately.
+- Isolated the new layout from legacy glass-card styles so the feature aligns with the same centered column as Selected Work.
 
 ## 2026-12-15 — Show the Jetson Thor used at NASA Marshall
 

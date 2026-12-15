@@ -50,7 +50,7 @@ test('project numbers are sequential',()=>cards.forEach((card,index)=>assert.equ
 
 test('current WAAM research has a spotlight and leads the library',()=>{
   assert.equal(cards[0].target,'projects/waam-thermal-planning.html');
-  const spotlight=home.match(/<section class="shell research-spotlight"[\s\S]*?<\/section>/)[0];
+  const spotlight=home.match(/<section class="shell mi-research-feature"[\s\S]*?<\/section>/)[0];
   assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
   assert.match(spotlight,/Planning the next weld/);
   assert.ok(home.indexOf('id="research"') < home.indexOf('id="work"'));
@@ -254,7 +254,7 @@ console.log(`${total} engineering data and navigation checks passed.`);
 
 test('the home evidence is a labeled simulation, and employer leads distinguish adoption from handoff',()=>{
   assert.match(home,/Five-layer simulation/);
-  const research=home.match(/<section class="shell research-spotlight"[\s\S]*?<\/section>/)[0];
+  const research=home.match(/<section class="shell mi-research-feature"[\s\S]*?<\/section>/)[0];
   assert.match(research,/Mean plate-top temperature spread<\/dt><dd>−4\.7%/);
   assert.match(research,/Simulated build time<\/dt><dd>\+64 s/);
   assert.match(research,/Physical validation pending/);

@@ -47,7 +47,7 @@
 /* The current program is a full-width feature, independent of the project rail. */
 .cell-hero-kicker{margin:0 0 .6rem;color:#a9ccdf;font-size:.76rem;font-weight:680;letter-spacing:.035em}
 .research-band{background:#f4f8fa;color:#142131;border-top:1px solid #a8c0cd}
-.research-spotlight{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+.mi-research-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center;padding-block:clamp(32px,5vw,64px)}
 .research-kicker{margin:0 0 .48rem;color:#345872;font-size:.82rem;font-weight:700}
 .research-copy h2{margin:0 0 .55rem;color:#142131;font-size:clamp(1.95rem,4.1vw,3.15rem);letter-spacing:-.043em;line-height:1.05}
 .research-copy p:not(.research-kicker){margin:0;max-width:39ch;color:#415567;line-height:1.55}
@@ -61,5 +61,5 @@
 .research-readout dd{order:-1;margin:0 0 .22rem;color:#183c54;font-size:clamp(1.65rem,3.4vw,2.65rem);line-height:1;letter-spacing:-.04em;font-weight:740;white-space:nowrap}
 .research-readout p{margin:0;color:#415567;font-size:.8rem}
 @media(max-width:1070px){.cell-hero-kicker{grid-column:1/-1}}
-@media(max-width:680px){.research-spotlight{grid-template-columns:1fr;gap:1.2rem}}
+@media(max-width:680px){.mi-research-feature{grid-template-columns:1fr;gap:1.2rem}}
 @media (forced-colors:active){.research-band,.research-readout{border-color:CanvasText}}
