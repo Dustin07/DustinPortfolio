@@ -6,13 +6,15 @@ Project memory: read [CHANGELOG.md](CHANGELOG.md) for completed improvements, re
 
 ## Structure
 
-- `index.html`: introduction, Michigan research spotlight, project library, experience timeline, education, capabilities, and contact.
+- `index.html`: Michigan research introduction, two featured internship cases, and contact.
+- `work.html`: the 14-project gallery and searchable project library.
+- `experience.html`: experience, education, and the original Resume PDF.
 - `projects/`: case studies with contribution, decision, outcome, and evidence summaries.
-- `editorial.css`: homepage-only palette, feature schematic, and project-row layout; project-page reading styles are unchanged.
+- `editorial.css` and `work-rail.css`: shared editorial layouts for the homepage, archive, and experience page.
 - `styles.css`: responsive visual system, restrained surfaces, reading panels, and accessibility fallbacks.
 - `ambient.js`: site-wide motion preferences on a static neutral background. The tab-local pause control covers explanatory animations, smooth scrolling, and hover movement; system reduced motion takes priority. No decorative waves or scroll-linked background work is rendered.
 - `portfolio.js`: searchable project library, shareable filters, tab-local return preferences, compact phone navigation, active sections, and case-study print controls. No data is sent to an analytics service.
-- `contact.css`: homepage contact layout. The homepage shows only the research email, personal email, and LinkedIn. The earlier `contact.js` Copy Email component is retained in source but no longer loaded.
+- The homepage footer uses native email and LinkedIn links. Legacy `contact.css` and `contact.js` assets are retained in source but not loaded.
 - `figures.js`: native modal viewing for existing technical images, preserving source captions, vector descriptions, keyboard controls, and return focus. Unsupported browsers retain the readable inline figures.
 - `tensile.js`: lightweight eight-second dogbone loading/separation illustration on the rocket-materials case. It is schematic, not test footage or measured deformation. Local pause, system reduced motion, offscreen/hidden-tab pauses, static/print fallbacks, and the page-animation preference are honored. Run `node tests/tensile.test.cjs` when changing it.
 - `motion.js`: one-time, visible-only card entrances and brief project-grid movement after filtering. Results update immediately; focus changes, rapid filtering, hidden tabs, system reduced motion, and the page pause control cancel movement. Content is never hidden pending JavaScript. Shared easing also covers hover feedback, compact navigation, and progressively enhanced native disclosures. Run `node tests/motion.test.cjs` when changing it.

@@ -212,8 +212,8 @@
     if (previous?.focus !== 'All' && focusNames.has(previous?.focus)) params.set('focus', previous.focus);
     if (previous?.query.trim()) params.set('q', previous.query.trim());
     const query = params.toString();
-    document.querySelectorAll('.back, .case-bottom a[href="../index.html#project-library"]').forEach(link => {
-      link.setAttribute('href', '../index.html' + (query ? '?' + query : '') + '#project-library');
+    document.querySelectorAll('.back, .case-bottom a[href="../work.html#project-library"]').forEach(link => {
+      link.setAttribute('href', '../work.html' + (query ? '?' + query : '') + '#project-library');
     });
     const selection = previous?.matches || [];
     if (previous && categories.includes(previous.category) &&

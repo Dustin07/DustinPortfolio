@@ -93,7 +93,7 @@ test('one alternative match has a singular label',()=>{const f=fixture();f.click
 test('clear restores all and focuses search',()=>{const f=fixture();f.click('PCC');f.search('missing');f.elements['#project-reset'].events.click();assert.equal(f.shown().length,4);assert.equal(f.elements['#project-search'].focused,true);assert.equal(f.context.location.search,'');});
 test('Escape clears query but keeps category',()=>{const f=fixture();f.click('Academic');f.search('Ansys');f.elements['#project-search'].events.keydown({key:'Escape'});assert.equal(f.shown().length,2);assert.equal(f.context.location.searchParams.get('category'),'Academic');});
 test('shared link restores category and search',()=>{const f=fixture('https://example.test/DustinPortfolio/?category=Academic&q=Ansys#work');assert.deepEqual(f.shown(),['Carabiner FEA Ansys']);});
-test('return link restores session view and shareable URL',()=>{const f=fixture('https://example.test/DustinPortfolio/index.html#work',{category:'Boeing',query:'TPU'});assert.equal(f.shown().length,1);assert.equal(f.context.location.searchParams.get('q'),'TPU');});
+test('return link restores session view and shareable URL',()=>{const f=fixture('https://example.test/DustinPortfolio/work.html#work',{category:'Boeing',query:'TPU'});assert.equal(f.shown().length,1);assert.equal(f.context.location.searchParams.get('q'),'TPU');});
 test('fresh home ignores previous session filter',()=>{const f=fixture('https://example.test/DustinPortfolio/',{category:'PCC',query:'Tooling'});assert.equal(f.shown().length,4);});
 test('invalid category is safe',()=>{const f=fixture('https://example.test/DustinPortfolio/?category=unknown#work');assert.equal(f.shown().length,4);});
 test('blocked storage does not disable search',()=>{const f=fixture(undefined,null,true);f.search('FEA');assert.equal(f.shown().length,2);});
@@ -117,6 +117,8 @@ test('one-letter queries do not match arbitrary words',()=>{const f=fixture();f.
 test('adjacent DOM text blocks retain exact skill boundaries',()=>{const f=fixture(undefined,null,false,{categories:['All','Academic'],cards:[{text:'Siemens NX · Ansys · FEAView Project',dataset:{category:'Academic'},childNodes:[{childNodes:[{nodeType:3,textContent:'Siemens NX · Ansys · FEA'}]},{childNodes:[{nodeType:3,textContent:'View Project'}]}]}]});f.search('FEA');assert.equal(f.shown().length,1);f.search('NX');assert.equal(f.shown().length,1);f.search('Ansys');assert.equal(f.shown().length,1);});
 
 const home = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const archive = fs.readFileSync(path.join(__dirname, '../work.html'), 'utf8');
+const experience = fs.readFileSync(path.join(__dirname, '../experience.html'), 'utf8');
 function caseNavigationFixture(saved = null, storageBlocked = false, page = 'protective-covers.html') {
   const links = [new Element(), new Element()];
   const content = new Element();
@@ -144,7 +146,7 @@ function caseReturnFixture(saved = null, storageBlocked = false) {
   return caseNavigationFixture(scoped,storageBlocked).links.map(link => link.attrs.href);
 }
 test('case return links open the library directly for a fresh visitor', () => {
-  assert.deepEqual(caseReturnFixture(), ['../index.html#project-library', '../index.html#project-library']);
+  assert.deepEqual(caseReturnFixture(), ['../work.html#project-library', '../work.html#project-library']);
 });
 test('case return links preserve the category and keyword as an explicit URL', () => {
   const destinations = caseReturnFixture({category:'Boeing', query:'  TPU  '});
@@ -170,7 +172,7 @@ test('case return links discard unknown categories and bound long queries', () =
 });
 test('case return navigation survives blocked or corrupt storage', () => {
   for (const destination of [caseReturnFixture(null, true), caseReturnFixture(['Boeing']), caseReturnFixture({category:123,query:null})]) {
-    assert.ok(destination.every(link => link === '../index.html#project-library'));
+    assert.ok(destination.every(link => link === '../work.html#project-library'));
   }
 });
 const selectedBoeing = {category:'Boeing',query:'',matches:[
@@ -184,29 +186,21 @@ test('single results and unrelated cases retain ordinary project navigation',()=
 test('saved selections reject external and malformed project paths',()=>{for(const href of ['https://example.invalid/steal.html','javascript:alert(1)','../index.html','projects/../index.html','projects/ergonomic-tools.html?q=redirect']){const saved={...selectedBoeing,matches:[selectedBoeing.matches[0],{href,title:'Invalid'}]};assert.equal(caseNavigationFixture(saved).next.attrs['aria-label'],'Next Project: Other Project');}});
 test('duplicate saved entries cannot turn Next into the same case',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],selectedBoeing.matches[0]]});assert.equal(f.next.attrs['aria-label'],'Next Project: Other Project');});
 test('saved labels are bounded and inserted as plain text',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],{href:'projects/ergonomic-tools.html',title:'<b>'+ 'x'.repeat(200)+'</b>'}]});assert.equal(f.next.textContent.length,'Next Result: '.length+160+' →'.length);assert.ok(f.next.textContent.startsWith('Next Result: <b>'));assert.equal(f.next.innerHTML,undefined);});
-test('the project library has one entry point and internships stay in the rail',()=>{
-  const index=home.match(/id="more-work"[^>]*>([\s\S]*?)<details class="project-library"/)[1];
-  assert.doesNotMatch(index,/href="projects\//);
-  const rail=home.split('id="selected-projects"')[1].split('</section>')[0];
-  for(const project of ['nasa-manufacturing','protective-covers','gating-optimization']) assert.ok(rail.includes('projects/'+project+'.html'));
-  assert.equal(home.includes('class="editorial-index"'),false);
-  assert.equal((home.match(/class="portfolio-feature-link"/g)||[]).length,2);
-  assert.match(home,/<details class="project-library" id="project-library"><summary>Browse all projects/);
-  assert.match(home,/class="work-skip sr-only" href="#more-work"/);
-  assert.match(home,/<span class="sr-only" role="status" data-work-status>/);
-  assert.match(home,/waam-cell-hero-mobile-540\.webp 540w, images\/waam-cell-hero-mobile\.webp 810w/);
+test('the front page features NASA and Boeing and links the dedicated archive and experience',()=>{
+  assert.doesNotMatch(home,/class="project-card"|class="timeline"|id="selected-projects"/);
+  assert.match(home,/href="work.html">All projects/);
+  assert.match(home,/href="experience.html">Experience/);
+  const feature=home.match(/<section class="shell front-selected"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual([...feature.matchAll(/href="(projects\/[^"]+)"/g)].map(m=>m[1]),['projects/nasa-manufacturing.html','projects/protective-covers.html']);
+  assert.match(archive,/class="work-skip sr-only" href="#project-library"/);
+  assert.match(archive,/<span class="sr-only" role="status" data-work-status>/);
 });
-test('the experience disclosure changes its symbol without flipping the title',()=>{
-  assert.match(home,/<details class="portfolio-experience"><summary><span>Experience &amp; education<\/span><span class="portfolio-disclosure-icon" aria-hidden="true"><\/span><\/summary>/);
-  assert.match(home,/\.portfolio-home \.portfolio-experience > summary > span\{transform:none;transition:none\}/);
-  assert.match(home,/\.portfolio-experience\[open\] \.portfolio-disclosure-icon::before\{content:"−"\}/);
+test('the dedicated experience page shows the timeline without a disclosure',()=>{
+  assert.match(experience,/<h1>Experience &amp; education<\/h1>/);
+  assert.match(experience,/<ol class="timeline"/);
+  assert.doesNotMatch(experience,/<details/);
+  for(const degree of ['B.S. Mechanical Engineering · Aerospace Engineering Option','M.S. Mechanical Engineering · Expected May 2028']) assert.equal(experience.split(degree).length-1,1);
 });
-test('full degree details appear once, in the timeline',()=>{
-  for(const degree of ['B.S. Mechanical Engineering · Aerospace Engineering Option','M.S. Mechanical Engineering · Expected May 2028']) assert.equal(home.split(degree).length-1,1);
-  assert.equal(home.includes('hero-aside'),false);
-  assert.equal(home.includes('Education & Recognition'),false);
-});
-
 test('personal interests have a quiet page link rather than a homepage section',()=>{
   assert.match(home,/<footer[^>]*>[\s\S]*?href="outside-engineering.html"[\s\S]*?<\/footer>/);
   assert.ok(!home.includes('id="outside-engineering"'));
@@ -224,8 +218,8 @@ test('home offers lightweight responsive hero images and an experience résumé 
   assert.equal((hero.match(/srcset="/g)||[]).length,3);
   assert.match(hero,/<source media="\(max-width: 760px\)" srcset="images\/waam-cell-hero-mobile-540\.webp 540w, images\/waam-cell-hero-mobile\.webp 810w" sizes="100vw"/);
   assert.ok(fs.statSync(path.join(__dirname,'../images/waam-cell-hero-mobile.webp')).size < 70000);
-  assert.match(home,/<section class="experience shell"[\s\S]*?<\/details>[\s\S]*?<a[^>]*href="documents\/dustin-leung-resume\.pdf"[^>]*>Resume \(PDF\)/);
-  assert.equal((home.match(/Resume \(PDF\)/g)||[]).length,1);
+  assert.match(experience,/<a href="documents\/dustin-leung-resume\.pdf"[^>]*>Resume \(PDF\)/);
+  assert.equal((experience.match(/Resume \(PDF\)/g)||[]).length,1);
 });
 test('the homepage headline names the research and the byline identifies Dustin',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
@@ -233,11 +227,11 @@ test('the homepage headline names the research and the byline identifies Dustin'
 });
 const decode = text => text.replace(/&amp;/g,'&').replace(/<[^>]*>/g,' ');
 const realLibrary = {
-  cards:[...home.matchAll(/<article class="project-card"([^>]*)>([\s\S]*?)<\/article>/g)].map(([,attributes,content])=>{
+  cards:[...archive.matchAll(/<article class="project-card"([^>]*)>([\s\S]*?)<\/article>/g)].map(([,attributes,content])=>{
     const link=content.match(/<h3><a href="([^"]+)">([\s\S]*?)<\/a>/);
     return {text:decode(content),href:link?.[1],title:decode(link?.[2] || ''),dataset:{category:attributes.match(/data-category="([^"]+)"/)[1],focus:attributes.match(/data-focus="([^"]*)"/)?.[1] || '',keywords:decode(attributes.match(/data-keywords="([^"]*)"/)?.[1] || '')}};
   }),
-  categories:[...home.matchAll(/data-filter="([^"]+)"/g)].map(match=>match[1]),
+  categories:[...archive.matchAll(/data-filter="([^"]+)"/g)].map(match=>match[1]),
 };
 test('published library includes every case study',()=>{const f=fixture(undefined,null,false,realLibrary);const cases=fs.readdirSync(path.join(__dirname,'../projects')).filter(file=>file.endsWith('.html'));assert.equal(f.shown().length,cases.length);assert.equal(f.elements['#project-count'].textContent,`${cases.length} Projects`);});
 test('school affiliation filters separate Michigan from Oregon State and honor legacy links',()=>{
@@ -263,7 +257,7 @@ test('common spellings of 3D printing return the same project destinations',()=>
 });
 test('a case outside the selected results returns to the unfiltered library',()=>{
   const links=caseNavigationFixture(selectedBoeing,false,'nasa-manufacturing.html').links;
-  for(const link of links)assert.equal(link.attrs.href,'../index.html#project-library');
+  for(const link of links)assert.equal(link.attrs.href,'../work.html#project-library');
 });
 test('every library card has exactly one native link to its project',()=>{
   for (const [,card] of home.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)) {
@@ -423,13 +417,13 @@ test('empty category-and-focus intersection can recover without a keyword',()=>{
 console.log(`${cases} portfolio regression tests passed.`);
 
 test('Selected Work keeps all cases, leading with the major internships below the Michigan feature',()=>{
-  const rail=home.match(/id="selected-projects"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const rail=archive.match(/id="selected-projects"[^>]*>([\s\S]*?)<\/section>/)[1];
   const gallery=[...rail.matchAll(/href="(projects\/[^"]+\.html)"/g)].map(m=>m[1]);
   assert.equal(gallery.length,14);
   assert.equal(new Set(gallery).size,14);
   assert.deepEqual(gallery.slice(0,4),['projects/nasa-manufacturing.html','projects/protective-covers.html','projects/gating-optimization.html','projects/waam-thermal-planning.html']);
   assert.deepEqual([...gallery].sort(),realLibrary.cards.map(card=>card.href).sort());
-  assert.match(home,/id="selected-projects" role="region" aria-label="Scrollable project gallery" tabindex="0"/);
+  assert.match(archive,/id="selected-projects" role="region" aria-label="Scrollable project gallery" tabindex="0"/);
 });
 function workRailFixture({paused=false,reduced=false}={}) {
   const rail=new Element(), controls=new Element(), prev=new Element(), next=new Element(), position=new Element(), status=new Element();

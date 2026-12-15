@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Give the homepage, archive, and timeline distinct jobs
+
+- The homepage ends after two direct employer case links (NASA Marshall and Boeing), an All projects link, and compact contact links. Michigan stays first with the original lab photo and portrait; the verified simulation comparison remains in the linked WAAM case rather than being repeated.
+- Moved the existing 14-project swipe/arrow gallery and searchable filters to `work.html`. Moved the full education and experience timeline and unchanged Resume PDF link to `experience.html`. Preserved employer scope, project content, keyboard behavior, and the plain-text profile.
+- Updated navigation, case return/filter links, sitemap, validation and generation tooling. Previously shared homepage archive and experience links forward to their new destinations; the original `#research` anchor still points to Michigan.
+- Checked the full site suite and viewport/legacy navigation locally. Verify the live GitHub Pages release separately.
+
 ## 2026-12-15 — Give the homepage a shorter ending
 
 - Removed repeat Boeing and PCC shortcuts under Selected Work; both remain in the full 14-project rail and searchable library. “Browse all projects” is the single secondary entry under the rail.

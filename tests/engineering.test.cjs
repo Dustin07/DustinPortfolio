@@ -9,7 +9,8 @@ const rows = html => [...html.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].flatMap((
 const near = (actual, expected, tolerance) => assert.ok(Math.abs(actual-expected)<=tolerance, `${actual} differs from ${expected}`);
 let total=0; const test=(name,action)=>{action();total++;console.log('PASS '+name);};
 const home=read('index.html');
-const cards=[...home.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)].map(([,card])=>({html:card,target:card.match(/<h3><a href="([^"]+)"/)[1]}));
+const archive=read('work.html');
+const cards=[...archive.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)].map(([,card])=>({html:card,target:card.match(/<h3><a href="([^"]+)"/)[1]}));
 
 test('native technical diagrams separate their names from detailed descriptions',()=>{
   let checked=0;
@@ -48,19 +49,16 @@ test('every case appears exactly once in the library',()=>{
 });
 test('project numbers are sequential',()=>cards.forEach((card,index)=>assert.equal(card.html.match(/class="number">(\d+)/)[1],String(index+1).padStart(2,'0'))));
 
-test('current WAAM research has a spotlight and leads the library',()=>{
+test('Michigan research is the single homepage lead and first archive entry',()=>{
   assert.equal(cards[0].target,'projects/waam-thermal-planning.html');
-  const spotlight=home.match(/<section class="shell mi-research-feature"[\s\S]*?<\/section>/)[0];
-  assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
-  assert.match(spotlight,/Planning the next weld/);
   assert.ok(home.indexOf('id="research"') < home.indexOf('id="work"'));
+  assert.doesNotMatch(home,/mi-research-feature|Five-layer simulation/);
   assert.match(home,/<div class="navlinks"><a href="#research">Research<\/a>/);
 });
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
   assert.match(hero,/Robotic metal printing/);
   assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">Explore weld sequencing /);
-  assert.match(hero,/href="projects\/nasa-manufacturing\.html">NASA monitoring /);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
   assert.match(hero,/waam-cell-in-operation\.webp/);
   assert.match(hero,/<figcaption>The Michigan WAAM cell in operation<\/figcaption>/);
@@ -68,13 +66,13 @@ test('the homepage leads with the WAAM cell, preserves the portrait and links th
   const research=read('projects/waam-thermal-planning.html');
   assert.match(research,/waam-cell-illustration\.webp/);
   assert.match(research,/representative models, not a recreation of the exact cell/);
-  assert.match(home,/Innovation &amp; Impact Intern Award/);
-  const feature=home.match(/<section class="shell portfolio-selected"[\s\S]*?<\/section>/)[0];
+  assert.match(read('experience.html'),/Innovation &amp; Impact Intern Award/);
+  const feature=home.match(/<section class="shell front-selected"[\s\S]*?<\/section>/)[0];
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
   assert.match(hero,/Current research · Michigan S2A Lab/);
   assert.doesNotMatch(feature,/id="research"/);
-  assert.match(home,/Research inquiries<\/span><a href="mailto:leungdu@umich.edu"/);
-  assert.match(home,/Personal inquiries<\/span><a class="contact-primary" href="mailto:dustinleung07@gmail.com"/);
+  assert.match(home,/href="mailto:leungdu@umich.edu"/);
+  assert.match(home,/href="mailto:dustinleung07@gmail.com"/);
 });
 
 test('NASA monitoring and documentation retain distinct implementation scopes',()=>{
@@ -120,14 +118,14 @@ test('project-file shortcuts appear only when the page hosts project files',()=>
   assert.equal(nav.includes('href="#project-files-heading"'),html.includes('id="project-files-heading"'));
 }));
 test('project and home navigation use one set of labels and a clear return',()=>{
-  for(const file of ['index.html','outside-engineering.html',...cards.map(card=>card.target)]){
+  for(const file of ['index.html','work.html','experience.html','outside-engineering.html',...cards.map(card=>card.target)]){
     const html=read(file);
     const nav=html.match(/<nav class="shell nav"[^>]*>[\s\S]*?<\/nav>/)[0];
-    assert.deepEqual([...nav.matchAll(/#(work|experience|contact)">([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
+    assert.deepEqual([...nav.matchAll(/((?:work|experience)\.html|#contact)"(?: aria-current="page")?>([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
     assert.doesNotMatch(nav,/#about">/);
     assert.match(nav,/<a class="brand" href="[^"]+">Dustin Leung<\/a>/);
     assert.doesNotMatch(nav,/<b>DL<\/b>/);
-    if(file.startsWith('projects/')) assert.match(html,/href="\.\.\/index\.html#project-library">← Back to projects<\/a>/);
+    if(file.startsWith('projects/')) assert.match(html,/href="\.\.\/work\.html#project-library">← Back to projects<\/a>/);
   }
 });
 test('next-project links follow the library and include NASA',()=>cards.forEach((card,index)=>{
@@ -254,21 +252,15 @@ test('published engineering evidence is kept ahead of borrowed examples and labe
 
 console.log(`${total} engineering data and navigation checks passed.`);
 
-test('the home evidence is a labeled simulation, and employer leads distinguish adoption from handoff',()=>{
-  assert.match(home,/Five-layer simulation/);
-  const research=home.match(/<section class="shell mi-research-feature"[\s\S]*?<\/section>/)[0];
-  assert.match(research,/Mean plate-top temperature spread<\/dt><dd>−4\.7%/);
-  assert.match(research,/Simulated build time<\/dt><dd>\+64 s/);
-  assert.match(research,/Physical validation pending/);
-  assert.match(research,/Same geometry, weld paths and directions\. Only the order changed/);
+test('employer leads distinguish adoption from modeling handoff',()=>{
+  assert.match(home,/Protective covers adopted on the 767 line/);
   assert.match(read('projects/protective-covers.html'),/class="case-summary">I designed three reusable TPU covers that Boeing adopted/);
   assert.match(read('projects/gating-optimization.html'),/class="case-summary">[^<]*favorable simulations at handoff\. Customer approval was pending/);
 });
-
-test('the NASA case and homepage identify Jetson Thor and distinguish its reference photo',()=>{
+test('the NASA case and archive identify Jetson Thor and distinguish its reference photo',()=>{
   const nasa=read('projects/nasa-manufacturing.html');
   assert.match(nasa,/class="case-summary">[^<]*NVIDIA Jetson Thor[^<]*Holoscan/);
   assert.match(nasa,/Reference photo of the developer kit, not the NASA unit/);
   assert.match(nasa,/creativecommons\.org\/licenses\/by-sa\/4\.0/);
-  assert.match(home,/NVIDIA Jetson Thor · Holoscan · Operator LEDs/);
+  assert.match(archive,/NVIDIA Jetson Thor · Holoscan · Operator LEDs/);
 });

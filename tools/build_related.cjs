@@ -19,7 +19,7 @@ const pairs={
   'gating-optimization':['legacy-reverse-engineering','die-design'],
   'die-design':['gating-optimization','cnc-putter'],
 };
-const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const home=fs.readFileSync(path.join(root,'work.html'),'utf8');
 const library=new Map([...home.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)].map(([,card])=>{
   const [,file,title]=card.match(/<h3><a href="projects\/([^"]+)\.html">([\s\S]*?)<\/a><\/h3>/);
   return [file,{title,summary:card.match(/<p>([\s\S]*?)<\/p>/)[1],category:card.match(/<div class="card-top"><span>([\s\S]*?)<\/span>/)[1]}];

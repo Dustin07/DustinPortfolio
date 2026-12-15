@@ -157,3 +157,44 @@
 @media screen and (min-width:681px) and (forced-colors:none){
  .portfolio-home .portfolio-selected-grid > *{flex-basis:calc((100% - var(--work-gap))/2)}
 }
+
+/* A short front page; the archive and timeline carry the rest. */
+.portfolio-front :is(#research,#work,#contact),.portfolio-archive #project-library,.portfolio-experience-page :is(#experience,#nasa-experience){scroll-margin-top:var(--nav-clearance,5.5rem)}
+.portfolio-front .front-selected,.portfolio-front .front-footer{border-top:1px solid var(--page-rule,#d7dadd)}
+.portfolio-front .front-selected{padding-block:clamp(1.5rem,3.8vw,3rem)}
+.front-selected h2,.portfolio-page-heading h1{font:400 clamp(2.1rem,4.7vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0 0 .65em}
+.front-selected ul{list-style:none;margin:0;padding:0}
+.front-selected li{border-top:1px solid var(--page-rule,#d7dadd)}
+.front-selected li a{display:grid;grid-template-columns:minmax(7rem,.35fr) minmax(0,1fr) auto;align-items:baseline;gap:.65rem 1.2rem;text-decoration:none;color:var(--ink);min-height:44px;padding:.9rem 0}
+.front-selected li a span:first-child{font-size:.86rem;color:var(--muted)}
+.front-selected li a strong{font-weight:630}
+.front-selected li a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:.2em}
+.front-selected li a span:last-child{color:var(--blue)}
+.front-all-work,.portfolio-page-heading>a,.front-contact a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--blue);text-underline-offset:.22em}
+.front-all-work{margin-top:.45rem;font-weight:650}
+.portfolio-front .front-footer{padding-block:1rem 1.3rem}
+.front-footer h2{font-size:1rem;margin:0 0 .08rem}
+.front-contact,.front-colophon{display:flex;flex-wrap:wrap;gap:0 1.3rem}
+.front-colophon{margin-top:.45rem;color:var(--muted);font-size:.8rem}
+.front-colophon a{color:inherit;text-underline-offset:.2em}
+.portfolio-page-heading{padding-block:clamp(1.8rem,5vw,4.1rem) 1rem}
+.portfolio-page-heading h1{margin-bottom:.15em}
+.portfolio-page-heading>a{font-weight:650}
+.portfolio-archive .portfolio-selected{padding-top:1.3rem}
+.portfolio-archive .project-library .library-content{padding-block:1.15rem 0}
+.portfolio-archive .project-library:not([open])>.library-content{display:block;opacity:1;visibility:visible}
+.portfolio-experience-page .timeline{margin-top:1.55rem}
+.portfolio-experience-page .experience{padding-bottom:2.5rem}
+@media(max-width:520px){
+ .front-selected li a{grid-template-columns:minmax(0,1fr) auto;gap:.2rem .9rem}
+ .front-selected li a span:first-child{grid-column:1/-1}
+}
+.portfolio-archive .portfolio-feature-link{display:block;color:var(--ink);text-decoration:none}
+.portfolio-archive .portfolio-feature-media{aspect-ratio:16/9;overflow:hidden;background:#edf1f4}
+.portfolio-archive .portfolio-feature-media :is(img,svg){display:block;width:100%;height:100%}
+.portfolio-archive .portfolio-feature-waam img{object-fit:cover;object-position:50% 52%}
+.portfolio-archive .portfolio-feature-nasa{background:#112436}
+.portfolio-archive .portfolio-feature-nasa svg{object-fit:contain}
+.portfolio-archive .portfolio-feature-label{display:block;margin:.9rem 0 .3rem;color:var(--muted);font-size:.825rem}
+.portfolio-archive .portfolio-feature-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:.2em}
+.portfolio-home .topbar .navlinks a[aria-current="page"]{text-decoration:underline;text-underline-offset:.25em}

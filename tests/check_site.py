@@ -59,11 +59,11 @@ expected_urls.add('https://dustin07.github.io/DustinPortfolio/about-dustin.md')
 if not (root/'about-dustin.md').is_file(): errors.append('Missing plain-text profile')
 if urls!=expected_urls: errors.append('Sitemap does not match canonical site pages')
 home=(root/'index.html').read_text(encoding='utf-8')
-library=pages[(root/'index.html').resolve()]
+library=pages[(root/'work.html').resolve()]
 project_targets={urlsplit(url).path for url in library.refs if url.startswith('projects/')}
 expected_projects={path.relative_to(root).as_posix() for path in root.joinpath('projects').glob('*.html')}
 if project_targets!=expected_projects: errors.append('Project library does not link every case study')
-if home.count('class="project-card"')!=len(expected_projects): errors.append('Project library card count does not match case studies')
+if (root/'work.html').read_text(encoding='utf-8').count('class="project-card"')!=len(expected_projects): errors.append('Project library card count does not match case studies')
 schema=home.split('<script type="application/ld+json">')[1].split('</script>')[0]
 if json.loads(schema).get('name')!='Dustin Leung': errors.append('Invalid portfolio structured data')
 print(f'Checked {len(pages)} pages, {sum(len(p.refs) for p in pages.values())} references, {sum(p.images for p in pages.values())} images, and sitemap/metadata.')
