@@ -50,9 +50,11 @@ test('project numbers are sequential',()=>cards.forEach((card,index)=>assert.equ
 
 test('current WAAM research has a spotlight and leads the library',()=>{
   assert.equal(cards[0].target,'projects/waam-thermal-planning.html');
-  const spotlight=home.match(/<section class="shell portfolio-selected"[\s\S]*?<\/section>/)[0];
+  const spotlight=home.match(/<section class="shell research-spotlight"[\s\S]*?<\/section>/)[0];
   assert.match(spotlight,/href="projects\/waam-thermal-planning\.html"/);
   assert.match(spotlight,/Planning the next weld/);
+  assert.ok(home.indexOf('id="research"') < home.indexOf('id="work"'));
+  assert.match(home,/<div class="navlinks"><a href="#research">Research<\/a>/);
 });
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
@@ -69,7 +71,8 @@ test('the homepage leads with the WAAM cell, preserves the portrait and links th
   assert.match(home,/Innovation &amp; Impact Intern Award/);
   const feature=home.match(/<section class="shell portfolio-selected"[\s\S]*?<\/section>/)[0];
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
-  assert.ok(feature.indexOf('id="research"')<feature.indexOf('nasa-manufacturing.html'));
+  assert.match(hero,/Current research · Michigan S2A Lab/);
+  assert.doesNotMatch(feature,/id="research"/);
   assert.match(home,/Research inquiries<\/span><a href="mailto:leungdu@umich.edu"/);
   assert.match(home,/Personal inquiries<\/span><a class="contact-primary" href="mailto:dustinleung07@gmail.com"/);
 });
@@ -121,7 +124,7 @@ test('project and home navigation use one set of labels and a clear return',()=>
     const html=read(file);
     const nav=html.match(/<nav class="shell nav"[^>]*>[\s\S]*?<\/nav>/)[0];
     assert.deepEqual([...nav.matchAll(/#(work|experience|contact)">([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
-    assert.doesNotMatch(nav,/#(?:about|research)">/);
+    assert.doesNotMatch(nav,/#about">/);
     if(file.startsWith('projects/')) assert.match(html,/href="\.\.\/index\.html#project-library">← Back to projects<\/a>/);
   }
 });
@@ -251,9 +254,11 @@ console.log(`${total} engineering data and navigation checks passed.`);
 
 test('the home evidence is a labeled simulation, and employer leads distinguish adoption from handoff',()=>{
   assert.match(home,/Five-layer simulation/);
-  assert.match(home,/30\.44 °C/);
-  assert.match(home,/29\.01 °C/);
-  assert.match(home,/4\.7% lower modeled temperature spread/);
+  const research=home.match(/<section class="shell research-spotlight"[\s\S]*?<\/section>/)[0];
+  assert.match(research,/Mean plate-top temperature spread<\/dt><dd>−4\.7%/);
+  assert.match(research,/Simulated build time<\/dt><dd>\+64 s/);
+  assert.match(research,/Physical validation pending/);
+  assert.match(research,/Same geometry, weld paths and directions\. Only the order changed/);
   assert.match(read('projects/protective-covers.html'),/class="case-summary">I designed three reusable TPU covers that Boeing adopted/);
   assert.match(read('projects/gating-optimization.html'),/class="case-summary">[^<]*favorable simulations at handoff\. Customer approval was pending/);
 });

@@ -420,12 +420,12 @@ test('empty-state recovery offers one action and retains useful keyword widening
 test('empty category-and-focus intersection can recover without a keyword',()=>{const f=fixture('https://example.test/DustinPortfolio/?category=NASA&focus=testing#project-library',null,false,realLibrary);assert.equal(f.shown().length,0);assert.equal(f.elements['#project-show-all'].hidden,false);f.elements['#project-show-all'].events.click();assert.equal(f.shown().length,14);});
 console.log(`${cases} portfolio regression tests passed.`);
 
-test('Selected Work has all case links once with WAAM, NASA, Boeing and PCC first',()=>{
+test('Selected Work keeps all cases, leading with the major internships below the Michigan feature',()=>{
   const rail=home.match(/id="selected-projects"[^>]*>([\s\S]*?)<\/section>/)[1];
   const gallery=[...rail.matchAll(/href="(projects\/[^"]+\.html)"/g)].map(m=>m[1]);
   assert.equal(gallery.length,14);
   assert.equal(new Set(gallery).size,14);
-  assert.deepEqual(gallery.slice(0,4),['projects/waam-thermal-planning.html','projects/nasa-manufacturing.html','projects/protective-covers.html','projects/gating-optimization.html']);
+  assert.deepEqual(gallery.slice(0,4),['projects/nasa-manufacturing.html','projects/protective-covers.html','projects/gating-optimization.html','projects/waam-thermal-planning.html']);
   assert.deepEqual([...gallery].sort(),realLibrary.cards.map(card=>card.href).sort());
   assert.match(home,/id="selected-projects" role="region" aria-label="Scrollable project gallery" tabindex="0"/);
 });

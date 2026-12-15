@@ -20,14 +20,6 @@
   scroll-padding-inline:5px;scrollbar-width:thin;scrollbar-color:#8299aa transparent;
 }
 .portfolio-home .portfolio-selected-grid > *{min-width:0;flex:0 0 calc((100% - 2 * var(--work-gap) - 20px)/2);scroll-snap-align:start}
-.portfolio-home .work-data{display:flex;flex-direction:column;justify-content:center;gap:clamp(7px,1.1vw,17px);padding:clamp(12px,3.4vw,42px);color:#173c53;background:#dce8ee;font-variant-numeric:tabular-nums}
-.work-data-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:clamp(.65rem,1.1vw,.87rem);font-weight:640}
-.work-data-chart{display:grid;gap:.48em;font-size:clamp(.66rem,1.2vw,.92rem)}
-.work-data-chart>div{display:grid;grid-template-columns:5.25em minmax(0,1fr) 5.4em;align-items:center;gap:.45em}
-.work-data-chart i{width:var(--plot-width);height:.7em;background:#3c6480;border-radius:1px}
-.work-data-chart>div:nth-child(2) i{background:#147075}
-.work-data-chart strong{text-align:right;white-space:nowrap}
-.work-data-axis{display:flex;justify-content:space-between;border-top:1px solid #718a9b;margin-inline:5.7em 5.85em;padding-top:.2em;font-size:clamp(.66rem,1.2vw,.92rem)}
 .work-proof{margin:.35rem 0 0;color:#465769;font-size:.88rem;line-height:1.4}
 .work-rail-card{display:block;color:#142131;text-decoration:none}
 .work-rail-card h3{margin:.28rem 0 0;font-size:clamp(1.16rem,2.3vw,1.6rem);line-height:1.2;letter-spacing:-.02em}
@@ -44,14 +36,30 @@
   .portfolio-home .portfolio-selected-grid > *{flex-basis:calc(100% - 24px - var(--work-gap))}
   .work-rail-position{min-width:0}
 }
-@media(max-width:360px){.work-rail-position{display:none}.work-data-chart>div{grid-template-columns:4.8em minmax(0,1fr) 5.4em}.work-data-axis{margin-left:5.25em}}
+@media(max-width:360px){.work-rail-position{display:none}}
 @media print{
   .work-rail-tools{display:none!important}
   .portfolio-home .portfolio-selected-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
   .portfolio-home .portfolio-selected-grid > *{break-inside:avoid}
 }
 
-@media (forced-colors:active) {
- .work-data-chart i{background:CanvasText;forced-color-adjust:none}
- .work-data-chart>div:nth-child(2) i{background:LinkText}
-}
+
+/* The current program is a full-width feature, independent of the project rail. */
+.cell-hero-kicker{margin:0 0 .6rem;color:#a9ccdf;font-size:.76rem;font-weight:680;letter-spacing:.035em}
+.research-band{background:#f4f8fa;color:#142131;border-top:1px solid #a8c0cd}
+.research-spotlight{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+.research-kicker{margin:0 0 .48rem;color:#345872;font-size:.82rem;font-weight:700}
+.research-copy h2{margin:0 0 .55rem;color:#142131;font-size:clamp(1.95rem,4.1vw,3.15rem);letter-spacing:-.043em;line-height:1.05}
+.research-copy p:not(.research-kicker){margin:0;max-width:39ch;color:#415567;line-height:1.55}
+.research-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:.5rem;color:#255a75;font-weight:680;text-underline-offset:.22em}
+.research-readout{margin:0;padding:1rem clamp(.8rem,2.3vw,1.6rem);border-block:1px solid #a5bcca;background:#e8f0f4}
+.research-readout figcaption{color:#203e52;font-weight:690}
+.research-readout figcaption span{display:block;margin-top:.24rem;color:#445d6e;font-weight:400;font-size:.85rem;line-height:1.4}
+.research-readout dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.55rem,2vw,1.3rem);margin:.95rem 0 .75rem}
+.research-readout dl>div{display:flex;flex-direction:column;min-width:0}
+.research-readout dt{font-size:.79rem;line-height:1.3;color:#415567}
+.research-readout dd{order:-1;margin:0 0 .22rem;color:#183c54;font-size:clamp(1.65rem,3.4vw,2.65rem);line-height:1;letter-spacing:-.04em;font-weight:740;white-space:nowrap}
+.research-readout p{margin:0;color:#415567;font-size:.8rem}
+@media(max-width:1070px){.cell-hero-kicker{grid-column:1/-1}}
+@media(max-width:680px){.research-spotlight{grid-template-columns:1fr;gap:1.2rem}}
+@media (forced-colors:active){.research-band,.research-readout{border-color:CanvasText}}

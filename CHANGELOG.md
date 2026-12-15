@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Lead with University of Michigan research
+
+- Named the S2A Lab in the hero, added a Research navigation link, and gave current research a dedicated full-width spot before Selected Work. Preserved the original portrait, welding photo, and NASA shortcut.
+- Paired the existing five-layer result (4.7% lower modeled spread) with its tradeoff (64 additional simulated seconds) and pending physical validation. No new results, partner materials, or print claims were published.
+- Retained all 14 gallery cases; NASA, Boeing and PCC open the rail while Michigan has its dedicated feature above it. The searchable library still starts with Michigan. This supersedes the original gallery ordering.
+- Checked the evidence labels, gallery ordering, local links, and asset versions. GitHub Pages deployment is verified separately.
+
 ## 2026-12-15 — Show the Jetson Thor used at NASA Marshall
 
 - Named NVIDIA Jetson Thor and Holoscan in the case introduction, the pipeline, the Selected Work card, and the machine-readable profile.
