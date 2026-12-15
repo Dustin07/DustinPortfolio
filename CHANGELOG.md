@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Simplify the site masthead
+
+- Replaced the boxed DL initials with a type-only Dustin Leung home link. Aligned the masthead with the content column and switched the active section to a simple underline.
+- Simplified the phone Menu to a text control while retaining its 44px target, focus, disclosure behavior, and high-contrast fallback. The browser-tab icon, Michigan feature, gallery, cases, portraits and documents remain unchanged.
+- Checked the common header, accessible names, project links and asset versions. Verify GitHub Pages deployment separately.
+
 ## 2026-12-15 — Lead with University of Michigan research
 
 - Named the S2A Lab in the hero, added a Research navigation link, and gave current research a dedicated full-width spot before Selected Work. Preserved the original portrait, welding photo, and NASA shortcut.

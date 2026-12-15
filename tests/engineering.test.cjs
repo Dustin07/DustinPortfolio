@@ -125,6 +125,8 @@ test('project and home navigation use one set of labels and a clear return',()=>
     const nav=html.match(/<nav class="shell nav"[^>]*>[\s\S]*?<\/nav>/)[0];
     assert.deepEqual([...nav.matchAll(/#(work|experience|contact)">([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
     assert.doesNotMatch(nav,/#about">/);
+    assert.match(nav,/<a class="brand" href="[^"]+">Dustin Leung<\/a>/);
+    assert.doesNotMatch(nav,/<b>DL<\/b>/);
     if(file.startsWith('projects/')) assert.match(html,/href="\.\.\/index\.html#project-library">← Back to projects<\/a>/);
   }
 });
