@@ -44,7 +44,11 @@ function refreshed(name,html){
   const title=plain(library.get(name).title);
   const subject=encodeURIComponent('Engineering Portfolio — '+title);
   const email=name==='waam-thermal-planning'?'leungdu@umich.edu':'dustinleung07@gmail.com';
-  return updated.replace(/<a href="(?:\.\.\/index\.html#contact|mailto:(?:dustinleung07@gmail\.com|leungdu@umich\.edu)\?subject=[^"]*)"(?: aria-label="[^"]*")?>Discuss This Work<\/a>/,
+  // Hide the unfiltered next action only when its destination is already in the related cards.
+  // A filtered view may reveal its own distinct next result at runtime.
+  const deduplicated=updated.replace(/<a href="([^"]+)" aria-label="Next Project: ([^"]+)"(?: hidden)?((?: class="[^"]+")?)>/,
+    (_, href, nextTitle, extra) => `<a href="${href}" aria-label="Next Project: ${nextTitle}"${pairs[name].includes(href.replace(/\.html$/,''))?' hidden':''}${extra}>`);
+  return deduplicated.replace(/<a href="(?:\.\.\/index\.html#contact|mailto:(?:dustinleung07@gmail\.com|leungdu@umich\.edu)\?subject=[^"]*)"(?: aria-label="[^"]*")?>Discuss This Work<\/a>/,
     `<a href="mailto:${email}?subject=${subject}" aria-label="Email Dustin About ${attribute(library.get(name).title)}">Discuss This Work</a>`);
 }
 function main(){

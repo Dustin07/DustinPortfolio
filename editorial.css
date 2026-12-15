@@ -70,8 +70,8 @@
 }
 
 /* Keep the portrait and live welding photograph distinct, with the text between them. */
-.cell-hero {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);background:#101820;color:#f7f9fc;min-height:clamp(495px,39vw,620px)}
-.cell-hero-copy {position:relative;z-index:1;align-self:center;justify-self:end;display:grid;grid-template-columns:clamp(188px,16vw,270px) minmax(0,1fr);align-items:center;gap:clamp(22px,2.5vw,44px);width:min(100%,920px);padding:38px clamp(8px,1.25vw,24px) 40px clamp(22px,4vw,66px)}
+.cell-hero {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);background:#101820;color:#f7f9fc;min-height:clamp(495px,39vw,620px)}
+.cell-hero-copy {position:relative;z-index:1;align-self:center;justify-self:end;display:grid;grid-template-columns:clamp(188px,16vw,270px) minmax(0,1fr);align-items:center;gap:clamp(22px,2.5vw,44px);width:100%;padding:38px clamp(8px,1.25vw,24px) 40px max(24px,calc((100vw - 1100px) / 2))}
 .cell-hero-portrait {display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 45%;border-radius:4px}
 .cell-hero-text {min-width:0}
 .cell-hero-identity {margin:0 0 clamp(24px,2.7vw,40px)}
@@ -87,6 +87,7 @@
 .cell-hero-secondary {color:#d4e6f4;text-underline-offset:5px}
 .cell-hero-secondary:hover {color:#fff;text-decoration-thickness:2px}
 .cell-hero-figure {position:absolute;inset:0 0 0 41%;margin:0;overflow:hidden}
+.cell-hero-figure picture {display:block;width:100%;height:100%}
 .cell-hero-figure img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:57% 59%;mask-image:linear-gradient(to right,transparent 1%,rgba(0,0,0,.23) 27%,#000 51%)}
 .cell-hero-figure figcaption {position:absolute;right:clamp(12px,2vw,26px);bottom:14px;margin:0;color:#edf6ff;background:#101820;padding:4px 8px;font-size:.75rem;line-height:1.4}
 .portfolio-home .award-issuer {margin-bottom:7px;font-size:.85rem;font-weight:680}
@@ -131,7 +132,7 @@
 
 /* Echo the arc blue into the lighter work section without a decorative fade. */
 @media screen and (forced-colors:none) {
- .portfolio-home .portfolio-work-band {background:#edf4f8;border-top:3px solid #709bb8}
+ .portfolio-home .portfolio-work-band {background:#edf4f8;border-top:1px solid #709bb8}
  .portfolio-home .portfolio-work-band {--work-rule:#397897}
 }
 @media screen {

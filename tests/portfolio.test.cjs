@@ -186,7 +186,7 @@ test('duplicate saved entries cannot turn Next into the same case',()=>{const f=
 test('saved labels are bounded and inserted as plain text',()=>{const f=caseNavigationFixture({...selectedBoeing,matches:[selectedBoeing.matches[0],{href:'projects/ergonomic-tools.html',title:'<b>'+ 'x'.repeat(200)+'</b>'}]});assert.equal(f.next.textContent.length,'Next Result: '.length+160+' →'.length);assert.ok(f.next.textContent.startsWith('Next Result: <b>'));assert.equal(f.next.innerHTML,undefined);});
 test('the homepage separates the primary case, research, and project index',()=>{
   const rows=home.match(/<ul class="editorial-index">([\s\S]*?)<\/ul>/)[1];
-  assert.deepEqual([...rows.matchAll(/class="editorial-row" href="([^"]+)"/g)].map(match=>match[1]),['projects/protective-covers.html','projects/rocket-structures.html','projects/ai-research-workflow.html']);
+  assert.deepEqual([...rows.matchAll(/class="editorial-row" href="([^"]+)"/g)].map(match=>match[1]),['projects/gating-optimization.html','projects/rocket-structures.html','projects/ai-research-workflow.html']);
   assert.equal((home.match(/class="portfolio-feature-link"/g)||[]).length,2);
   assert.match(home,/<details class="project-library" id="project-library"><summary>Browse All 14 Projects/);
 });
@@ -210,8 +210,10 @@ test('home offers lightweight responsive hero images and an experience résumé 
   for(const file of ['dustin-leung-headshot-240.webp','waam-cell-in-operation-540.webp']){
     assert.ok(hero.includes(file),file); assert.ok(fs.statSync(path.join(__dirname,'../images',file)).size < 50000,file);
   }
-  assert.equal((hero.match(/srcset="/g)||[]).length,2);
-  assert.match(home,/<section class="experience shell"[\s\S]*?<a href="documents\/dustin-leung-resume\.pdf" download>Download résumé/);
+  assert.equal((hero.match(/srcset="/g)||[]).length,3);
+  assert.match(hero,/<source media="\(max-width: 760px\)" srcset="images\/waam-cell-hero-mobile\.webp"/);
+  assert.ok(fs.statSync(path.join(__dirname,'../images/waam-cell-hero-mobile.webp')).size < 70000);
+  assert.match(home,/<section class="experience shell"[\s\S]*?<\/details>[\s\S]*?<a[^>]*href="documents\/dustin-leung-resume\.pdf"[^>]*>Resume \(PDF\)/);
   assert.match(home,/<button class="copy-email"[^>]*>[\s\S]*?Copy personal email<\/button>/);
 });
 test('the introduction starts with the name instead of the old portfolio eyebrow',()=>{
@@ -227,6 +229,14 @@ const realLibrary = {
   categories:[...home.matchAll(/data-filter="([^"]+)"/g)].map(match=>match[1]),
 };
 test('published library includes every case study',()=>{const f=fixture(undefined,null,false,realLibrary);const cases=fs.readdirSync(path.join(__dirname,'../projects')).filter(file=>file.endsWith('.html'));assert.equal(f.shown().length,cases.length);assert.equal(f.elements['#project-count'].textContent,`${cases.length} Projects`);});
+test('school affiliation filters separate Michigan from Oregon State and honor legacy links',()=>{
+  const targets=(category)=>{const f=fixture('https://example.test/DustinPortfolio/?category='+category+'#project-library',null,false,realLibrary);return f.stored().matches.map(x=>x.href);};
+  const michigan=targets('Michigan'),oregon=targets('OregonState');
+  assert.deepEqual(michigan,['projects/waam-thermal-planning.html','projects/ai-research-workflow.html']);
+  assert.ok(oregon.includes('projects/rocket-structures.html'));
+  assert.ok(oregon.every(href=>!michigan.includes(href)));
+  assert.deepEqual(targets('Academic').sort(),[...michigan,...oregon].sort());
+});
 test('NASA category finds the separate monitoring and documentation projects',()=>{const f=fixture(undefined,null,false,realLibrary);f.click('NASA');assert.equal(f.shown().length,2);assert.ok(f.shown().some(x=>x.includes('Manufacturing Monitoring')));assert.ok(f.shown().some(x=>x.includes('Documentation Assistant')));});
 test('the real library saves matching destinations in displayed order',()=>{const f=fixture(undefined,null,false,realLibrary);f.click('Boeing');assert.deepEqual(f.stored().matches.map(item=>item.href),['projects/protective-covers.html','projects/ergonomic-tools.html']);f.search('TPU');assert.deepEqual(f.stored().matches.map(item=>item.href),['projects/protective-covers.html']);});
 test('clearing the selection removes its restricted navigation order',()=>{const f=fixture(undefined,null,false,realLibrary);f.click('Boeing');f.elements['#project-reset'].events.click();assert.equal(f.stored().matches,undefined);assert.equal(f.stored().category,'All');});
@@ -267,7 +277,7 @@ test('FEA search does not imply completed rocket material analysis',()=>{const f
 test('GD&T matches its actual metrology case',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('GD&T');assert.equal(f.shown().length,1);assert.match(f.shown()[0],/Legacy Component Reverse Engineering/);});
 test('untagged C++ projects are not invented by broad substring matching',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('C++');assert.equal(f.shown().length,0);});
 
-function navigationFixture(withResizeObserver = false) {
+function navigationFixture(withResizeObserver = false, printOnly = false) {
   const nav = new Element(), navigation = new Element(), header = new Element(), toc = new Element(), heading = new Element('Inside This Project'), bottom = new Element();
   const links = ['overview','results','files'].map(name=>Object.assign(new Element(name),{hash:'#'+name,closest:()=>true}));
   const sections = Object.fromEntries(links.map((link,index)=>[link.hash.slice(1),Object.assign(new Element(),{getBoundingClientRect:()=>({top:[200,800,1800][index]-context.scrollY})})]));
@@ -285,8 +295,8 @@ function navigationFixture(withResizeObserver = false) {
   nav.contains=target=>target===nav||navigation.contains(target)||nav.children.some(child=>child.contains(target));
   const properties={};const events={},documentEvents={};
   const context={
-    document:{querySelector:selector=>({'.topbar':header,'.case-toc':toc,'.case-bottom':bottom}[selector]||null),querySelectorAll:selector=>selector==='a[href^="#"]'?links:[],getElementById:id=>sections[id],addEventListener:(name,fn)=>{(documentEvents[name]||=[]).push(fn);},createElement:()=>{const element=new Element();element.children=[];element.append=function(child){this.children.push(child);};return element;},documentElement:{scrollHeight:2000,style:{setProperty:(name,value)=>{properties[name]=value;}}}},
-    window:{print:()=>{printed++;}},location:{hash:''},innerWidth:390,innerHeight:600,scrollY:0,
+    document:{querySelector:selector=>({'.topbar':header,'.case-toc':printOnly?null:toc,'[data-print-case]':printOnly?new Element():null,'.case-bottom':bottom}[selector]||null),querySelectorAll:selector=>selector==='a[href^="#"]'?links:[],getElementById:id=>sections[id],addEventListener:(name,fn)=>{(documentEvents[name]||=[]).push(fn);},createElement:()=>{const element=new Element();element.children=[];element.append=function(child){this.children.push(child);};return element;},documentElement:{scrollHeight:2000,style:{setProperty:(name,value)=>{properties[name]=value;}}}},
+    URLSearchParams,window:{print:()=>{printed++;}},location:{hash:'',pathname:'/DustinPortfolio/projects/ai-research-workflow.html'},innerWidth:390,innerHeight:600,scrollY:0,
     addEventListener:(name,action)=>{const previous=events[name];events[name]=previous?(...args)=>{previous(...args);action(...args);}:action;},requestAnimationFrame:action=>action(),
   };
   if(withResizeObserver){
@@ -353,6 +363,12 @@ test('restoring sticky contents does not jump back to a fragment outside the rea
   assert.equal(f.sections.results.scrollCalls,undefined);
 });
 test('last section is active at page bottom',()=>{const f=navigationFixture();f.context.scrollY=1400;f.events.scroll();assert.equal(f.links[2].getAttribute('aria-current'),'location');});
+test('short AI case can opt into print without adding a contents menu',()=>{
+  const f=navigationFixture(false,true);
+  assert.equal(f.toc.children.length,0);
+  assert.equal(f.bottom.children[0].textContent,'Print / Save Case Study');
+  f.bottom.children[0].events.click();assert.equal(f.printed(),1);
+});
 test('print control invokes the browser print workflow',()=>{const f=navigationFixture();f.bottom.children[0].events.click();assert.equal(f.printed(),1);});
 
 function tableFixture({width=700,content=700,resizeObserver=true,description=null}={}) {

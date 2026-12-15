@@ -24,6 +24,14 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-14 — Make the engineering decisions easier to see
+
+- Matched the hero action to weld sequencing and added a quiet NASA shortcut. Aligned the hero with Selected Work, reduced the transition rule, and used a tighter mobile crop of the original lab photograph. The portrait and short headline are unchanged.
+- Gave WAAM and NASA different visual weight, used a STEP-derived fixture detail, and featured PCC gating in More Projects. Condensed library cards, split Michigan and Oregon State affiliations while preserving old Academic URLs, aligned Resume (PDF) labels, suppressed duplicate next-case links, and updated the homepage-only share card.
+- Published Dustin's approved five-layer matched WAAM simulation comparison, with two zero-based readouts, defined temperature metric, and explicit pending physical validation. Archived the borrowed process examples behind a disclosure and shortened the research case. No partner files, private links, or raw run outputs were published.
+- Distinguished NASA integration scope from the existing cell, showed parallel sensing and inference, and added a clearly recreated public-manual retrieval example to the separate Raspberry Pi case. Surfaced the existing tensile-test result and gave the AI workflow a sanitized example and Print / Save.
+- Affected: index and editorial styles, library/navigation script, case pages and related-work generator, public-photo derivatives and preview metadata. Ran all dependency-free site, asset, related-work, and document integrity checks. GitHub Pages deployment requires separate verification.
+
 ## 2026-12-14 — Portfolio audit follow-up
 
 - A cool, flat surface and arc-blue rule soften the move from the unchanged hero photo to Selected Work. Each library card now offers one keyboard link; search treats 3D, 3-D, and 3 D alike, and cases outside a saved result set return to the full library.

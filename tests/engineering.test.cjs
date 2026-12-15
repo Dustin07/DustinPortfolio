@@ -27,12 +27,19 @@ test('native technical diagrams separate their names from detailed descriptions'
   assert.ok(checked>0);
 });
 
-test('WAAM case explains ongoing methods without publishing results',()=>{
+test('WAAM case reports the approved matched simulation without physical claims',()=>{
   const html=read('projects/waam-thermal-planning.html');
   assert.match(html,/Physical measurements and a completed physical demonstration remain pending/);
   assert.match(html,/Research Approach/);
   assert.match(html,/Numerical verification/);
-  assert.doesNotMatch(html.split('<main')[1].split('<nav class="related-projects"')[0],/<table|[0-9]+(?:\.[0-9]+)?%|Strategy A|Strategy B|Preliminary Outcome/);
+  const result=html.match(/<section class="lead-evidence" aria-labelledby="comparison-readout">([\s\S]*?)<\/section>/)[1];
+  assert.match(result,/4\.7%/);
+  assert.match(result,/30\.44 °C[\s\S]*29\.01 °C/);
+  assert.match(result,/48:27[\s\S]*49:31/);
+  near((30.442-29.010)/30.442*100,4.7,.05);
+  assert.match(result,/including waits and excluding final cooling/);
+  assert.match(result,/Physical validation is pending/);
+  assert.match(result,/does not establish lower distortion or residual stress/);
 });
 
 test('every case appears exactly once in the library',()=>{
@@ -50,7 +57,8 @@ test('current WAAM research has a spotlight and leads the library',()=>{
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
   assert.match(hero,/Same part\.<br>Different print order\./);
-  assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">See how I plan a weld /);
+  assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">Explore weld sequencing /);
+  assert.match(hero,/href="projects\/nasa-manufacturing\.html">NASA monitoring/);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
   assert.match(hero,/waam-cell-in-operation\.webp/);
   assert.match(hero,/<figcaption>WAAM cell in operation<\/figcaption>/);
@@ -198,9 +206,10 @@ test('rocket method connects schematic loading to the reported setup without cla
   assert.match(html,/does not provide the count, scatter/);
   assert.match(html,/These specimen tests are not a flight qualification/);
 });
-test('technical library cards use one labeled preview panel',()=>cards.filter(card=>!card.target.endsWith('/ai-research-workflow.html')).forEach(card=>{
-  assert.equal((card.html.match(/class="card-preview"/g)||[]).length,1);
-  assert.match(card.html,/<div class="preview-label">[^<]+<\/div>/);
+test('only graphical evidence warrants a second layer on a library card',()=>cards.forEach(card=>{
+  const previews=card.html.match(/class="card-preview"/g)||[];
+  assert.ok(previews.length<=1);
+  if(previews.length) assert.match(card.html,/class="(?:chart|card-figure)\b/);
 }));
 test('shorter case studies retain their key evidence boundaries',()=>{
   assert.match(read('projects/aircraft-aerodynamics.html'),/I owned the wing and horizontal-tail geometric reconstruction/);

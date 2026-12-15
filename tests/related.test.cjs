@@ -17,6 +17,9 @@ for(const [name,targets] of Object.entries(pairs))test(`${name} has current, dis
   assert.equal(address.pathname,name==='waam-thermal-planning'?'leungdu@umich.edu':'dustinleung07@gmail.com');
   assert.equal(subject,'Engineering Portfolio — '+library.get(name).title.replace(/&amp;/g,'&'));
   assert.equal((html.match(/id="related-projects-heading"/g)||[]).length,1);
+  const next = html.match(/<a href="([^"]+)\.html" aria-label="Next Project: [^"]+"( hidden)?>/);
+  assert.ok(next, 'Preserves next-case destination for the filtered library');
+  assert.equal(Boolean(next[2]), targets.includes(next[1]), 'Only duplicated ordinary next links should be hidden');
 });
 test('the old NASA documentation fragment reaches its separate case-study link',()=>{
   const html=relatedHTML('nasa-manufacturing');

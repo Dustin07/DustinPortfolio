@@ -5,6 +5,7 @@ const root=path.join(__dirname,'..');
 const baseURL='https://dustin07.github.io/DustinPortfolio/images/';
 const defaultPreview='portfolio-social.jpg';
 const projectPreviews={
+  'index.html':'portfolio-share-home.jpg',
   'projects/waam-thermal-planning.html':'portfolio-share-waam.jpg',
   'projects/nasa-manufacturing.html':'portfolio-share-nasa.jpg',
   'projects/ai-research-workflow.html':'portfolio-share-workflow.jpg',

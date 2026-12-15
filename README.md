@@ -85,9 +85,9 @@ Putter and carabiner loops keep their existing timing but skip geometry writes w
 
 The two illustrations' playback and selection controls retain a 44px minimum height, including the compact phone styles. Keep that minimum when adjusting their padding or typography.
 
-The Michigan S2A Lab case (`projects/waam-thermal-planning.html`) describes ongoing WAAM thermal modeling and toolpath research from Dustin’s November 13, 2026 public-copy handoff. At Dustin’s request, results and performance figures are omitted; the case describes the problem, contributions, methods, and current status. Physical validation is pending; no private assets or partner process settings are published.
+The Michigan S2A Lab case (`projects/waam-thermal-planning.html`) describes ongoing WAAM thermal modeling and toolpath research from Dustin’s November 13, 2026 public-copy handoff. The Dec. 14 publish approval adds one matched five-layer nonlinear simulation comparison; the earlier no-results guidance is superseded for those summarized outcomes only. Physical validation is pending; no private assets, partner process settings, or raw run files are published.
 
-The homepage’s Current Research spotlight introduces the Michigan WAAM work without publishing results. Its photo is an attributed published example, distinct from project evidence. The About introduction uses the existing public education and employer history.
+The homepage leads with the actual WAAM cell photo; the Selected Work tile shows a detail of the STEP-derived fixture illustration, distinct from the case study's simulation results. The About introduction uses the existing public education and employer history.
 
 Engineering Focus adds a cross-employer facet to the project library. It combines with employer/category and keyword filters, uses shareable `focus` URLs, and follows the tab-local selection through case-study return and Next Result links. The focus labels describe project subject matter, not new validation or production claims. Research is also reachable from the main navigation; the WAAM contents menu includes its context photos.
 

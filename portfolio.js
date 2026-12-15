@@ -122,7 +122,8 @@
         const matches = words.every(word => acronyms.has(word) || word.length <= 2 ? searchable[index].tokens.has(word) : searchable[index].text.includes(word));
         if (matches) matchesAcrossCategories++;
         const focusMatches = focus === 'All' || (card.dataset.focus || '').split(/\s+/).includes(focus);
-        card.hidden = (category !== 'All' && card.dataset.category !== category) || !focusMatches || !matches;
+        card.hidden = (category !== 'All' && card.dataset.category !== category &&
+          !(category === 'Academic' && ['Michigan','OregonState'].includes(card.dataset.category))) || !focusMatches || !matches;
         if (!card.hidden) { visible++; if (resultLinks[index]) matchingProjects.push(resultLinks[index]); }
       });
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
@@ -197,14 +198,14 @@
 
   // Case-study return links name the saved view explicitly, so the library
   // opens at its results rather than above the unrelated featured cards.
-  if (!cards.length && document.querySelector('.case-content')) {
+  if (!cards.length && (document.querySelector('.case-content') || document.querySelector('[data-print-case]'))) {
     const saved = recalled();
     const current = 'projects/' + location.pathname.split('/').pop();
     // Preserve the filtered return only while the case belongs to that view.
     // Browsing into a related case outside the view returns to the full library.
     const previous = saved?.matches.some(item => item.href === current) ? saved : null;
     const params = new URLSearchParams();
-    const categories = ['All', 'NASA', 'Academic', 'Boeing', 'PCC'];
+    const categories = ['All', 'NASA', 'Academic', 'Michigan', 'OregonState', 'Boeing', 'PCC'];
     if (previous && categories.includes(previous.category) && previous.category !== 'All') {
       params.set('category', previous.category);
     }
@@ -221,7 +222,9 @@
       const next = document.querySelector('.case-bottom a[aria-label^="Next Project:"]');
       if (index !== -1 && next) {
         const result = selection[(index + 1) % selection.length];
-        next.setAttribute('href', result.href.slice('projects/'.length));
+        const href = result.href.slice('projects/'.length);
+        next.setAttribute('href', href);
+        next.hidden = [...document.querySelectorAll('.related-card')].some(link => link.getAttribute('href') === href);
         next.setAttribute('aria-label', 'Next Matching Project: ' + result.title);
         next.textContent = 'Next Result: ' + result.title + ' →';
       }
@@ -261,6 +264,8 @@
         if (links.contains(document.activeElement)) toggle.focus({preventScroll:true});
       }
     });
+  }
+  if (toc || document.querySelector('[data-print-case]')) {
     const print = document.createElement('button');
     print.type = 'button';
     print.className = 'print-project';
