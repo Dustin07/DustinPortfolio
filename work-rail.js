@@ -76,6 +76,12 @@
   rail.addEventListener('pointerdown', cancelPending, {passive:true});
   rail.addEventListener('wheel', cancelPending, {passive:true});
   addEventListener('resize', () => { cancelPending(); queueRefresh(); }, {passive:true});
+  const help = document.querySelector('#gallery-help');
+  if (help) {
+    help.hidden = false;
+    rail.setAttribute('aria-describedby', help.id);
+  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(queueRefresh).observe(rail);
   tools.hidden = false;
   refresh();
 })();

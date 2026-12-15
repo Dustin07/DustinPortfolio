@@ -260,10 +260,10 @@ test('a case outside the selected results returns to the unfiltered library',()=
   for(const link of links)assert.equal(link.attrs.href,'../work.html#project-library');
 });
 test('every library card has exactly one native link to its project',()=>{
-  for (const [,card] of home.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)) {
+  for (const [,card] of archive.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)) {
     assert.equal((card.match(/<a\b/g)||[]).length,1);
     assert.match(card,/<h3><a href="projects\//);
-    assert.match(card,/<span class="project-link" aria-hidden="true">/);
+    assert.doesNotMatch(card,/<span class="project-link"/);
   }
 });
 test('CAM does not match camera sensing',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('CAM');assert.equal(f.shown().length,1);assert.match(f.shown()[0],/Custom CNC Golf Putter/);});
@@ -475,3 +475,29 @@ test('rapid gallery moves announce only the final card range',()=>{
   f.finish();
   assert.equal(f.status.textContent,'Projects 3 to 4 of 4');
 });
+
+test('Michigan abbreviations find both Michigan projects',()=>{
+  for(const query of ['U-M','U of M','UMich']){
+    const f=fixture(undefined,null,false,realLibrary);
+    f.search(query);
+    assert.deepEqual(f.shown().length,2,query);
+    assert.ok(f.shown().every(x=>/Thermal-Aware|AI in Engineering Research/.test(x)),query);
+  }
+});
+test('punctuation-only input does not persist a meaningless filter',()=>{
+  const f=fixture(undefined,null,false,realLibrary);
+  f.search('!!!');
+  assert.equal(f.shown().length,14);
+  assert.equal(f.context.location.searchParams.has('q'),false);
+  assert.equal(f.stored().query,'');
+});
+test('the experience timeline headings follow its h1 and the PDF opens normally',()=>{
+  assert.equal((experience.match(/<h2>/g)||[]).length,6);
+  assert.doesNotMatch(experience,/<h3>|type="application\/pdf" download/);
+});
+for(const [name,html] of [['Projects',archive],['Experience and education',experience]]){
+  test(name+' has a specific link-preview title and canonical image',()=>{
+    assert.ok(html.includes('property="og:title" content="'+name+' | Dustin Leung"'));
+    assert.match(html, /property="og:image" content="https:\/\/dustin07\.github\.io\/DustinPortfolio\/images\/portfolio-share-home\.jpg"/);
+  });
+}

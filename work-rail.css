@@ -33,7 +33,16 @@
   .portfolio-home .portfolio-selected-grid > *{flex-basis:calc(100% - 24px - var(--work-gap))}
   .work-rail-position{min-width:0}
 }
-@media(max-width:360px){.work-rail-position{display:none}}
+@media(max-width:520px){
+ .portfolio-home .work-rail-heading{gap:6px}
+ .portfolio-home .work-rail-heading h2{font-size:clamp(1.16rem,5vw,1.4rem);line-height:1.2}
+ .work-rail-tools{gap:2px}
+ .work-rail-position{font-size:.75rem;white-space:nowrap}
+ .portfolio-home .portfolio-selected-grid>*{flex-basis:calc(100% - 10px)}
+}
+@media(max-width:290px){
+ .portfolio-home .work-rail-heading{flex-wrap:wrap}
+}
 @media print{
   .work-rail-tools{display:none!important}
   .portfolio-home .portfolio-selected-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
@@ -226,3 +235,13 @@
 @media screen and (forced-colors:none){
  .portfolio-archive :is(.search-field input,.focus-field select,.filters .filter):focus-visible{outline-color:var(--steel-accent)}
 }
+
+/* The archive title is the only project action; don't show a second, inert CTA. */
+.portfolio-archive .project-card h3 a{
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em;
+}
+.portfolio-archive .project-card h3 a:is(:hover,:focus-visible){text-decoration-thickness:2px}
+.portfolio-experience-page .timeline-card h2{
+ font-size:1.3rem;letter-spacing:normal;line-height:1.22;margin:0 0 5px;
+}
+@media(max-width:760px){.portfolio-experience-page .timeline-card h2{font-size:1.18rem}}

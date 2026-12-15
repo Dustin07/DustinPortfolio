@@ -24,6 +24,14 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Refine the archive and experience pages
+
+- Fit the gallery heading, count, and arrows on one line on narrow phones and keep neighboring titles out of the current card's crop. Announce gallery keyboard controls only when active and refresh the visible range when the rail resizes.
+- Remove the duplicate, inert “View Project” footer from library entries. Make the actual project title visibly clickable. Accept U-M, U of M and UMich as Michigan search terms, and don't persist punctuation-only filters in URLs.
+- Fix the experience heading hierarchy, open the original Resume PDF directly in the browser, and add page-specific sharing metadata to the archive and timeline. Skip unused entrance-motion code on the two static pages and preload the homepage wordmark.
+- Clarify that the three Boeing covers were adopted into the 767 production plan, matching existing case evidence. Keep Michigan's lead, portrait, colors, contact and engineering evidence unchanged.
+- Verify the repository checks and phone/desktop interaction before publishing; verify GitHub Pages separately.
+
 ## 2026-12-15 — Make the public hiring profile easier to find and verify
 
 - Rewrote the existing Markdown profile around Dustin’s strongest public evidence, with direct links to matched Michigan simulation results, the NASA monitoring architecture, Boeing production adoption, PCC handoff and recognition, and a concrete AI-assisted workflow example.

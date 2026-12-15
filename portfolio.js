@@ -95,6 +95,7 @@
     const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
       .replace(/\bc\+\+/g,' cplusplus ').replace(/\bc#/g,' csharp ').replace(/\bgd\s*&\s*t\b/g,' gdt ')
       .replace(/\b3[\s\-‐‑‒–—−]+d\b/g,'3d')
+      .replace(/\bu[\s\-‐‑‒–—−]+(?:of[\s\-‐‑‒–—−]+)?m\b|\bumich\b/g,' michigan ')
       .replace(/[^\p{L}\p{N}]+/gu,' ');
     // Engineering acronyms should not match incidental substrings (CAM/camera,
     // AI/tail). Longer descriptive terms retain flexible substring matching.
@@ -113,8 +114,9 @@
     });
     const apply = (syncURL = true, historyMode = 'replace', anchorLibrary = false) => {
       document.dispatchEvent?.(new Event('portfolio:before-filter'));
-      const query = search.value.trim().slice(0, 120);
-      const words = normalize(query).split(/\s+/).filter(Boolean);
+      const entered = search.value.trim().slice(0, 120);
+      const words = normalize(entered).split(/\s+/).filter(Boolean);
+      const query = words.length ? entered : '';
       if (library && (category !== 'All' || focus !== 'All' || query)) library.open = true;
       let visible = 0, matchesAcrossCategories = 0;
       const matchingProjects = [];
