@@ -12,7 +12,7 @@
   };
   readPreference();
   const footer = document.querySelector('footer');
-  const control = footer ? document.createElement('button') : null;
+  const control = footer && !footer.hasAttribute?.('data-static-footer') ? document.createElement('button') : null;
   const syncMotion = () => {
     const still = reducedMotion.matches || paused;
     field.classList.toggle('is-paused', document.hidden || still);

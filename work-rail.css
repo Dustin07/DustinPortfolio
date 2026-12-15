@@ -74,7 +74,7 @@
  .portfolio-home .cell-hero-copy{grid-area:intro;display:block;padding:0;align-self:end}
  .portfolio-home .cell-hero-kicker{margin:0 0 .65rem;color:var(--page-accent);font-size:.85rem;letter-spacing:0}
  .portfolio-home .cell-hero-lead{
-  margin:0;max-width:13ch;font:400 clamp(2.7rem,5.9vw,5.35rem)/.99 Georgia,serif;
+  margin:0;max-width:13ch;font:590 clamp(2.7rem,5.55vw,4.8rem)/1.02 var(--display-face);
   letter-spacing:-.055em;text-wrap:balance;
  }
  .portfolio-home .cell-hero-description{color:var(--muted);font-size:clamp(1rem,1.45vw,1.13rem);margin:1rem 0 0;max-width:28ch}
@@ -102,7 +102,7 @@
  .portfolio-home :is(.mi-research-feature,.portfolio-selected,.contact-inner){border-top:1px solid var(--page-rule)}
  .portfolio-home .mi-research-feature{align-items:start;padding-block:clamp(30px,5.5vw,69px)}
  .portfolio-home :is(.research-copy h2,.portfolio-selected h2,.contact h2){
-  font:400 clamp(2rem,4vw,3.15rem)/1.06 Georgia,serif;letter-spacing:-.04em;
+  font:600 clamp(1.85rem,3.8vw,2.9rem)/1.1 var(--display-face);letter-spacing:-.04em;
  }
  .portfolio-home .research-copy p:not(.research-kicker){color:var(--muted)}
  .portfolio-home .research-link{color:var(--blue)}
@@ -117,7 +117,7 @@
  .portfolio-home .portfolio-selected-grid{--work-gap:clamp(16px,3.6vw,48px)}
  .portfolio-home .portfolio-feature-media{border-radius:0}
  .portfolio-home .work-text{display:flex;flex-direction:column;justify-content:flex-start;min-height:12rem;padding:clamp(15px,3vw,36px) 0 1rem;border-top:1px solid var(--page-rule)}
- .portfolio-home .work-text h3{font:400 clamp(1.45rem,3vw,2.38rem)/1.1 Georgia,serif;max-width:19ch;letter-spacing:-.02em}
+ .portfolio-home .work-text h3{font:600 clamp(1.26rem,2.6vw,2.05rem)/1.15 var(--display-face);max-width:19ch;letter-spacing:-.02em}
  .portfolio-home .work-text .work-proof{margin-top:.7rem}
  .portfolio-home .work-rail-arrow{border-color:transparent;background:transparent;border-radius:0;color:var(--blue)}
  .portfolio-home .work-rail-arrow[aria-disabled=false]:hover{background:none;text-decoration:underline}
@@ -139,7 +139,7 @@
   grid-template-areas:"intro" "photo" "byline";grid-template-rows:auto;
   gap:20px;padding-block:25px 34px;
  }
- .portfolio-home .cell-hero-lead{font-size:clamp(2.55rem,10.2vw,4.2rem);max-width:15ch}
+ .portfolio-home .cell-hero-lead{font-size:clamp(2.45rem,9.8vw,4rem);max-width:14ch}
  .portfolio-home .cell-hero-description{margin-top:.78rem}
  .portfolio-home .cell-hero-figure img{aspect-ratio:1.52;object-position:50% 60%}
  .portfolio-home .cell-hero-portrait{width:110px}
@@ -152,7 +152,7 @@
 }
 
 @media screen and (forced-colors:none){
- .portfolio-home .portfolio-selected-grid h3{font:400 clamp(1.45rem,3vw,2.38rem)/1.1 Georgia,serif;max-width:22ch;letter-spacing:-.02em}
+ .portfolio-home .portfolio-selected-grid h3{font:600 clamp(1.26rem,2.6vw,2.05rem)/1.15 var(--display-face);max-width:22ch;letter-spacing:-.02em}
 }
 @media screen and (min-width:681px) and (forced-colors:none){
  .portfolio-home .portfolio-selected-grid > *{flex-basis:calc((100% - var(--work-gap))/2)}
@@ -163,7 +163,7 @@
 .portfolio-front .front-selected,.portfolio-front .front-footer{border-top:1px solid var(--page-rule,#d7dadd)}
 .portfolio-front .front-selected{padding-block:clamp(1.5rem,3.8vw,3rem)}
 .front-selected h2{font:650 .875rem/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin:0 0 .8rem}
-.portfolio-page-heading h1{font:400 clamp(2.1rem,4.7vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0 0 .65em}
+.portfolio-page-heading h1{font:600 clamp(2rem,4.5vw,3.55rem)/1.1 var(--display-face);letter-spacing:-.045em;margin:0 0 .65em}
 .front-selected ul{list-style:none;margin:0;padding:0}
 .front-selected li{border-top:1px solid var(--page-rule,#d7dadd)}
 .front-selected li a{display:grid;grid-template-columns:minmax(7rem,.35fr) minmax(0,1fr) auto;align-items:baseline;gap:.65rem 1.2rem;text-decoration:none;color:var(--ink);min-height:44px;padding:.9rem 0}
@@ -173,10 +173,17 @@
 .front-selected li a span:last-child{color:var(--blue)}
 .front-all-work,.portfolio-page-heading>a,.front-contact a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--blue);text-underline-offset:.22em}
 .front-all-work{margin-top:.45rem;font-weight:650}
-.portfolio-front .front-footer{padding-block:1rem 1.3rem}
-.front-footer h2{font-size:1rem;margin:0 0 .08rem}
-.front-contact,.front-colophon{display:flex;flex-wrap:wrap;gap:0 1.3rem}
-.front-colophon{margin-top:.45rem;color:var(--muted);font-size:.8rem}
+.portfolio-front .front-footer{padding-block:clamp(1.35rem,3.5vw,2.65rem) 1rem}
+.front-contact-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:1rem clamp(20px,5vw,72px)}
+.front-contact-kicker{font-size:.85rem;font-weight:650;color:var(--muted);margin:0 0 .44rem}
+.front-footer h2{font:600 clamp(1.65rem,3.5vw,2.65rem)/1.12 var(--display-face);letter-spacing:-.038em;margin:0;text-wrap:balance;max-width:20ch}
+.front-contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem}
+.front-contact .front-research{flex-basis:100%;font-size:clamp(1rem,1.9vw,1.28rem);font-weight:650;color:var(--blue)}
+.front-contact .front-research span{flex:none}
+.front-contact a:not(.front-research){color:var(--muted);font-size:.88rem}
+.front-contact a:is(:hover,:focus-visible){text-decoration-thickness:2px}
+.front-colophon{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:clamp(1rem,3.2vw,2rem);padding-top:.85rem;border-top:1px solid var(--page-rule,#d7dadd);color:var(--muted);font-size:.8rem}
+@media(max-width:610px){.front-contact-layout{grid-template-columns:1fr;gap:.55rem}}
 .front-colophon a{color:inherit;text-underline-offset:.2em}
 .portfolio-page-heading{padding-block:clamp(1.8rem,5vw,4.1rem) 1rem}
 .portfolio-page-heading h1{margin-bottom:.15em}

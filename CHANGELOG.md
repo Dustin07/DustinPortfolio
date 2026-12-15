@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Use modern display type and a research-first contact footer
+
+- Switched the homepage, archive, experience and case-study titles from Georgia to the platform sans-serif. Tuned weight and sizing for the longer project titles. The cursive wordmark and layout are unchanged.
+- Replaced the generic homepage email list with a short invitation, the visible Michigan address, and supporting personal email and LinkedIn links. The homepage footer no longer appends a page-animation button; existing motion preferences and controls on project pages are preserved.
+- Verified contact destinations, responsive typography, and static site checks. Confirm the release on GitHub Pages separately.
+
 ## 2026-12-15 — Quiet the Selected work heading
 
 - Replaced the homepage’s large serif section heading with a small sans-serif label so the NASA and Boeing titles lead. Capitalized Mechanical Engineering in the byline. The cursive name, hero title, and other pages’ heading styles are unchanged.
