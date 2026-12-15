@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Dustin Leung signature D</title>
+  <style>
+    path { stroke: #254d61 }
+    @media (prefers-color-scheme: dark) { path { stroke: #bddbea } }
+  </style>
+  <path fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"
+    d="M32 13 19 51 C39 53 52 41 54 28 C56 14 45 8 28 12 C22 13 17 15 12 18"/>
+</svg>

@@ -63,7 +63,7 @@
 
 /* One continuous canvas for the homepage. The lab photo supplies the color. */
 @media screen and (forced-colors:none){
- .portfolio-home{--ink:#222829;--muted:#4e585b;--blue:#2b535e;--page-rule:#d7dadd;--page-accent:#3e6275}
+ .portfolio-home{--ink:#222829;--muted:#4e585b;--blue:#2b535e;--page-rule:var(--steel-rule);--page-accent:var(--steel-accent)}
  .portfolio-home .cell-hero{
   width:min(1100px,calc(100% - 48px));margin-inline:auto;
   display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
@@ -173,17 +173,11 @@
 .front-selected li a span:last-child{color:var(--blue)}
 .front-all-work,.portfolio-page-heading>a,.front-contact a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--blue);text-underline-offset:.22em}
 .front-all-work{margin-top:.45rem;font-weight:650}
-.portfolio-front .front-footer{padding-block:clamp(1.35rem,3.5vw,2.65rem) 1rem}
-.front-contact-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:1rem clamp(20px,5vw,72px)}
-.front-contact-kicker{font-size:.85rem;font-weight:650;color:var(--muted);margin:0 0 .44rem}
-.front-footer h2{font:600 clamp(1.65rem,3.5vw,2.65rem)/1.12 var(--display-face);letter-spacing:-.038em;margin:0;text-wrap:balance;max-width:20ch}
-.front-contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem}
-.front-contact .front-research{flex-basis:100%;font-size:clamp(1rem,1.9vw,1.28rem);font-weight:650;color:var(--blue)}
-.front-contact .front-research span{flex:none}
-.front-contact a:not(.front-research){color:var(--muted);font-size:.88rem}
-.front-contact a:is(:hover,:focus-visible){text-decoration-thickness:2px}
-.front-colophon{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:clamp(1rem,3.2vw,2rem);padding-top:.85rem;border-top:1px solid var(--page-rule,#d7dadd);color:var(--muted);font-size:.8rem}
-@media(max-width:610px){.front-contact-layout{grid-template-columns:1fr;gap:.55rem}}
+.portfolio-front .front-footer{padding-block:.5rem 1rem}
+.front-contact,.front-colophon{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.3rem}
+.front-contact a{font-size:.875rem;font-weight:520;color:var(--blue);text-decoration-color:var(--page-rule)}
+.front-contact a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+.front-colophon{gap:.25rem 1.3rem;color:var(--muted);font-size:.8rem}
 .front-colophon a{color:inherit;text-underline-offset:.2em}
 .portfolio-page-heading{padding-block:clamp(1.8rem,5vw,4.1rem) 1rem}
 .portfolio-page-heading h1{margin-bottom:.15em}
@@ -201,8 +195,34 @@
 .portfolio-archive .portfolio-feature-media{aspect-ratio:16/9;overflow:hidden;background:#edf1f4}
 .portfolio-archive .portfolio-feature-media :is(img,svg){display:block;width:100%;height:100%}
 .portfolio-archive .portfolio-feature-waam img{object-fit:cover;object-position:50% 52%}
-.portfolio-archive .portfolio-feature-nasa{background:#112436}
+.portfolio-archive .portfolio-feature-nasa{background:#f1f5f7}
 .portfolio-archive .portfolio-feature-nasa svg{object-fit:contain}
 .portfolio-archive .portfolio-feature-label{display:block;margin:.9rem 0 .3rem;color:var(--muted);font-size:.825rem}
 .portfolio-archive .portfolio-feature-link:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:.2em}
 .portfolio-home .topbar .navlinks a[aria-current="page"]{text-decoration:underline;text-underline-offset:.25em}
+
+@media screen and (forced-colors:none){
+ .portfolio-archive :is(.search-field input,.focus-field select){border-radius:4px}
+ .portfolio-archive .filters{gap:0 1rem}
+ .portfolio-archive .filters .filter,.portfolio-archive .filters .filter[aria-pressed="true"]{
+  min-height:44px;padding:.4rem .15rem;border:0;border-radius:0;
+  background:transparent;box-shadow:none;transform:none;color:var(--muted);
+ }
+ .portfolio-archive .filters .filter[aria-pressed="true"]{
+  color:var(--ink);font-weight:650;text-decoration:underline;
+  text-decoration-color:var(--steel-accent);text-decoration-thickness:2px;text-underline-offset:.37em;
+ }
+ .portfolio-archive .filters .filter:hover{color:var(--ink)}
+ .portfolio-experience-page .timeline-item .timeline-marker{
+  background:var(--steel-accent);box-shadow:0 0 0 1px var(--steel-accent);
+ }
+ .portfolio-experience-page .timeline-item .timeline-type{
+  color:var(--steel-accent);border:0;border-radius:0;background:none;padding-inline:0;
+ }
+}
+
+/* Keep the legacy Academic URL usable without adding a redundant filter. */
+.portfolio-archive .legacy-affiliation:not([aria-pressed="true"]){display:none}
+@media screen and (forced-colors:none){
+ .portfolio-archive :is(.search-field input,.focus-field select,.filters .filter):focus-visible{outline-color:var(--steel-accent)}
+}

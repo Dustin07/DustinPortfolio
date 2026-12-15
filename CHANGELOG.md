@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Apply the quieter design across the portfolio
+
+- Removed the contact headline and treatment from the homepage. Contact remains in the menu and leads to three compact text links in the footer.
+- Carried the steel-blue palette into the case labels, workflow steps, and experience timeline. The gallery's monitoring schematic uses a lighter technical drawing palette. Simplified archive filters and case-study shortcuts without changing native controls, focus states, or the evidence visuals.
+- Verified responsive layouts, gallery and filter interactions, contact destinations, and static site checks. Confirm GitHub Pages separately.
+- Replaced the old badge with one original signature-style D for browser tabs and Apple home-screen shortcuts. The full wordmark is unchanged. Verified the vector at 16 and 32 pixels and the 180-pixel touch icon.
+
 ## 2026-12-15 — Cool the homepage research accent
 
 - Switched the homepage research label from brown to muted steel blue. Kept the white background, charcoal text, photos, typography, and layout. Verified the new foreground contrast, site links, and asset versions; confirm the GitHub Pages release separately.
