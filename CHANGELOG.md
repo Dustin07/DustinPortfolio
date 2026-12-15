@@ -24,6 +24,14 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Give the portfolio a photo-led editorial layout
+
+- Supersedes the plain sans-serif masthead with a small self-hosted Allura script wordmark. The name is still real link text; project copy and navigation remain unscripted.
+- Rebuilt the homepage composition around the real Michigan welding cell photo. Kept the original portrait, NASA shortcut, and 14-project native carousel. Replaced colored filler tiles for projects without artwork with typographic entries; the numerical spotlight now uses two simple result rows.
+- Used one white canvas and rules rather than colored bands, heavy panels, or gradients. Case studies now use a quieter article hierarchy and open evidence, section-navigation, and related-work layouts. Preserved technical diagrams and original documents.
+- Visual references: [Max Willis’s mechanical portfolio](https://maxwellwillis.com/) for project-first hierarchy and [Vitsœ’s gallery](https://www.vitsoe.com/gb/606/gallery) for letting the photographed object carry the page. Allura is distributed under the [SIL Open Font License](fonts/OFL-Allura.txt).
+- Checked desktop and phone layouts, the native project rail, library search, experience disclosure, case navigation and project regressions. GitHub Pages deployment is verified separately.
+
 ## 2026-12-15 — Simplify the site masthead
 
 - Replaced the boxed DL initials with a type-only Dustin Leung home link. Aligned the masthead with the content column and switched the active section to a simple underline.

@@ -1270,3 +1270,46 @@ h1,h2,h3 {overflow-wrap:anywhere}
  .topbar .navlinks a {text-underline-offset:3px}
  .hero .intro {text-wrap:pretty}
 }
+
+/* Signature lettering stays local; use regular text if the tiny subset is unavailable. */
+@font-face {
+ font-family: "Portfolio Wordmark";
+ src: url("fonts/allura-wordmark.woff") format("woff");
+ font-weight: 400;
+ font-style: normal;
+ font-display: swap;
+}
+@media screen {
+ .topbar .brand {
+  display:inline-flex;align-items:center;min-height:44px;
+  font-family:"Portfolio Wordmark",Georgia,serif;
+  font-size:clamp(2.1rem,2.8vw,2.6rem);font-weight:400;
+  line-height:1.05;letter-spacing:0;white-space:nowrap;
+ }
+}
+
+/* A case study reads as a document; a visual frame belongs to an artifact, not its prose. */
+@media screen and (forced-colors:none) {
+ .case-shell {--case-rule:#d7dadd;--case-accent:#79503a;width:min(1050px,calc(100% - 48px))}
+ .case-shell .case-hero {background:none;border:0;box-shadow:none;margin:0;padding-inline:0;border-radius:0}
+ .case-shell .case-hero h1 {color:#222829;font-family:Georgia,serif;font-weight:400;font-size:clamp(2.1rem,5.3vw,4.15rem);letter-spacing:-.047em;line-height:1.04;max-width:22ch}
+ .case-hero .eyebrow {color:var(--case-accent);text-transform:none;letter-spacing:0}
+ .case-shell .case-content h2,.case-shell .related-projects h2 {font-family:Georgia,serif;font-weight:400;font-size:clamp(1.5rem,3vw,2.05rem);color:#222829}
+ .case-shell .lead-evidence {padding:clamp(12px,3vw,30px) 0;background:none;color:#222829;border-block:1px solid var(--case-rule);border-radius:0}
+ .case-shell .evidence-label,.case-shell .evidence-pipeline li span {color:var(--case-accent);text-transform:none;letter-spacing:0}
+ .case-shell .evidence-sequence p,.case-shell .evidence-pipeline li p,.case-shell .lead-evidence figcaption {color:#4e585b}
+ .case-shell .evidence-pipeline li strong {color:#222829}
+ .case-shell .lead-evidence figcaption,.case-shell .evidence-pipeline li {border-color:var(--case-rule)}
+ .case-shell .related-card,.case-shell .related-card:hover {background:none;padding:1rem 0;border:0;border-top:1px solid var(--case-rule);border-radius:0;box-shadow:none;transform:none}
+ .case-shell .related-card:hover h3 {text-decoration:underline;text-underline-offset:.2em}
+ .case-shell .case-toc a[aria-current="location"] {background:none;box-shadow:none;text-decoration:underline;text-underline-offset:.24em}
+}
+@media screen and (max-width:1000px) and (forced-colors:none){
+ .case-shell .case-toc {background:#fff;border:0;border-block:1px solid var(--case-rule);padding:0;border-radius:0;box-shadow:none}
+}
+@media screen and (max-width:760px) and (forced-colors:none){
+ .case-shell {width:calc(100% - 32px)}
+}
+@media screen and (forced-colors:none){
+ body:has(.case-shell){background:#fff}
+}

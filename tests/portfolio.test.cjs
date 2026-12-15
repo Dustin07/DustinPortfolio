@@ -225,9 +225,9 @@ test('home offers lightweight responsive hero images and an experience résumé 
   assert.match(home,/<section class="experience shell"[\s\S]*?<\/details>[\s\S]*?<a[^>]*href="documents\/dustin-leung-resume\.pdf"[^>]*>Resume \(PDF\)/);
   assert.match(home,/<button class="copy-email"[^>]*>[\s\S]*?Copy personal email<\/button>/);
 });
-test('the introduction starts with the name instead of the old portfolio eyebrow',()=>{
+test('the homepage headline names the research and the byline identifies Dustin',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
-  assert.ok(!hero.includes('Mechanical Engineering Portfolio'));assert.ok(/<h1[^>]*>Dustin Leung<\/h1>/.test(hero));
+  assert.ok(!hero.includes('Mechanical Engineering Portfolio'));assert.match(hero,/<h1[^>]*>Robotic metal printing<\/h1>/);assert.match(hero,/<strong>Dustin Leung<\/strong>/);
 });
 const decode = text => text.replace(/&amp;/g,'&').replace(/<[^>]*>/g,' ');
 const realLibrary = {

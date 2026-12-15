@@ -58,12 +58,12 @@ test('current WAAM research has a spotlight and leads the library',()=>{
 });
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
-  assert.match(hero,/How weld order<br>changes heat\./);
+  assert.match(hero,/Robotic metal printing/);
   assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">Explore weld sequencing /);
-  assert.match(hero,/href="projects\/nasa-manufacturing\.html">NASA monitoring/);
+  assert.match(hero,/href="projects\/nasa-manufacturing\.html">NASA monitoring /);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
   assert.match(hero,/waam-cell-in-operation\.webp/);
-  assert.match(hero,/<figcaption>WAAM cell in operation<\/figcaption>/);
+  assert.match(hero,/<figcaption>The Michigan WAAM cell in operation<\/figcaption>/);
   assert.doesNotMatch(hero,/waam-cell-illustration\.webp/);
   const research=read('projects/waam-thermal-planning.html');
   assert.match(research,/waam-cell-illustration\.webp/);
