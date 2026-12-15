@@ -1,9 +1,7 @@
 /* Homepage-only visual pass. Project pages keep their own reading layout. */
 @media screen and (forced-colors:none) {
  .portfolio-home {--ink:#15263a;--muted:#4c5967;--blue:#15263a;--editorial-red:#8b3540;--editorial-line:#d9e0e6;background:#fff;color:var(--ink)}
- .portfolio-home .ambient-field,.portfolio-home .topbar,.portfolio-home .projects,.portfolio-home .about,.portfolio-home .contact {background:#fff;color:var(--ink)}
- .portfolio-home .topbar {border-color:var(--editorial-line)}
- .portfolio-home .brand b {background:var(--ink);color:#fff;border:0;border-radius:3px}
+ .portfolio-home .ambient-field,.portfolio-home .projects,.portfolio-home .about,.portfolio-home .contact {background:#fff;color:var(--ink)}
  .portfolio-home h1,.portfolio-home h2,.portfolio-home h3 {color:var(--ink)}
  .portfolio-home .hero {justify-content:space-between;align-items:center;grid-template-columns:minmax(0,1fr) 236px;gap:clamp(36px,8vw,112px);padding:clamp(40px,6vw,78px) 0 clamp(28px,4vw,48px)}
  .portfolio-home .hero h1 {font-size:clamp(2.95rem,5.4vw,4.65rem);letter-spacing:-.049em;line-height:1.02;margin-bottom:.18em}
@@ -75,9 +73,9 @@
 .cell-hero-primary:hover {background:#d6eaff;color:#172b3c;border-color:#d6eaff}
 .cell-hero-secondary {color:#d4e6f4;text-underline-offset:5px}
 .cell-hero-secondary:hover {color:#fff;text-decoration-thickness:2px}
-.cell-hero-figure {position:absolute;inset:0 0 0 41%;margin:0;overflow:hidden}
-.cell-hero-figure picture {display:block;width:100%;height:100%}
-.cell-hero-figure img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:57% 59%;mask-image:linear-gradient(to right,transparent 1%,rgba(0,0,0,.23) 27%,#000 51%)}
+.cell-hero-figure {position:relative;grid-column:2;min-width:0;min-height:0;margin:0;overflow:hidden;background:#203646}
+.cell-hero-figure picture {position:absolute;inset:0;display:block}
+.cell-hero-figure img {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:57% 61%}
 .cell-hero-figure figcaption {position:absolute;right:clamp(12px,2vw,26px);bottom:14px;margin:0;color:#edf6ff;background:#101820;padding:4px 8px;font-size:.75rem;line-height:1.4}
 .portfolio-home .award-issuer {margin-bottom:7px;font-size:.85rem;font-weight:680}
 .portfolio-home .award-issuer a {color:#285672;text-underline-offset:3px}
@@ -94,11 +92,11 @@
  .cell-hero-copy {grid-template-columns:clamp(132px,37vw,170px) minmax(0,1fr);padding:27px max(20px,6vw) 18px;width:100%;justify-self:start}
  .cell-hero-portrait,.cell-hero-identity {margin-bottom:22px}
  .cell-hero-lead {font-size:clamp(2.06rem,9vw,2.8rem)}
- .cell-hero-figure {position:relative;inset:auto;aspect-ratio:1.55;max-height:55vh}
- .cell-hero-figure img {object-position:50% 65%;mask-image:none}
+ .cell-hero-figure {grid-column:1;aspect-ratio:1.55;max-height:55vh}
+ .cell-hero-figure img {object-position:50% 65%}
  .cell-hero-figure figcaption {bottom:10px}
 }
-@media (forced-colors:active) {.cell-hero,.cell-hero-figure {border-bottom:1px solid CanvasText}.cell-hero-figure img {mask-image:none}}
+@media (forced-colors:active) {.cell-hero,.cell-hero-figure {border-bottom:1px solid CanvasText}}
 @media print {
  .cell-hero,.cell-hero-copy {display:block;min-height:0;background:white;color:black}
  .cell-hero-copy {padding:0}

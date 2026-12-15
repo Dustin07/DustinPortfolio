@@ -39,13 +39,5 @@
   document.addEventListener('visibilitychange', syncMotion);
   const restoreMotion = () => { readPreference(); syncMotion(); };
   addEventListener('pageshow', restoreMotion);
-  // Native cross-page transitions share the same pause preference on both
-  // sides of navigation, including restored browser-history pages.
-  const skipStillTransition = event => {
-    if (event.type === 'pagereveal') restoreMotion();
-    if (paused || reducedMotion.matches || document.hidden) event.viewTransition?.skipTransition();
-  };
-  addEventListener('pageswap', skipStillTransition);
-  addEventListener('pagereveal', skipStillTransition);
   syncMotion();
 })();

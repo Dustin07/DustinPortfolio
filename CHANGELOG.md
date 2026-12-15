@@ -24,6 +24,14 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-15 — Three portfolio improvement passes
+
+1. First impression. Rebuilt the hero as a clean split instead of laying the welding image behind the headline fade. The real welding photo gets a sharp, independent crop with a small caption. The original NASA portrait and both lead case links remain. The new five-word headline explains the research question without adding a paragraph.
+2. Navigation. Removed the cross-page snapshots that visibly blended the dark homepage with the light NASA case. Pages now paint natively with the same white header and blue square identity mark. Local motion, reduced-motion support, and the pause preference are unchanged.
+3. Evidence. Replaced the second welding image in Selected Work with the previously published 30.44 to 29.01 °C five-layer simulation comparison. Added a description of the NASA integration and moved Boeing production adoption and PCC simulation-only handoff status into their case introductions. No new research results, employer files, or validation claims were added.
+
+Updated asset versions and regressions for the homepage, navigation and supported claims. Local checks are required before deployment; confirm the live homepage and case paths separately.
+
 ## 2026-12-15 — Shorten the path from the gallery to search
 
 - Replaced the repeated More Projects list with short Boeing and PCC links and a nearby searchable project library. All 14 gallery cards, the first four positions, hero and NASA links stay in place.

@@ -1135,20 +1135,6 @@ h1,h2,h3 {overflow-wrap:anywhere}
  .file-links .file-meta {color:#333}
 }
 
-/* Native page changes share a short fade and a stable navigation bar. */
-@media screen and (prefers-reduced-motion:no-preference) {
- @view-transition {navigation:auto}
- .topbar {view-transition-name:site-navigation}
- ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation-duration:140ms;animation-timing-function:var(--ease-control)}
- ::view-transition-old(site-navigation) {display:none}
- ::view-transition-group(site-navigation),::view-transition-new(site-navigation) {animation:none}
-}
-html.motion-disabled::view-transition-group(*),
-html.motion-disabled::view-transition-old(*),
-html.motion-disabled::view-transition-new(*) {animation:none!important}
-@media (prefers-reduced-motion:reduce) {
- ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
-}
 @media screen and (max-width:600px) {.case-hero h1 {font-size:clamp(1.95rem,calc(8vw + .35rem),2.3rem)}}
 
 /* Personal introduction: keep the portrait beside the text when space allows. */
@@ -1253,7 +1239,8 @@ html.motion-disabled::view-transition-new(*) {animation:none!important}
 
 /* Flat navigation and a quieter opening put project evidence first. */
 @media screen and (forced-colors:none) {
- .topbar {top:0;width:100%;margin:0;background:#f8f9fa;border:0;border-bottom:1px solid #dce4eb;border-radius:0;box-shadow:none}
+ .topbar {top:0;width:100%;margin:0;background:#fff;border:0;border-bottom:1px solid #dce4eb;border-radius:0;box-shadow:none}
+ .topbar .brand b {background:#152536;color:#fff;border:0;border-radius:4px}
  .navlinks a {border-radius:4px}
  .navlinks a:hover {background:transparent;text-decoration:underline;text-underline-offset:4px}
  .navlinks a[aria-current="location"] {background:transparent;box-shadow:inset 0 -2px 0 var(--blue)}

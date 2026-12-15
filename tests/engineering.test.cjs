@@ -56,7 +56,7 @@ test('current WAAM research has a spotlight and leads the library',()=>{
 });
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
-  assert.match(hero,/Same part\.<br>Different print order\./);
+  assert.match(hero,/How weld order<br>changes heat\./);
   assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">Explore weld sequencing /);
   assert.match(hero,/href="projects\/nasa-manufacturing\.html">NASA monitoring/);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
@@ -248,3 +248,12 @@ test('published engineering evidence is kept ahead of borrowed examples and labe
 });
 
 console.log(`${total} engineering data and navigation checks passed.`);
+
+test('the home evidence is a labeled simulation, and employer leads distinguish adoption from handoff',()=>{
+  assert.match(home,/Five-layer simulation/);
+  assert.match(home,/30\.44 °C/);
+  assert.match(home,/29\.01 °C/);
+  assert.match(home,/4\.7% lower modeled temperature spread/);
+  assert.match(read('projects/protective-covers.html'),/class="case-summary">I designed three reusable TPU covers that Boeing adopted/);
+  assert.match(read('projects/gating-optimization.html'),/class="case-summary">[^<]*favorable simulations at handoff\. Customer approval was pending/);
+});
