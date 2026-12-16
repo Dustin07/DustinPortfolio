@@ -202,7 +202,7 @@ test('the dedicated experience page shows the timeline without a disclosure',()=
   for(const degree of ['B.S. Mechanical Engineering · Aerospace Engineering Option','M.S. Mechanical Engineering · Expected May 2028']) assert.equal(experience.split(degree).length-1,1);
 });
 test('personal interests have a quiet page link rather than a homepage section',()=>{
-  assert.match(home,/<footer[^>]*>[\s\S]*?href="outside-engineering.html"[\s\S]*?<\/footer>/);
+  assert.match(experience,/<footer[^>]*>[\s\S]*?href="outside-engineering.html"[\s\S]*?<\/footer>/);
   assert.ok(!home.includes('id="outside-engineering"'));
   const personal=fs.readFileSync(path.join(__dirname,'../outside-engineering.html'),'utf8');
   for(const topic of ['Basketball','Sports Statistics','Bouldering'])assert.ok(personal.includes(`<h2>${topic}</h2>`));

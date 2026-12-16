@@ -80,8 +80,9 @@ test('the homepage leads with the WAAM cell, preserves the portrait and links th
   assert.match(feature,/href="projects\/nasa-manufacturing\.html"/);
   assert.match(hero,/Current research · Michigan S2A Lab/);
   assert.doesNotMatch(feature,/id="research"/);
-  assert.match(home,/href="mailto:leungdu@umich.edu"/);
-  assert.match(home,/href="mailto:dustinleung07@gmail.com"/);
+  assert.match(home,/href="contact\.html">Contact<\/a>/);
+  assert.match(read("contact.html"),/href="mailto:leungdu@umich\.edu"/);
+  assert.match(read("contact.html"),/href="mailto:dustinleung07@gmail\.com"/);
 });
 
 test('NASA monitoring and documentation retain distinct implementation scopes',()=>{
@@ -127,10 +128,10 @@ test('project-file shortcuts appear only when the page hosts project files',()=>
   assert.equal(nav.includes('href="#project-files-heading"'),html.includes('id="project-files-heading"'));
 }));
 test('project and home navigation use one set of labels and a clear return',()=>{
-  for(const file of ['index.html','work.html','experience.html','outside-engineering.html',...cards.map(card=>card.target)]){
+  for(const file of ['index.html','work.html','experience.html','contact.html','outside-engineering.html',...cards.map(card=>card.target)]){
     const html=read(file);
     const nav=html.match(/<nav class="shell nav"[^>]*>[\s\S]*?<\/nav>/)[0];
-    assert.deepEqual([...nav.matchAll(/((?:work|experience)\.html|#contact)"(?: aria-current="page")?>([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
+    assert.deepEqual([...nav.matchAll(/((?:work|experience|contact)\.html)"(?: aria-current="page")?>([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
     assert.doesNotMatch(nav,/#about">/);
     assert.match(nav,/<a class="brand" href="[^"]+">Dustin Leung<\/a>/);
     assert.doesNotMatch(nav,/<b>DL<\/b>/);

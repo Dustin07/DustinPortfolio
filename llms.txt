@@ -19,4 +19,4 @@
 ## Optional
 
 - [Project archive](https://dustin07.github.io/DustinPortfolio/work.html): All 14 case studies.
-- [Portfolio homepage and contact](https://dustin07.github.io/DustinPortfolio/#contact): Research email, personal email, and LinkedIn.
+- [Portfolio homepage and contact](https://dustin07.github.io/DustinPortfolio/contact.html): Research email, personal email, and LinkedIn.

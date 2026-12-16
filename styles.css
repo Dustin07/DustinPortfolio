@@ -1289,6 +1289,13 @@ h1,h2,h3 {overflow-wrap:anywhere}
  }
 }
 
+/* Keep the signature legible when mobile text is enlarged, without clipping
+   the wordmark or pushing the entire page wider than the viewport. */
+@media screen and (max-width:760px) {
+ .topbar .brand {min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+ .topbar .nav-enhanced .brand,.enhancements-pending .topbar .nav .brand {max-inline-size:calc(100% - 56px)}
+}
+
 /* A case study reads as a document; a visual frame belongs to an artifact, not its prose. */
 @media screen and (forced-colors:none) {
  .case-shell {--case-rule:var(--steel-rule);--case-accent:var(--steel-accent);width:min(1050px,calc(100% - 48px))}

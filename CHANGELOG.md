@@ -24,6 +24,11 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — End the homepage with the work
+
+- Removed the homepage footer after Dustin asked about going without one. The home page now ends with Selected work and All projects. Kept the research email, personal email, and LinkedIn on a minimal Contact page linked from the main menu.
+- Preserved old home Contact and About fragment links via redirects, all contact destinations, the visible About/profile links on Experience and Projects, and every case-study utility. The contact page has no footer. Verify the live release separately.
+
 ## 2026-12-16 — Separate contact links and clean up text wrapping
 
 - Gave Contact its own compact label and link row. Copyright and the two informational links now form a distinct group with intentional breaks on phones. Kept both published email addresses, LinkedIn, and the informational destinations unchanged.

@@ -168,8 +168,8 @@
 }
 
 /* A short front page; the archive and timeline carry the rest. */
-.portfolio-front :is(#research,#work,#contact),.portfolio-archive #project-library,.portfolio-experience-page :is(#experience,#nasa-experience){scroll-margin-top:var(--nav-clearance,5.5rem)}
-.portfolio-front .front-selected,.portfolio-front .front-footer{border-top:1px solid var(--page-rule,#d7dadd)}
+.portfolio-front :is(#research,#work),.portfolio-archive #project-library,.portfolio-experience-page :is(#experience,#nasa-experience){scroll-margin-top:var(--nav-clearance,5.5rem)}
+.portfolio-front .front-selected{border-top:1px solid var(--page-rule,#d7dadd)}
 .portfolio-front .front-selected{padding-block:clamp(1.5rem,3.8vw,3rem)}
 .front-selected h2{font:650 .875rem/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin:0 0 .8rem}
 .portfolio-page-heading h1{font:600 clamp(2rem,4.5vw,3.55rem)/1.1 var(--display-face);letter-spacing:-.045em;margin:0 0 .65em}
@@ -180,14 +180,8 @@
 .front-selected li a strong{font-weight:630}
 .front-selected li a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:.2em}
 .front-selected li a span:last-child{color:var(--blue)}
-.front-all-work,.portfolio-page-heading>a,.front-contact a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--blue);text-underline-offset:.22em}
+.front-all-work,.portfolio-page-heading>a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:var(--blue);text-underline-offset:.22em}
 .front-all-work{margin-top:.45rem;font-weight:650}
-.portfolio-front .front-footer{padding-block:.5rem 1rem}
-.front-contact,.front-colophon{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.3rem}
-.front-contact a{font-size:.875rem;font-weight:520;color:var(--blue);text-decoration-color:var(--page-rule)}
-.front-contact a:is(:hover,:focus-visible){text-decoration-color:currentColor}
-.front-colophon{gap:.25rem 1.3rem;color:var(--muted);font-size:.8rem}
-.front-colophon a{color:inherit;text-underline-offset:.2em}
 .portfolio-page-heading{padding-block:clamp(1.8rem,5vw,4.1rem) 1rem}
 .portfolio-page-heading h1{margin-bottom:.15em}
 .portfolio-page-heading>a{font-weight:650}
@@ -282,7 +276,6 @@
   grid-template-columns:minmax(7rem,min(19vw,13rem)) minmax(0,1fr) auto;
  }
  .portfolio-front .front-selected h2 {margin-bottom:.55rem}
- .portfolio-front .front-colophon a {display:inline-flex;align-items:center;min-height:28px}
  .portfolio-archive .work-rail-heading h2 {
   font-size:clamp(1.2rem,2.5vw,2rem);
   letter-spacing:-.025em;
@@ -406,56 +399,36 @@
  .filtered-view-pending .portfolio-archive .archive-index {min-block-size:calc(100svh - 10rem)}
 }
 
-/* Keep contact links and the site's smaller informational links in distinct,
-   deliberately aligned groups instead of letting one mixed row spill over. */
-.front-contact-links {list-style:none;padding:0;margin:0}
+/* Balance multi-line labels without narrowing one-line headings. */
 @media screen {
  .portfolio-front .cell-hero-affiliation>span {display:block;text-wrap:balance}
  .portfolio-front .front-selected li a strong,
  .portfolio-experience-page .timeline-card h2,
  .portfolio-archive :is(#project-grid,.portfolio-selected-grid) h3,
  .portfolio-page-heading h1 {text-wrap:balance}
- .portfolio-home.portfolio-front #contact.front-footer {padding-block:clamp(.85rem,2vw,1.2rem) .8rem}
- .portfolio-front .front-contact {
-  display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.12rem;
- }
- .portfolio-front .front-contact h2 {
-  margin:0;
-  font:650 .875rem/1.4 system-ui,sans-serif;
-  letter-spacing:0;color:var(--muted);
- }
- .front-contact-links {
-  display:grid;grid-template-columns:repeat(3,minmax(0,max-content));
-  align-items:start;gap:clamp(.55rem,2.5vw,1.6rem);
- }
- .front-contact-links>li {min-width:0}
- .portfolio-front .front-contact a {
-  max-width:100%;font-size:.875rem;line-height:1.35;
-  text-decoration-thickness:1px;text-underline-offset:.23em;
- }
- .portfolio-front .front-contact a[href^="https"] {gap:.27rem}
- .portfolio-front .front-colophon {
-  gap:.05rem 1.4rem;
-  margin-block-start:.38rem;
-  line-height:1.45;
- }
- .front-meta-links {display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center}
- .portfolio-front .front-meta-links a {
-  min-height:30px;line-height:1.35;overflow-wrap:anywhere;
- }
-}
-@media screen and (max-width:520px) {
- .portfolio-front .front-colophon {display:grid;grid-template-columns:minmax(0,1fr)}
 }
 @media screen and (max-width:345px) {
- .portfolio-front .front-contact a {font-size:.825rem}
  .portfolio-front .cell-hero-identity .cell-hero-affiliation {font-size:.81rem}
- .front-contact-links {gap:.48rem}
 }
-@media screen and (min-width:761px) {
- .portfolio-front .front-contact {
-  grid-template-columns:minmax(0,7rem) minmax(0,1fr);
-  align-items:center;gap:.8rem;
- }
- .portfolio-front .front-colophon {margin-block-start:.2rem}
+
+/* Contact stays in the main navigation. The homepage ends with its selected work. */
+.contact-page {padding-block-end:clamp(2rem,6vw,4.5rem)}
+.contact-directory {max-inline-size:36rem;padding:0;margin:1rem 0 0}
+.contact-directory>div {
+ display:grid;
+ grid-template-columns:minmax(7rem,.62fr) minmax(0,1.38fr);
+ column-gap:clamp(.75rem,3vw,2rem);
+ align-items:baseline;
+ padding:.2rem 0;
+ border-top:1px solid var(--page-rule,var(--line));
+}
+.contact-directory>div:last-child {border-bottom:1px solid var(--page-rule,var(--line))}
+.contact-directory dt {font-size:.88rem;font-weight:650;color:var(--muted)}
+.contact-directory dd {min-width:0;margin:0;font-size:.96rem}
+.contact-directory a {
+ display:inline-flex;align-items:center;gap:.3rem;min-block-size:44px;
+ max-inline-size:100%;overflow-wrap:anywhere;text-underline-offset:.23em;
+}
+@media (max-width:380px) {
+ .contact-directory>div {grid-template-columns:minmax(0,1fr);padding-block:.65rem .18rem}
 }
