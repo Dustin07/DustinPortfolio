@@ -1,17 +1,17 @@
 /*
- * Mineral-gray portfolio palette. Photography and engineering diagrams keep
+ * Neutral aluminum and graphite portfolio palette. Photography and engineering diagrams keep
  * their source colors. This layer only colors the screen interface.
  */
 @media screen and (forced-colors: none) {
  :root {
-  --site-canvas:#e8ece8;
-  --site-header:#e1e7e1;
-  --site-paper:#f1f4f0;
-  --site-ink:#232b27;
-  --site-muted:#46554d;
-  --site-accent:#365749;
-  --site-line:#b7c4b9;
-  --site-control:#76877b;
+  --site-canvas:#eaeaea;
+  --site-header:#e8e8e8;
+  --site-paper:#f2f2f2;
+  --site-ink:#242424;
+  --site-muted:#505050;
+  --site-accent:#353535;
+  --site-line:#bdbdbd;
+  --site-control:#737373;
   --ink:var(--site-ink);
   --muted:var(--site-muted);
   --blue:var(--site-accent);
@@ -88,7 +88,26 @@
  .portfolio-home :is(.work-rail-arrow,.front-contact a,.front-all-work,.front-resume) {color:var(--site-accent)}
  .portfolio-front .front-contact a {text-decoration-color:currentColor}
  .portfolio-experience-page .timeline-item .timeline-marker {
-  background:var(--site-accent);box-shadow:0 0 0 1px var(--site-accent);
+  background:var(--site-accent);border-color:var(--site-paper);box-shadow:0 0 0 1px var(--site-accent);
+ }
+ /* Keep decorative and data colors inside the work, not the reading interface. */
+ .case-shell .case-content>:is(p,ul,ol),
+ .case-shell .project-lessons>p,
+ :is(.case-shell,.ai-case) .related-card :is(p,.related-category),
+ .portfolio-archive .project-card :is(p,.card-top,.number),
+ .portfolio-experience-page .timeline-date,
+ .case-shell .file-meta,.outside-engineering .interest-card p,
+ footer.shell {color:var(--site-muted)}
+ .portfolio-archive .portfolio-selected-grid h3 span {color:var(--site-accent)}
+ .portfolio-experience-page .timeline::before {background:var(--site-line)}
+ :is(.putter-demo,.carabiner-demo) :is(.putter-stage,.putter-toggle,.carabiner-stage,.carabiner-toggle) {
+  background:var(--site-paper);color:var(--site-ink);border-color:var(--site-control);
+ }
+ :is(.putter-demo,.carabiner-demo) :is(.putter-stage,.carabiner-stage)[aria-pressed="true"] {
+  background:var(--site-accent);color:var(--site-paper);border-color:var(--site-accent);
+ }
+ :is(.putter-demo,.carabiner-demo) :is(.putter-stage,.putter-toggle,.carabiner-stage,.carabiner-toggle):focus-visible {
+  outline-color:var(--site-accent);
  }
  :is(a,button,input,select,summary,[tabindex]):focus-visible {outline-color:var(--site-accent)}
  :is(.case-shell,.actions,.ai-case) .button:not(.button-secondary) {

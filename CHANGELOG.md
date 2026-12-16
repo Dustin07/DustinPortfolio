@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Settle on neutral aluminum and graphite
+
+- Supersedes the tinted mineral palette. Compared neutral gray values, cool and warm tints, restrained color accents, and a dark option on the actual homepage, archive, and evidence pages. Chose a strictly neutral aluminum canvas (#EAEAEA), a near-matching header, and graphite links because the photographs stand out without a color cast.
+- Used the existing role-based palette, keeping the approved cursive mark and all source photography, plots, and diagrams unchanged. Carried neutral colors into project metadata, navigation, and the existing interactive case selectors without changing their behavior.
+- Compared browser screenshots across phone, tablet, and desktop, including contrast, focus, filter states, figures, print and forced-color fallbacks. Verify GitHub Pages deployment separately.
+
 ## 2026-12-16 — Give the portfolio a mineral-gray palette
 
 - Dustin rejected bright white and dark navy together as too template-like. Replaced the interface canvases with mineral gray, charcoal type, and a muted pine accent across the portfolio. No gradients, decorative surfaces, or layout changes.

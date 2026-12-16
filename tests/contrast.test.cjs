@@ -44,8 +44,13 @@ test('the wing-sweep SVG label is readable on its pale diagram surface',()=>{
 const palette=fs.readFileSync(path.join(__dirname,'../palette.css'),'utf8');
 const ui=Object.fromEntries([...palette.matchAll(/--site-([\w-]+):\s*(#[\da-f]{6})/gi)].map(([,name,value])=>[name,value]));
 for(const surface of ['canvas','header','paper']){
-  for(const ink of ['ink','muted','accent']) test(`mineral ${ink} on ${surface} meets 4.5:1`,()=>assert.ok(ratio(ui[ink],ui[surface])>=4.5));
+  for(const ink of ['ink','muted','accent']) test(`neutral ${ink} on ${surface} meets 4.5:1`,()=>assert.ok(ratio(ui[ink],ui[surface])>=4.5));
 }
 for(const surface of ['canvas','paper']) test(`field border on ${surface} meets 3:1`,()=>assert.ok(ratio(ui.control,ui[surface])>=3));
+test('the gray interface tokens have no hue cast',()=>{
+  for(const name of ['canvas','header','paper','ink','muted','accent','line','control']){
+    assert.match(ui[name],/^#([\da-f]{2})\1\1$/i,name);
+  }
+});
 test('wordmark retains the approved ink on the new header',()=>assert.ok(ratio('#2b535e',ui.header)>=4.5));
 console.log(`${total} representative contrast and focus safeguards passed.`);
