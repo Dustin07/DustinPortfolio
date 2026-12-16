@@ -27,7 +27,7 @@ const library=new Map([...home.matchAll(/<article class="project-card"[^>]*>([\s
 const plain=text=>text.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"');
 const attribute=text=>plain(text).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 function relatedHTML(name){
-  return '<nav class="related-projects" aria-labelledby="related-projects-heading"><h2 id="related-projects-heading">Related Engineering Work</h2><div class="related-grid">'+pairs[name].map(key=>{
+  return '<nav class="related-projects" aria-labelledby="related-projects-heading"><h2 id="related-projects-heading">Related work</h2><div class="related-grid">'+pairs[name].map(key=>{
     const project=library.get(key);
     if(!project)throw Error(`Missing library entry: ${key}`);
     // Preserve old links to the documentation section after the NASA split.

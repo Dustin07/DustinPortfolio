@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Separate contact links and clean up text wrapping
+
+- Gave Contact its own compact label and link row. Copyright and the two informational links now form a distinct group with intentional breaks on phones. Kept both published email addresses, LinkedIn, and the informational destinations unchanged.
+- Separated the homepage discipline and university lines without changing their wording. Balanced headings in Selected work, the gallery and index, Experience, and related-case links. Standardized the related-work heading and tuned caption line spacing while keeping engineering text, figures, and numbers intact.
+- Compared text layouts on phones, tablet, and desktop and checked footer anchors, mail links, and repository validators. Confirm Pages separately.
+
 ## 2026-12-16 — Stabilize the first paint on phones and in Projects
 
 - Keep the compact header at its final height while deferred scripts load. The regular navigation links remain available if scripting is disabled or the enhancement fails.

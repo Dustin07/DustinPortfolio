@@ -1575,3 +1575,33 @@ h1,h2,h3 {overflow-wrap:anywhere}
  }
  :is(.case-shell,.ai-case) .case-bottom .print-project {justify-self:start}
 }
+
+/* Apply the same reading rhythm to short headings and figure notes across cases,
+   including the workflow page that does not use the regular case masthead. */
+@media screen {
+ :is(.case-shell,.ai-case) .related-projects h2 {
+  font-family:var(--display-face);
+  font-size:clamp(1.25rem,2.3vw,1.65rem);
+  font-weight:620;
+  line-height:1.2;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+ }
+ :is(.case-shell,.ai-case) .related-card h3,
+ .case-shell .case-hero .eyebrow,
+ .ai-case .ai-kicker {text-wrap:balance}
+ .case-shell .case-summary,
+ .case-shell .case-content > p,
+ .case-shell .project-lessons > p,
+ .ai-case :is(.case-summary,.ai-record > p,.ai-record dd,.ai-detail p) {text-wrap:pretty}
+ .case-shell :is(.engineering-figure,.workflow-figure,.tensile-demo) figcaption {
+  line-height:1.55;
+  overflow-wrap:break-word;
+  text-wrap:pretty;
+ }
+ .case-shell .engineering-figure figcaption strong {
+  line-height:1.35;
+  margin-block-end:.2em;
+  text-wrap:balance;
+ }
+}

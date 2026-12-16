@@ -405,3 +405,57 @@
  .filtered-view-pending .portfolio-archive .archive-loading[hidden] {display:block!important}
  .filtered-view-pending .portfolio-archive .archive-index {min-block-size:calc(100svh - 10rem)}
 }
+
+/* Keep contact links and the site's smaller informational links in distinct,
+   deliberately aligned groups instead of letting one mixed row spill over. */
+.front-contact-links {list-style:none;padding:0;margin:0}
+@media screen {
+ .portfolio-front .cell-hero-affiliation>span {display:block;text-wrap:balance}
+ .portfolio-front .front-selected li a strong,
+ .portfolio-experience-page .timeline-card h2,
+ .portfolio-archive :is(#project-grid,.portfolio-selected-grid) h3,
+ .portfolio-page-heading h1 {text-wrap:balance}
+ .portfolio-home.portfolio-front #contact.front-footer {padding-block:clamp(.85rem,2vw,1.2rem) .8rem}
+ .portfolio-front .front-contact {
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.12rem;
+ }
+ .portfolio-front .front-contact h2 {
+  margin:0;
+  font:650 .875rem/1.4 system-ui,sans-serif;
+  letter-spacing:0;color:var(--muted);
+ }
+ .front-contact-links {
+  display:grid;grid-template-columns:repeat(3,minmax(0,max-content));
+  align-items:start;gap:clamp(.55rem,2.5vw,1.6rem);
+ }
+ .front-contact-links>li {min-width:0}
+ .portfolio-front .front-contact a {
+  max-width:100%;font-size:.875rem;line-height:1.35;
+  text-decoration-thickness:1px;text-underline-offset:.23em;
+ }
+ .portfolio-front .front-contact a[href^="https"] {gap:.27rem}
+ .portfolio-front .front-colophon {
+  gap:.05rem 1.4rem;
+  margin-block-start:.38rem;
+  line-height:1.45;
+ }
+ .front-meta-links {display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center}
+ .portfolio-front .front-meta-links a {
+  min-height:30px;line-height:1.35;overflow-wrap:anywhere;
+ }
+}
+@media screen and (max-width:520px) {
+ .portfolio-front .front-colophon {display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:345px) {
+ .portfolio-front .front-contact a {font-size:.825rem}
+ .portfolio-front .cell-hero-identity .cell-hero-affiliation {font-size:.81rem}
+ .front-contact-links {gap:.48rem}
+}
+@media screen and (min-width:761px) {
+ .portfolio-front .front-contact {
+  grid-template-columns:minmax(0,7rem) minmax(0,1fr);
+  align-items:center;gap:.8rem;
+ }
+ .portfolio-front .front-colophon {margin-block-start:.2rem}
+}
