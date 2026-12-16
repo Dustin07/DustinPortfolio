@@ -24,6 +24,11 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Align the portfolio entry layouts
+
+- Shortened the oversized desktop homepage heading to a balanced wrap, removed inherited vertical gaps above the project filters and experience timeline, and aligned the desktop Resume link with the page title.
+- Kept the existing color roles, responsive mobile hero, signature, photos, and project links. Verify browser layouts and the live Pages release separately.
+
 ## 2026-12-16 — Settle on neutral aluminum and graphite
 
 - Supersedes the tinted mineral palette. Compared neutral gray values, cool and warm tints, restrained color accents, and a dark option on the actual homepage, archive, and evidence pages. Chose a strictly neutral aluminum canvas (#EAEAEA), a near-matching header, and graphite links because the photographs stand out without a color cast.
