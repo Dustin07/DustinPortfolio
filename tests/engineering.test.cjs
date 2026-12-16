@@ -253,7 +253,7 @@ test('published engineering evidence is kept ahead of borrowed examples and labe
 console.log(`${total} engineering data and navigation checks passed.`);
 
 test('employer leads distinguish adoption from modeling handoff',()=>{
-  assert.match(home,/Protective covers adopted on the 767 line/);
+  assert.match(home,/Protective covers for the 767 line/);
   assert.match(read('projects/protective-covers.html'),/class="case-summary">I designed three reusable TPU covers that Boeing adopted/);
   assert.match(read('projects/gating-optimization.html'),/class="case-summary">[^<]*favorable simulations at handoff\. Customer approval was pending/);
 });

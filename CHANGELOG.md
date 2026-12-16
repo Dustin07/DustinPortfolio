@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Put project search and evidence up front
+
+- Placed search and filters above the archive gallery. Michigan now opens the native 14-project rail; a filtered view shows matching projects directly and clearing the filters restores the gallery.
+- Replaced the NASA gallery thumbnail with a compact schematic of the published acquisition and inference/LED architecture. The Boeing case now explains the flexible TPU choice and distinguishes production-plan adoption from the observed fit checks.
+- Put the mismatched-path example before the generic workflow steps on the AI research page. Added a quiet link to the unchanged Resume PDF beside the homepage portrait.
+- Check existing archive URLs, swipe and keyboard browsing, filtered returns, mobile layouts, and the GitHub Pages release separately.
+
 ## 2026-12-16 — Show the WAAM contribution and result on the first screen
 
 - Applied Taste Skill’s audit-first approach to the existing case. Replaced the long display title with the research question, named Dustin’s MATLAB modeling work, and put the verified simulation tradeoff and physical-validation status beside a native link to the comparison.

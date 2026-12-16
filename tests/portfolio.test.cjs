@@ -192,7 +192,7 @@ test('the front page features NASA and Boeing and links the dedicated archive an
   assert.match(home,/href="experience.html">Experience/);
   const feature=home.match(/<section class="shell front-selected"[\s\S]*?<\/section>/)[0];
   assert.deepEqual([...feature.matchAll(/href="(projects\/[^"]+)"/g)].map(m=>m[1]),['projects/nasa-manufacturing.html','projects/protective-covers.html']);
-  assert.match(archive,/class="work-skip sr-only" href="#project-library"/);
+  assert.match(archive,/class="work-skip sr-only" href="#project-grid"/);
   assert.match(archive,/<span class="sr-only" role="status" data-work-status>/);
 });
 test('the dedicated experience page shows the timeline without a disclosure',()=>{
@@ -421,7 +421,7 @@ test('Selected Work keeps all cases, leading with the major internships below th
   const gallery=[...rail.matchAll(/href="(projects\/[^"]+\.html)"/g)].map(m=>m[1]);
   assert.equal(gallery.length,14);
   assert.equal(new Set(gallery).size,14);
-  assert.deepEqual(gallery.slice(0,4),['projects/nasa-manufacturing.html','projects/protective-covers.html','projects/gating-optimization.html','projects/waam-thermal-planning.html']);
+  assert.deepEqual(gallery.slice(0,4),['projects/waam-thermal-planning.html','projects/nasa-manufacturing.html','projects/protective-covers.html','projects/gating-optimization.html']);
   assert.deepEqual([...gallery].sort(),realLibrary.cards.map(card=>card.href).sort());
   assert.match(archive,/id="selected-projects" role="region" aria-label="Scrollable project gallery" tabindex="0"/);
 });
@@ -501,3 +501,18 @@ for(const [name,html] of [['Projects',archive],['Experience and education',exper
     assert.match(html, /property="og:image" content="https:\/\/dustin07\.github\.io\/DustinPortfolio\/images\/portfolio-share-home\.jpg"/);
   });
 }
+
+test('archive controls precede the gallery, with a skip to the non-gallery list',()=>{
+  assert.ok(archive.indexOf('id="project-search"')<archive.indexOf('id="selected-projects"'));
+  assert.ok(archive.indexOf('aria-label="Filter Projects by Affiliation"')<archive.indexOf('id="selected-projects"'));
+  assert.match(archive,/<a class="work-skip sr-only" href="#project-grid">/);
+  assert.match(archive,/<title id="archive-nasa-pipeline">.*Jetson Thor inference.*operator LEDs/);
+});
+test('the homepage offers the original PDF next to the portrait',()=>{
+  assert.match(home,/<div class="cell-hero-identity">.*<a class="front-resume" href="documents\/dustin-leung-resume\.pdf" type="application\/pdf">Resume \(PDF\)/);
+});
+test('the AI case opens with the confounded comparison before the workflow',()=>{
+  const ai=fs.readFileSync(path.join(__dirname,'../projects/ai-research-workflow.html'),'utf8');
+  assert.ok(ai.includes('The weld order changed. So did the path.'));
+  assert.ok(ai.indexOf('id="ai-record-heading"')<ai.indexOf('class="ai-flow"'));
+});
