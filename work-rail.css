@@ -384,3 +384,24 @@
  .portfolio-archive #project-grid h3 {margin:0 0 4pt;min-height:0;font-size:11pt}
  .portfolio-archive #project-grid .project-card p {margin:0;min-height:0;font-size:9pt;line-height:1.4}
 }
+
+
+/* Keep the archive from moving when deferred search and gallery scripts finish.
+   These controls remain non-interactive until their handlers are ready. The
+   no-script fallback keeps the gallery and index but omits inert controls. */
+@media screen {
+ .enhancements-pending .portfolio-archive :is(.project-toolbar,.filters,.work-rail-tools)[hidden] {
+  display:flex!important;
+  visibility:hidden;
+ }
+ .portfolio-archive .work-rail-position {min-inline-size:5ch}
+}
+
+/* On shared search links, don't flash the unfiltered gallery or project count. */
+@media screen {
+ .filtered-view-pending .portfolio-archive :is(.portfolio-work-band,#project-grid) {display:none}
+ .filtered-view-pending .portfolio-archive #project-count {visibility:hidden}
+ .filtered-view-pending .portfolio-archive #project-reset[hidden] {display:inline-flex!important;visibility:hidden}
+ .filtered-view-pending .portfolio-archive .archive-loading[hidden] {display:block!important}
+ .filtered-view-pending .portfolio-archive .archive-index {min-block-size:calc(100svh - 10rem)}
+}

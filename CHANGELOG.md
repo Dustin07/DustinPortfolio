@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Stabilize the first paint on phones and in Projects
+
+- Keep the compact header at its final height while deferred scripts load. The regular navigation links remain available if scripting is disabled or the enhancement fails.
+- Reserve the actual search, affiliation filter, and gallery control space before hydration, without exposing dead controls. Shared filter links show a loading state instead of briefly displaying all projects and a misleading total. Preserve the static project index and native gallery scrolling in the script-free fallback.
+- Kept site content, colors, signature, photos, document originals, and navigation destinations untouched. Compared cold loads with delayed scripts at phone, tablet, and desktop widths; checked filters, gallery controls, no-JavaScript and failed-script states, and repository validators. Verify the Pages release separately.
+
 ## 2026-12-16 — Put the engineering evidence closer to the top
 
 - Kept the aluminum palette, signature, photos, and Michigan-led home page. Aligned its selected work rows, increased the footer link hit area, and corrected the highlighted navigation on screens tall enough to show the full homepage.
