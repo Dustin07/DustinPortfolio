@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Show the WAAM contribution and result on the first screen
+
+- Applied Taste Skill’s audit-first approach to the existing case. Replaced the long display title with the research question, named Dustin’s MATLAB modeling work, and put the verified simulation tradeoff and physical-validation status beside a native link to the comparison.
+- Kept the full project title in metadata, all data and figure captions, and the distinction between the teaching diagram and the actual print schedule. No starter template, new assets, animations, or homepage changes.
+- Checked the repository suite and the case in Chromium at 320, 390, 768, 1024, and 1440 px. Verify the release on GitHub Pages separately.
+
 ## 2026-12-15 — Refine the archive and experience pages
 
 - Fit the gallery heading, count, and arrows on one line on narrow phones and keep neighboring titles out of the current card's crop. Announce gallery keyboard controls only when active and refresh the visible range when the rail resizes.
