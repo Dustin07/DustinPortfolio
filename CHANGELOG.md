@@ -24,6 +24,14 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Put the engineering evidence closer to the top
+
+- Kept the aluminum palette, signature, photos, and Michigan-led home page. Aligned its selected work rows, increased the footer link hit area, and corrected the highlighted navigation on screens tall enough to show the full homepage.
+- Moved the brief facts next to standard case titles at desktop widths and condensed them below the introduction on phones. Kept reading columns comfortable and related links, project returns, and print controls aligned at the bottom. Short landscape windows now keep the contents toolbar in the page flow.
+- Moved the Michigan WAAM simulation comparison ahead of its illustrative sketch and aligned the bars to a shared origin within each metric. The underlying scores, timing, method, and pending physical validation are unchanged. The WAAM examples disclosure now clears sticky navigation, opens consistently from its deep link, and stays keyboard accessible.
+- Gave the project index a visible heading and removed the inherited equal-height gaps; the gallery, filters, search, and shareable links still work. Experience proof links wrap independently rather than carrying punctuation to the next line. Printing the archive lists each project once, without the duplicate gallery.
+- Applied the revised layouts to the case pages, the experience timeline, and the archive using the existing static site and assets. Verified local links, asset versions, original documents, responsive browser layouts, anchors, keyboard behaviors, and the print views. Verify the published commit and GitHub Pages separately.
+
 ## 2026-12-16 — Align the portfolio entry layouts
 
 - Shortened the oversized desktop homepage heading to a balanced wrap, removed inherited vertical gaps above the project filters and experience timeline, and aligned the desktop Resume link with the page title.

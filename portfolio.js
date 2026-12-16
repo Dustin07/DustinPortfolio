@@ -277,13 +277,21 @@
   }
 
   const header = document.querySelector('.topbar');
+  function openLinkedDisclosure(target) {
+    const parent = target?.parentElement;
+    if (target?.tagName === 'DETAILS') target.open = true;
+    if (target?.tagName === 'SUMMARY' && parent?.tagName === 'DETAILS') parent.open = true;
+  }
+  if (toc && location.hash) openLinkedDisclosure(document.getElementById(location.hash.slice(1)));
   document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(link.hash.slice(1));
     if (target) {
       // Open native disclosures before navigating to their contents.
-      if (target.tagName === 'DETAILS') target.open = true;
-      target.tabIndex = -1; target.focus({preventScroll:true});
+      openLinkedDisclosure(target);
+      // Keep native disclosures and other naturally tabbable destinations in the Tab order.
+      if (target.tagName !== 'SUMMARY' && !(target.tabIndex >= 0)) target.tabIndex = -1;
+      target.focus({preventScroll:true});
     }
   }));
   const nav = header?.querySelector('.nav');
@@ -331,7 +339,7 @@
     addEventListener('resize', clearance, {passive:true});
     clearance();
   }
-  const hasStickyContents = () => toc && innerWidth <= 1000 && innerHeight > 300;
+  const hasStickyContents = () => toc && innerWidth <= 1000 && innerHeight > 440; // Match the compact contents CSS.
   if (toc) {
     let previouslySticky = hasStickyContents();
     addEventListener('resize', () => {
@@ -361,7 +369,14 @@
       const offset = (header?.getBoundingClientRect().bottom || 80) + 32 + contentsClearance;
       let current = null;
       sections.forEach(item => { if (item.section.getBoundingClientRect().top <= offset) current = item; });
-      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = sections.at(-1);
+      const pageHeight = document.documentElement.scrollHeight;
+      if (pageHeight <= innerHeight + 4) {
+        // A short page can be fully visible at the top. Don't highlight its footer
+        // unless the visitor followed that fragment.
+        current = sections.find(item => item.link.hash === location.hash) ?? current ?? sections[0];
+      } else if (scrollY > 4 && scrollY + innerHeight >= pageHeight - 4) {
+        current = sections.at(-1);
+      }
       if (toc && !current) current = sections[0];
       sections.forEach(item => {
         if (item === current) item.link.setAttribute('aria-current', 'location');
@@ -371,6 +386,7 @@
     const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(highlight); } };
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule, { passive: true });
+    addEventListener('hashchange', schedule);
     highlight();
   }
   // Explain horizontal scrolling only where the table actually overflows.

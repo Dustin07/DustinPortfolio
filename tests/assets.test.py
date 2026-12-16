@@ -27,6 +27,9 @@ class AssetVersions(unittest.TestCase):
         text='src="https://example.com/portfolio.js?v=other"'
         self.assertEqual(self.update(text),text)
 
+    def test_case_evidence_stylesheet_receives_current_version(self):
+        self.assertEqual(self.update('href="../case-evidence.css"'), 'href="../case-evidence.css?v=123456789abc"')
+
     def test_original_documents_are_untouched(self):
         text='href="../documents/dustin-leung-resume.pdf?v=approved"'
         self.assertEqual(self.update(text),text)

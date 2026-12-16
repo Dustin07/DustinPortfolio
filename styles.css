@@ -1092,7 +1092,7 @@ h1,h2,h3 {overflow-wrap:anywhere}
 /* Keep project navigation available while reading long case studies on phones. */
 @media screen and (max-width:1000px) {
  .case-toc.enhanced {position:sticky;top:calc(var(--nav-clearance,145px) - 16px);z-index:8;max-height:calc(100vh - var(--nav-clearance,145px) - 8px);max-height:calc(100dvh - var(--nav-clearance,145px) - 8px);overflow:auto}
- .case-toc.enhanced~.case-content h2[id] {scroll-margin-top:calc(var(--nav-clearance,145px) + var(--case-toc-clearance,80px))}
+ .case-toc.enhanced~.case-content :is(h2[id],h3[id],summary[id]) {scroll-margin-top:calc(var(--nav-clearance,145px) + var(--case-toc-clearance,80px))}
 }
 @media screen and (max-width:1000px) and (forced-colors:none) {
  .case-toc.enhanced {background:#fff;box-shadow:0 4px 14px rgba(0,39,76,.04)}
@@ -1101,10 +1101,10 @@ h1,h2,h3 {overflow-wrap:anywhere}
 /* Nested analyses keep their hierarchy and clear the compact reading toolbar. */
 .case-toc a.toc-subsection {padding-left:20px;font-size:12px}
 .case-content h3[id] {font-size:1.35rem;line-height:1.35;margin:32px 0 14px;scroll-margin-top:var(--nav-clearance,145px)}
-@media screen and (max-width:1000px) {.case-toc.enhanced~.case-content h3[id] {scroll-margin-top:calc(var(--nav-clearance,145px) + var(--case-toc-clearance,80px))}}
+.case-content summary[id] {scroll-margin-top:var(--nav-clearance,145px)}
 /* Shallow viewports need reading space more than a second sticky toolbar. */
-@media screen and (max-height:300px) {.case-shell {--case-toc-clearance:0px}}
-@media screen and (max-width:1000px) and (max-height:300px) {
+@media screen and (max-height:440px) {.case-shell {--case-toc-clearance:0px}}
+@media screen and (max-width:1000px) and (max-height:440px) {
  .case-toc.enhanced {position:static;max-height:none;overflow:visible}
 }
 
@@ -1325,4 +1325,252 @@ h1,h2,h3 {overflow-wrap:anywhere}
  }
  .case-shell .case-shortcuts a:focus-visible{outline-color:var(--steel-accent)}
  .interest-symbol{color:var(--steel-accent)}
+}
+
+/* Case-study reading layout. The masthead and facts share one opening rhythm;
+   diagrams, data values and print presentation remain independent of it. */
+@media screen {
+ .case-shell,.ai-case {
+  --case-copy:70ch;
+  --case-inset:clamp(16px,3.2vw,26px);
+  width:min(1100px,calc(100% - 2 * var(--case-inset)));
+ }
+ .case-shell .case-hero,.ai-case .ai-intro {
+  padding-block:clamp(12px,2vw,32px) 0;
+ }
+ .case-shell .case-hero h1,.ai-case .ai-intro h1 {
+  font-size:clamp(1.95rem,calc(1.04rem + 3.05vw),3.65rem);
+  line-height:1.08;
+  margin:.22em 0 .3em;
+  text-wrap:balance;
+ }
+ .case-shell .case-hero .eyebrow,.ai-case .ai-kicker {
+  margin:.42rem 0 0;
+  line-height:1.45;
+ }
+ .case-shell .case-summary,.ai-case .ai-intro p:last-child {
+  max-inline-size:65ch;
+  margin-block:0;
+  font-size:clamp(1rem,1.45vw,1.16rem);
+  line-height:1.58;
+ }
+ .case-shell .case-shortcuts {
+  column-gap:1.35rem;
+  row-gap:0;
+  margin-block:.5rem 0;
+ }
+ .case-shell .case-shortcuts a {gap:.4rem}
+ .case-shell .case-opening {padding-block-end:clamp(1rem,3vw,2rem)}
+ .case-shell .case-brief {
+  margin-block:clamp(.7rem,2.2vw,1.35rem) 0;
+  align-content:start;
+  border-block:1px solid;
+  border-color:var(--case-rule,var(--line));
+ }
+ .case-shell .case-brief>div {padding:1rem 10px;border-inline:0}
+ .case-shell .case-brief>div:first-child {padding-inline-start:0}
+ .case-shell .case-brief>div:last-child {border-block-end:0}
+ .case-shell .case-brief>div>span {
+  margin-block-end:.3rem;
+  font-size:.78rem;
+  letter-spacing:normal;
+  text-transform:none;
+  line-height:1.35;
+ }
+ .case-shell .case-brief p {font-size:.88rem;line-height:1.48;overflow-wrap:anywhere}
+ .case-shell .case-layout {padding-top:0;gap:clamp(1rem,4vw,3rem)}
+ .case-shell .case-content {
+  padding-inline:0;
+  padding-top:0;
+  overflow-wrap:break-word;
+ }
+ .case-shell .case-content > :is(p,ul,ol):not(.workflow,.test-sequence),
+ .case-shell .project-lessons>p {max-inline-size:var(--case-copy)}
+ .case-shell .case-content > :is(p,ul,ol):not(.workflow,.test-sequence) {line-height:1.65}
+ .case-shell .case-content h2,.case-shell .case-content h3[id] {text-wrap:balance}
+ .case-shell .case-content h2 {margin-block-start:clamp(1.9rem,5vw,2.85rem)}
+ .case-shell .case-content h2:first-child {margin-block-start:0}
+ .case-shell :is(.engineering-figure,.workflow-figure) {border-radius:6px}
+ .case-shell :is(.engineering-figure,.workflow-figure) figcaption {
+  padding:12px clamp(12px,2.5vw,20px);
+ }
+ .case-shell .case-toc strong {margin-bottom:.35rem}
+ .case-shell .case-toc .toc-toggle {text-transform:none}
+ .case-shell .case-toc .toc-links a {overflow-wrap:break-word}
+ .ai-case {
+  max-inline-size:none;
+  padding:0 0 clamp(2rem,6vw,4.5rem);
+ }
+ .ai-case .ai-intro {max-inline-size:none}
+ .ai-case .ai-back {display:inline-flex;align-items:center;min-height:44px}
+ .ai-case .ai-record {margin-block:1.3rem 0}
+ .ai-case .ai-record>p {max-inline-size:var(--case-copy)}
+ .ai-case .ai-flow {margin-block:1.2rem 2.25rem}
+ .ai-case .related-projects {margin-block:clamp(2rem,5vw,3rem) 0}
+}
+@media screen and (min-width:1001px) {
+ .case-shell .case-layout {grid-template-columns:minmax(10.1rem,17%) minmax(0,1fr)}
+ .case-shell .case-toc {padding-top:.2rem}
+ .case-shell .case-opening {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(18rem,1fr);
+  align-items:start;
+  gap:clamp(2rem,5vw,4.4rem);
+ }
+ .case-shell .case-opening .case-brief {
+  grid-template-columns:minmax(0,1fr);
+  margin-block-start:clamp(3.75rem,7vw,6.2rem);
+  border-block-start:0;
+ }
+ .case-shell .case-brief>div:nth-child(n) {
+  display:grid;
+  grid-template-columns:minmax(4.3rem,.4fr) minmax(0,1fr);
+  align-items:baseline;
+  column-gap:.75rem;
+  padding:.7rem 0;
+  border:0;
+  border-block-start:1px solid var(--case-rule,var(--line));
+ }
+ .case-shell .case-brief>div>span {margin:0}
+}
+@media screen and (min-width:681px) and (max-width:1000px) {
+ .case-shell .case-brief {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .case-shell .case-brief>div:nth-child(n) {border-block-end:0;border-inline:0}
+}
+@media screen and (max-width:680px) {
+ .case-shell .case-brief {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,8.1rem),1fr));
+  column-gap:clamp(.7rem,3vw,1rem);
+ }
+ .case-shell .case-brief>div:nth-child(n) {padding:.7rem 0;border-inline:0}
+ .case-shell .case-brief>div:nth-child(n+3) {border-block-end:0}
+ .case-shell .case-brief>div:nth-child(-n+2) {border-block-end:1px solid var(--case-rule,var(--line))}
+ .case-shell .case-brief p {font-size:.85rem}
+ .case-shell .case-content h2:first-child {padding-top:0}
+}
+@media screen and (max-width:345px) {
+ .ai-case .ai-flow {grid-template-columns:minmax(0,1fr)}
+}
+/* Keep list and section navigation identifiable in high-contrast mode. */
+@media screen and (forced-colors:active) {
+ .case-shell :is(.case-brief,.case-brief>div) {border-color:CanvasText}
+}
+@media screen and (forced-colors:none) {
+ .case-shell .case-brief p,.case-shell .case-toc strong,
+ .case-shell :is(.engineering-figure,.workflow-figure) figcaption {color:var(--site-muted,var(--muted))}
+}
+
+@media screen {
+ .ai-case .ai-record {padding-bottom:.4rem}
+ .ai-case .ai-record h2 {text-wrap:balance}
+ .ai-case .ai-record dl div {grid-template-columns:minmax(0,12rem) minmax(0,1fr)}
+ .ai-case .ai-flow {min-width:0}
+ .ai-case .ai-flow li {min-width:0}
+ .ai-case .ai-flow li small {font-size:.88rem}
+ .ai-case .ai-detail {margin-block:clamp(1.5rem,4vw,2.5rem)}
+ .ai-case .ai-detail>section {min-width:0}
+ .ai-case .related-projects h2 {margin-bottom:.7rem}
+}
+@media screen and (min-width:1001px) {
+ .ai-case .ai-evidence-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);
+  gap:clamp(1.6rem,4vw,3.25rem);
+  margin-top:clamp(1.2rem,3vw,2rem);
+ }
+ .ai-case .ai-record,.ai-case .ai-flow {margin-block:0}
+ .ai-case .ai-flow {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1rem;align-content:start}
+ .ai-case .ai-flow li {padding-block:.75rem}
+}
+@media screen and (max-width:480px) {
+ .ai-case .ai-record dl div {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Give the end of a case study the same quiet treatment as the archive. */
+@media screen {
+ :is(.case-shell,.ai-case) .related-projects {
+  padding-top:0;
+  border-top:0;
+  margin-top:clamp(1.6rem,4vw,2.4rem);
+ }
+ :is(.case-shell,.ai-case) .related-grid {
+  grid-auto-rows:auto;
+  gap:0 clamp(1.15rem,3vw,2rem);
+ }
+ :is(.case-shell,.ai-case) .related-card {
+  position:relative;
+  display:block;
+  padding:1rem 1.5rem 1.1rem 0;
+ }
+ :is(.case-shell,.ai-case) .related-card h3 {
+  font-size:clamp(1rem,1.65vw,1.15rem);
+  margin:.28rem 0 .38rem;
+  line-height:1.3;
+ }
+ :is(.case-shell,.ai-case) .related-card p {font-size:.9rem;line-height:1.5;margin:0}
+ :is(.case-shell,.ai-case) .related-action {font-size:0;margin:0;padding:0}
+ :is(.case-shell,.ai-case) .related-action span {
+  position:absolute;
+  right:.02rem;
+  top:.85rem;
+  font-size:1rem;
+ }
+ :is(.case-shell,.ai-case) .case-bottom {
+  align-items:baseline;
+  justify-content:flex-start;
+  margin-top:clamp(.8rem,2.6vw,1.4rem);
+  gap:.3rem clamp(.85rem,3vw,1.8rem);
+  padding-block:.65rem 0;
+  border-top:1px solid var(--site-line,var(--line));
+ }
+ :is(.case-shell,.ai-case) .case-bottom>a:not([hidden]) {
+  font-size:.9rem;
+  min-width:0;
+  white-space:normal;
+  text-align:left;
+ }
+ .case-shell .case-layout {padding-bottom:clamp(1.35rem,5vw,2.7rem)}
+}
+@media screen and (forced-colors:none) {
+ :is(.case-shell,.ai-case) .related-card,
+ :is(.case-shell,.ai-case) .related-card:hover {
+  padding:1rem 1.5rem 1.1rem 0;
+  border:0;
+  border-top:1px solid var(--site-line,var(--line));
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+ }
+ :is(.case-shell,.ai-case) .related-card:is(:hover,:focus-visible) h3 {
+  text-decoration:underline;
+  text-underline-offset:.2em;
+ }
+ :is(.case-shell,.ai-case) .case-bottom {background:transparent}
+ :is(.case-shell,.ai-case) .case-bottom>a.button:not([hidden]) {
+  padding-inline:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--site-accent,var(--blue));
+  box-shadow:none;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+ }
+ :is(.case-shell,.ai-case) .case-bottom>a.button:is(:hover,:focus-visible) {text-decoration-thickness:2px}
+ :is(.case-shell,.ai-case) .case-bottom .print-project {
+  font-size:.85rem;
+  padding:.32rem .7rem;
+  border-color:var(--site-control,var(--line));
+  border-radius:4px;
+  background:transparent;
+ }
+ :is(.case-shell,.ai-case) .case-bottom .print-project:hover {background:var(--site-paper,var(--wash))}
+}
+@media screen and (max-width:600px) {
+ :is(.case-shell,.ai-case) .case-bottom {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
+  align-items:start;
+ }
+ :is(.case-shell,.ai-case) .case-bottom .print-project {justify-self:start}
 }

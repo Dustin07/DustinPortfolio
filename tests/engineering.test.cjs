@@ -43,6 +43,15 @@ test('WAAM case reports the approved matched simulation without physical claims'
   assert.match(result,/does not establish lower distortion or residual stress/);
 });
 
+test('WAAM presents the actual simulation comparison before the illustrative sketch',()=>{
+  const html=read('projects/waam-thermal-planning.html');
+  const results=html.indexOf('id="comparison-readout"');
+  const illustration=html.indexOf('id="sequence-evidence-title"');
+  assert.ok(results>=0 && results<illustration);
+  assert.match(html,/<a href="#comparison-readout">See the simulation results/);
+  assert.match(html,/Illustration only\. The numbers show weld order, not the actual print schedule/);
+});
+
 test('every case appears exactly once in the library',()=>{
   const cases=fs.readdirSync(path.join(root,'projects')).filter(file=>file.endsWith('.html')).map(file=>'projects/'+file).sort();
   assert.deepEqual(cards.map(card=>card.target).sort(),cases);

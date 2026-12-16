@@ -282,10 +282,11 @@ test('FEA search does not imply completed rocket material analysis',()=>{const f
 test('GD&T matches its actual metrology case',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('GD&T');assert.equal(f.shown().length,1);assert.match(f.shown()[0],/Legacy Component Reverse Engineering/);});
 test('untagged C++ projects are not invented by broad substring matching',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('C++');assert.equal(f.shown().length,0);});
 
-function navigationFixture(withResizeObserver = false, printOnly = false) {
+function navigationFixture(withResizeObserver = false, printOnly = false, initialSummary = false) {
   const nav = new Element(), navigation = new Element(), header = new Element(), toc = new Element(), heading = new Element('Inside This Project'), bottom = new Element();
   const links = ['overview','results','files'].map(name=>Object.assign(new Element(name),{hash:'#'+name,closest:()=>true}));
   const sections = Object.fromEntries(links.map((link,index)=>[link.hash.slice(1),Object.assign(new Element(),{getBoundingClientRect:()=>({top:[200,800,1800][index]-context.scrollY})})]));
+  if (initialSummary) Object.assign(sections.results,{tagName:'SUMMARY',tabIndex:0,parentElement:{tagName:'DETAILS',open:false}});
   let printed=0;
   const classes = () => ({values:new Set(),add(value){this.values.add(value);}});
   for(const element of [nav,toc,bottom]) {element.classList=classes();element.children=[];element.append=function(value){this.children.push(value);};element.insertBefore=function(value){this.children.push(value);};}
@@ -301,7 +302,7 @@ function navigationFixture(withResizeObserver = false, printOnly = false) {
   const properties={};const events={},documentEvents={};
   const context={
     document:{querySelector:selector=>({'.topbar':header,'.case-toc':printOnly?null:toc,'[data-print-case]':printOnly?new Element():null,'.case-bottom':bottom}[selector]||null),querySelectorAll:selector=>selector==='a[href^="#"]'?links:[],getElementById:id=>sections[id],addEventListener:(name,fn)=>{(documentEvents[name]||=[]).push(fn);},createElement:()=>{const element=new Element();element.children=[];element.append=function(child){this.children.push(child);};return element;},documentElement:{scrollHeight:2000,style:{setProperty:(name,value)=>{properties[name]=value;}}}},
-    URLSearchParams,window:{print:()=>{printed++;}},location:{hash:'',pathname:'/DustinPortfolio/projects/ai-research-workflow.html'},innerWidth:390,innerHeight:600,scrollY:0,
+    URLSearchParams,window:{print:()=>{printed++;}},location:{hash:initialSummary?'#results':'',pathname:'/DustinPortfolio/projects/ai-research-workflow.html'},innerWidth:390,innerHeight:600,scrollY:0,
     addEventListener:(name,action)=>{const previous=events[name];events[name]=previous?(...args)=>{previous(...args);action(...args);}:action;},requestAnimationFrame:action=>action(),
   };
   if(withResizeObserver){
@@ -342,11 +343,25 @@ test('wide-screen contents are not collapsed by outside interaction',()=>{const 
 test('project contents toggle and Escape restore focus',()=>{const f=navigationFixture();f.toggle.events.click();assert.equal(f.toggle.getAttribute('aria-expanded'),'true');f.toc.events.keydown({key:'Escape'});assert.equal(f.toggle.getAttribute('aria-expanded'),'false');assert.equal(f.toggle.focused,true);});
 test('project section selection collapses phone contents',()=>{const f=navigationFixture();f.toggle.events.click();f.tocLinks.events.click({target:f.links[1]});assert.equal(f.toggle.getAttribute('aria-expanded'),'false');});
 test('section navigation focuses the destination',()=>{const f=navigationFixture();f.links[1].events.click({});assert.equal(f.sections.results.tabIndex,-1);assert.equal(f.sections.results.focused,true);});
+test('a linked disclosure summary stays in the ordinary Tab order',()=>{
+  const f=navigationFixture();
+  f.sections.results.tagName='SUMMARY';f.sections.results.tabIndex=0;
+  f.sections.results.parentElement={tagName:'DETAILS',open:false};
+  f.links[1].events.click({});
+  assert.equal(f.sections.results.parentElement.open,true);
+  assert.equal(f.sections.results.tabIndex,0);
+  assert.equal(f.sections.results.focused,true);
+});
+test('a direct fragment opens its disclosure without removing its native focusability',()=>{
+  const f=navigationFixture(false,false,true);
+  assert.equal(f.sections.results.parentElement.open,true);
+  assert.equal(f.sections.results.tabIndex,0);
+});
 test('modified clicks retain normal browser behavior',()=>{const f=navigationFixture();f.links[1].events.click({ctrlKey:true});assert.equal(f.sections.results.focused,undefined);});
 test('active section follows scroll position',()=>{const f=navigationFixture();f.context.scrollY=1000;f.events.scroll();assert.equal(f.links[1].getAttribute('aria-current'),'location');assert.equal(f.links[0].getAttribute('aria-current'),undefined);});
 test('compact contents track a heading visible below the sticky bar',()=>{const f=navigationFixture();f.context.scrollY=640;f.events.scroll();assert.equal(f.links[1].getAttribute('aria-current'),'location');f.context.innerWidth=1280;f.events.resize();assert.equal(f.links[0].getAttribute('aria-current'),'location');});
 test('short-screen tracking does not reserve space for nonsticky contents',()=>{
-  const f=navigationFixture();f.context.innerHeight=200;
+  const f=navigationFixture();f.context.innerHeight=400;
   f.sections.results.getBoundingClientRect=()=>({top:150});f.events.scroll();
   assert.equal(f.links[0].getAttribute('aria-current'),'location');
   f.sections.results.getBoundingClientRect=()=>({top:100});f.events.scroll();
@@ -368,6 +383,13 @@ test('restoring sticky contents does not jump back to a fragment outside the rea
   assert.equal(f.sections.results.scrollCalls,undefined);
 });
 test('last section is active at page bottom',()=>{const f=navigationFixture();f.context.scrollY=1400;f.events.scroll();assert.equal(f.links[2].getAttribute('aria-current'),'location');});
+test('the last section is not marked current merely because the entire page fits',()=>{
+  const f=navigationFixture();f.context.innerHeight=2200;f.events.resize();
+  assert.equal(f.links[0].getAttribute('aria-current'),'location');
+  assert.notEqual(f.links[2].getAttribute('aria-current'),'location');
+  f.context.location.hash='#files';f.events.hashchange();
+  assert.equal(f.links[2].getAttribute('aria-current'),'location');
+});
 test('short AI case can opt into print without adding a contents menu',()=>{
   const f=navigationFixture(false,true);
   assert.equal(f.toc.children.length,0);

@@ -253,7 +253,7 @@
 .portfolio-archive .library-content>.filters{margin-bottom:.55rem}
 .portfolio-archive .library-content:has(#project-reset:not([hidden])) .portfolio-work-band{display:none}
 .portfolio-archive .portfolio-work-band{margin-block:.65rem 1.65rem}
-.portfolio-archive #project-grid{scroll-margin-top:var(--nav-clearance,5.5rem)}
+.portfolio-archive #project-grid{scroll-margin-top:calc(var(--nav-clearance,5.5rem) + 2.1rem)}
 .portfolio-archive .portfolio-feature-nasa svg[role=img]{object-fit:contain}
 .front-resume{display:inline-flex;align-items:center;min-height:44px;font-size:.82rem;line-height:1.3;color:var(--blue);text-underline-offset:.22em}
 
@@ -274,4 +274,113 @@
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
   gap:.5rem 1rem;
  }
+}
+
+/* Supporting pages keep the same quiet hierarchy as the research homepage. */
+@media screen {
+ .portfolio-front .front-selected li a {
+  grid-template-columns:minmax(7rem,min(19vw,13rem)) minmax(0,1fr) auto;
+ }
+ .portfolio-front .front-selected h2 {margin-bottom:.55rem}
+ .portfolio-front .front-colophon a {display:inline-flex;align-items:center;min-height:28px}
+ .portfolio-archive .work-rail-heading h2 {
+  font-size:clamp(1.2rem,2.5vw,2rem);
+  letter-spacing:-.025em;
+  text-wrap:balance;
+ }
+ .portfolio-archive .portfolio-selected .work-text {
+  min-height:0;padding-block:.75rem 1.2rem;
+ }
+ .portfolio-archive .portfolio-feature-link {height:auto}
+ .portfolio-archive .portfolio-feature-label {margin-block:.62rem .22rem}
+ .portfolio-archive .portfolio-selected-grid h3 {
+  font-size:clamp(1.19rem,2vw,1.75rem);
+  line-height:1.18;
+  max-inline-size:29ch;
+  text-wrap:pretty;
+ }
+ .portfolio-archive .portfolio-selected-grid .work-proof {margin:.5rem 0 0}
+ .portfolio-archive .portfolio-selected-grid .work-proof:empty {display:none}
+ .portfolio-experience-page .timeline-item .timeline-card p,
+ .portfolio-experience-page .timeline-item .timeline-card .job {
+  max-width:69ch;
+  line-height:1.55;
+ }
+ .portfolio-experience-page .timeline-card p+p {margin-top:.26rem}
+ .portfolio-experience-page .timeline-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:0 1.25rem;
+  margin-top:.4rem;
+ }
+ .portfolio-experience-page .timeline-links .timeline-proof {
+  margin:0;
+  min-height:44px;
+  min-width:0;
+ }
+}
+@media screen and (max-width:520px) {
+ .portfolio-front .front-selected li a {grid-template-columns:minmax(0,1fr) auto}
+ .portfolio-experience-page .timeline-item .timeline-card {padding-block:1rem .4rem}
+}
+
+@media screen {
+ .portfolio-archive .archive-index {margin-block:clamp(1rem,2.8vw,1.9rem) 0}
+ .portfolio-archive .archive-index h2 {
+  font:650 clamp(1.2rem,2.5vw,2rem)/1.18 var(--display-face);
+  letter-spacing:-.025em;
+  margin:0 0 .8rem;
+ }
+ .portfolio-archive #project-grid {
+  grid-auto-rows:auto;
+  gap:0 clamp(1.15rem,3.5vw,2.6rem);
+ }
+ .portfolio-archive #project-grid .project-card {
+  align-self:stretch;
+  height:auto;
+  padding-block:clamp(.8rem,2vw,1.25rem) clamp(1rem,2.2vw,1.55rem);
+ }
+ .portfolio-archive #project-grid .card-top {
+  min-height:0;
+  margin-block:0 .45rem;
+  line-height:1.4;
+ }
+ .portfolio-archive #project-grid h3 {
+  font-size:clamp(1.04rem,1.55vw,1.25rem);
+  line-height:1.3;
+  margin-block:0 .45rem;
+  text-wrap:pretty;
+ }
+ .portfolio-archive #project-grid .project-card p {
+  margin-block:0;
+  max-inline-size:58ch;
+  line-height:1.5;
+ }
+}
+
+/* Printing the archive should print the index once, not every gallery card
+   followed by the same fourteen projects. Project pages retain their figures. */
+@media print {
+ .portfolio-archive :is(.project-toolbar,.filters,.portfolio-work-band,.card-preview) {display:none!important}
+ .portfolio-archive .portfolio-page-heading {padding:0 0 10pt}
+ .portfolio-archive .archive-index h2 {font-size:15pt;margin:0 0 6pt}
+ .portfolio-archive #project-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:auto;
+  gap:0 16pt;
+ }
+ .portfolio-archive #project-grid .project-card:not([hidden]) {
+  break-inside:avoid;
+  height:auto;
+  padding:8pt 0 9pt;
+  border:0;
+  border-top:1px solid #999;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+ }
+ .portfolio-archive #project-grid .card-top {margin:0 0 4pt;min-height:0;font-size:8.5pt}
+ .portfolio-archive #project-grid h3 {margin:0 0 4pt;min-height:0;font-size:11pt}
+ .portfolio-archive #project-grid .project-card p {margin:0;min-height:0;font-size:9pt;line-height:1.4}
 }
