@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Give the portfolio a mineral-gray palette
+
+- Dustin rejected bright white and dark navy together as too template-like. Replaced the interface canvases with mineral gray, charcoal type, and a muted pine accent across the portfolio. No gradients, decorative surfaces, or layout changes.
+- Kept the cursive wordmark, its approved homepage color, the photography, and the technical figures. The palette sheet loads last and is screen-only; printed cases and forced-color modes keep their existing treatment.
+- Check actual rendered colors and contrast, archive and case interactions, static verification, and the live GitHub Pages build.
+
 ## 2026-12-16 — Put project search and evidence up front
 
 - Placed search and filters above the archive gallery. Michigan now opens the native 14-project rail; a filtered view shows matching projects directly and clearing the filters restores the gallery.

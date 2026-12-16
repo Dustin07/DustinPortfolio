@@ -1,0 +1,100 @@
+/*
+ * Mineral-gray portfolio palette. Photography and engineering diagrams keep
+ * their source colors. This layer only colors the screen interface.
+ */
+@media screen and (forced-colors: none) {
+ :root {
+  --site-canvas:#e8ece8;
+  --site-header:#e1e7e1;
+  --site-paper:#f1f4f0;
+  --site-ink:#232b27;
+  --site-muted:#46554d;
+  --site-accent:#365749;
+  --site-line:#b7c4b9;
+  --site-control:#76877b;
+  --ink:var(--site-ink);
+  --muted:var(--site-muted);
+  --blue:var(--site-accent);
+  --steel-accent:var(--site-accent);
+  --steel-rule:var(--site-line);
+  background:var(--site-canvas);
+ }
+
+ body,body.portfolio-home,body:has(.case-shell),.ambient-field {
+  color:var(--site-ink);
+  background:var(--site-canvas);
+ }
+ .portfolio-home {
+  --ink:var(--site-ink);
+  --muted:var(--site-muted);
+  --blue:var(--site-accent);
+  --page-accent:var(--site-accent);
+  --page-rule:var(--site-line);
+  --editorial-line:var(--site-line);
+ }
+ .portfolio-home .ambient-field,
+ .portfolio-home :is(.projects,.about,.contact,.project-library,.library-content) {
+  background:transparent;
+  color:var(--site-ink);
+ }
+ .topbar {background:var(--site-header);border-color:var(--site-line)}
+ /* Preserve the approved homepage signature color and use it on every route. */
+ .topbar .brand {color:#2b535e}
+ .topbar :is(.menu-toggle,.navlinks a) {color:var(--site-ink)}
+ .topbar .navlinks a:is([aria-current],:hover,:focus-visible),
+ .topbar .menu-toggle[aria-expanded="true"] {color:var(--site-accent)}
+ @media (max-width:760px) {
+  .topbar .nav.nav-enhanced .navlinks {background:var(--site-header);border-color:var(--site-line)}
+ }
+
+ .case-shell {
+  --case-accent:var(--site-accent);
+  --case-rule:var(--site-line);
+ }
+ .case-shell :is(.case-hero h1,.case-content h2,.related-projects h2,.lead-evidence) {color:var(--site-ink)}
+ .case-shell :is(.case-summary,.evidence-sequence p,.evidence-pipeline li p,.lead-evidence figcaption),
+ .case-shell .waam-at-a-glance,
+ .case-shell .waam-results figcaption span,
+ .ai-case :is(.ai-intro p:last-child,.ai-detail p,.ai-record p,.ai-record dd,.ai-flow small),
+ .portfolio-home .front-colophon,
+ .portfolio-archive :is(#project-count,.work-rail-position,.work-proof) {
+  color:var(--site-muted);
+ }
+ .case-shell .waam-at-a-glance strong,
+ .case-shell .waam-results figure,
+ .ai-case :is(.ai-flow li,h1,h2) {color:var(--site-ink)}
+ .case-shell .case-brief>div>span,.ai-case .ai-kicker,
+ .eyebrow,.case-shell .evidence-kicker {color:var(--site-accent)}
+ .case-shell .case-toc,.case-shell .case-toc.enhanced {background:var(--site-canvas);border-color:var(--site-line)}
+ .case-shell .waam-results figure {background:var(--site-paper);border-color:var(--site-accent)}
+ .case-shell .waam-at-a-glance,.ai-case :is(.ai-record,.ai-record dl div,.ai-flow li),
+ .case-shell .case-brief,.case-shell .case-brief>div,.portfolio-home .portfolio-footer {
+  border-color:var(--site-line);
+ }
+ .case-shell .case-toc :is(.toc-toggle,.toc-links),.case-shell .case-toc a[aria-current="location"] {
+  color:var(--site-accent);
+ }
+ .case-shell .case-toc a[aria-current="location"] {text-decoration-color:var(--site-accent)}
+ .case-shell :is(.case-hero .back,.case-shortcuts a,.case-bottom>a:not(.button),.waam-at-a-glance a),
+ .ai-case :is(.ai-back,.ai-next a,.case-bottom>a:not(.button)),
+ .case-shell .case-content :is(p,li,figcaption) a {
+  color:var(--site-accent);
+ }
+ .portfolio-archive :is(.search-field input,.focus-field select) {
+  background:var(--site-paper);border-color:var(--site-control);color:var(--site-ink);
+ }
+ .portfolio-archive .search-field input::placeholder {color:var(--site-muted)}
+ .portfolio-archive .filters .filter[aria-pressed=true] {text-decoration-color:var(--site-accent)}
+ .portfolio-home :is(.work-rail-arrow,.front-contact a,.front-all-work,.front-resume) {color:var(--site-accent)}
+ .portfolio-front .front-contact a {text-decoration-color:currentColor}
+ .portfolio-experience-page .timeline-item .timeline-marker {
+  background:var(--site-accent);box-shadow:0 0 0 1px var(--site-accent);
+ }
+ :is(a,button,input,select,summary,[tabindex]):focus-visible {outline-color:var(--site-accent)}
+ :is(.case-shell,.actions,.ai-case) .button:not(.button-secondary) {
+  background:var(--site-accent);color:var(--site-paper);
+ }
+ :is(.case-shell,.actions,.ai-case) .button:not(.button-secondary):is(:hover,:focus-visible) {
+  background:var(--site-ink);color:var(--site-paper);
+ }
+}
