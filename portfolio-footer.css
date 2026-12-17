@@ -1,0 +1,13 @@
+.portfolio-footer,
+.portfolio-footer .portfolio-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+.portfolio-footer .portfolio-footer-links a {
+  text-underline-offset: .2em;
+}
+.portfolio-footer .motion-control {
+  margin: 0;
+}

@@ -24,6 +24,11 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16: Restore spacing in the Projects and Experience footers
+
+- Grouped the two informational links and used wrapping gaps between them, the copyright, and the animation button. The home and Contact pages remain footer-free.
+- Added a regression test; verified the deployed pages separately.
+
 ## 2026-12-16 — Use the real welding cell in the project gallery
 
 - Used the [Unslop UI review by Damir Sokolovsky](https://github.com/heydamir/unslop). Kept the neutral palette, signature, navigation, and footer-free homepage. Replaced the Michigan project gallery's illustrative thumbnail with the real lab photo already used on the homepage. The case study retains its CAD visual.
