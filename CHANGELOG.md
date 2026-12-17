@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-16 — Use the real welding cell in the project gallery
+
+- Used the [Unslop UI review by Damir Sokolovsky](https://github.com/heydamir/unslop). Kept the neutral palette, signature, navigation, and footer-free homepage. Replaced the Michigan project gallery's illustrative thumbnail with the real lab photo already used on the homepage. The case study retains its CAD visual.
+- Reused the existing responsive crops and reserved image dimensions. Prioritized the first visible gallery image instead of lazy-loading it. Gallery ordering, filters, links, case text, and PDFs are unchanged.
+- Checked repository tests and asset integrity. Verify the deployed gallery separately.
+
 ## 2026-12-16 — End the homepage with the work
 
 - Removed the homepage footer after Dustin asked about going without one. The home page now ends with Selected work and All projects. Kept the research email, personal email, and LinkedIn on a minimal Contact page linked from the main menu.
