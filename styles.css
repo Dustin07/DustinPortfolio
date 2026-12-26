@@ -1612,3 +1612,33 @@ h1,h2,h3 {overflow-wrap:anywhere}
   text-wrap:balance;
  }
 }
+
+/* Presentation motion is progressive and never gates text or images.
+   No autoplay, motion-dependent controls, or changes to engineering figures. */
+@keyframes editorial-arrive {
+ from{opacity:.93;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes editorial-scroll {
+ from{opacity:.88;transform:translateY(14px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ html:not(.motion-disabled) :is(.portfolio-front .cell-hero-copy,.portfolio-page-heading,.case-shell .case-hero,.ai-case .ai-intro){
+  animation:editorial-arrive .62s cubic-bezier(.22,1,.36,1) both
+ }
+ html:not(.motion-disabled) .portfolio-front .cell-hero-byline{animation:editorial-arrive .75s cubic-bezier(.22,1,.36,1) both}
+ html:not(.motion-disabled) .case-shell .related-action>span{transition:transform .24s cubic-bezier(.22,1,.36,1)}
+ html:not(.motion-disabled) .case-shell .related-card:is(:hover,:focus-visible) .related-action>span{transform:translateX(4px)}
+ html:not(.motion-disabled) :is(.contact-directory a,.timeline-proof){transition:text-decoration-color .2s ease,color .2s ease}
+ @supports (animation-timeline:view()) {
+  html:not(.motion-disabled) :is(.front-selected li,.portfolio-archive .archive-index h2,.portfolio-experience-page .timeline-card,.case-shell .case-content>figure,.case-shell .project-lessons,.ai-case .ai-detail>section){
+   animation:editorial-scroll linear both;
+   animation-duration:auto;
+   animation-timeline:view();
+   animation-range:entry 0% entry 80%;
+  }
+ }
+ html:not(.motion-disabled) :is(.portfolio-front .cell-hero-copy,.portfolio-front .cell-hero-byline,.portfolio-page-heading,.case-shell .case-hero,.ai-case .ai-intro,.front-selected li,.portfolio-archive .archive-index h2,.portfolio-experience-page .timeline-card,.case-shell .case-content>figure,.case-shell .project-lessons,.ai-case .ai-detail>section):focus-within{animation:none}
+}
+html.motion-disabled :is(.portfolio-front .cell-hero-copy,.portfolio-front .cell-hero-byline,.portfolio-page-heading,.case-shell .case-hero,.ai-case .ai-intro,.front-selected li,.portfolio-archive .archive-index h2,.portfolio-experience-page .timeline-card,.case-shell .case-content>figure,.case-shell .project-lessons,.ai-case .ai-detail>section){animation:none!important;transform:none!important}

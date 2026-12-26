@@ -25,4 +25,11 @@ test('declared background animations are actually referenced',()=>{
 });
 test('hidden project and navigation content cannot leak through layout styling',()=>assert.match(css,/\[hidden\]\s*\{\s*display:\s*none\s*!important/));
 test('paused decorative layers stop their CSS animations',()=>assert.match(css,/\.ambient-field\.is-paused\s+\*\s*\{\s*animation-play-state:\s*paused\s*!important/));
+test('editorial presentation always remains readable and honors user motion settings',()=>{
+  assert.match(css,/@keyframes editorial-arrive\s*\{\s*from\{opacity:\.93/);
+  assert.match(css,/@keyframes editorial-scroll\s*\{\s*from\{opacity:\.88/);
+  assert.match(css,/@media screen and \(prefers-reduced-motion:no-preference\)[\s\S]*?animation:editorial-arrive/);
+  assert.match(css,/@supports \(animation-timeline:view\(\)\)[\s\S]*?animation:editorial-scroll[\s\S]*?animation-timeline:view\(\)/);
+  assert.match(css,/html\.motion-disabled :is\([^\n]+\)\{animation:none!important;transform:none!important\}/);
+});
 console.log(`${total} stylesheet safeguard checks passed.`);

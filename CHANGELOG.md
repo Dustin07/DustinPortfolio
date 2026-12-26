@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-26 — Give the portfolio an editorial rhythm
+
+- Kept the signature and aluminum/graphite palette, with a lighter full-width selected-work band and asymmetric typography/layout, reusing verified short project evidence labels. The documentary photo remains the visual center of the homepage.
+- Refined the hero scale and numbered photo caption; adjusted gallery item sizes to show the next card edge and support intentional discovery on desktop and touch screens.
+- Added restrained entry transitions and progressive scroll movement for selected-work rows, case artifacts and experience entries; never hide content or move controls automatically. CSS-only enhancement with reduced-motion, focus and page-pause handling.
+- Added consistent arrow and media hover affordances, preserving normal links, index search, document print styles and original project evidence.
+
 ## 2026-12-26 — Make the project index easier to reach
 
 - Made the project-index jump visible next to the gallery heading, with keyboard focus and narrow-screen wrapping.
