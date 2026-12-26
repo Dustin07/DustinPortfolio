@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-26 — Add technical depth to the coursework cases
+
+- Expanded ME 599 with data preparation, the shared split, training-only feature selection, the selected physical features, PointNet++ model complexity, and a specific borderline defect limitation. Expanded ME 580 with CFD comparison methods, observed transport trends and limitations, plus thermal modeling in MATLAB. Expanded ENTR 570 with customer-discovery reasoning, the paper prototype and planned validation.
+- Clarified the scope of the NASA monitoring demonstration in the public profile and Experience timeline, removed generic self-ranking and linked the coursework collection from the public profile.
+- Based these additions on the course reports and previously documented work. No raw course files, photos, private team details or confidential research material added. The results remain explicitly educational or exploratory, not production claims. Existing design and links remain unchanged.
+- Verify the repository checks and deployed pages separately.
+
 ## 2026-12-26 — Add Fall 2026 Michigan coursework
 
 - Added ME 599 point-cloud quality inspection, ME 580 thermal-fluid modeling and ENTR 570 product discovery case studies. Separate team outcomes from individual contributions and distinguish course simulations, held-out dataset results and product concepts from industrial or physical validation.
