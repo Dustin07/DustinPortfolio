@@ -24,6 +24,11 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-26 — Clarify the legacy tooling evidence
+
+- Corrected the PCC legacy reconstruction case to name PolyWorks for scan-to-CAD comparison, and removed the Geomagic Design X tag from this project only. Clarified the difference between drawing reviews and full model reconstruction, and their existing drawing-update and tooling use. Removed the unsupported claim of no manufacturing disruption.
+- Preserved the design, navigation, original documents, and other tools and projects. Added a search-index regression check. Verify the CI checks and live release separately.
+
 ## 2026-12-16: Restore spacing in the Projects and Experience footers
 
 - Grouped the two informational links and used wrapping gaps between them, the copyright, and the animation button. The home and Contact pages remain footer-free.

@@ -280,6 +280,7 @@ test('plain-language heat and cooling searches find current WAAM research',()=>{
 test('CAD search finds the actual part-modeling and tooling work',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('CAD');assert.equal(f.shown().length,9);assert.ok(f.shown().every(text=>!/Manufacturing Monitoring|Documentation Assistant/.test(text)));});
 test('FEA search does not imply completed rocket material analysis',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('FEA');assert.equal(f.shown().length,2);assert.ok(f.shown().every(text=>!text.includes('Rocket Structures')));});
 test('GD&T matches its actual metrology case',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('GD&T');assert.equal(f.shown().length,1);assert.match(f.shown()[0],/Legacy Component Reverse Engineering/);});
+test('legacy reconstruction is indexed under PolyWorks, not Geomagic',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('PolyWorks');assert.ok(f.shown().some(x=>/Legacy Component Reverse Engineering/.test(x)));f.search('Geomagic');assert.ok(f.shown().every(x=>!/Legacy Component Reverse Engineering/.test(x)));});
 test('untagged C++ projects are not invented by broad substring matching',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('C++');assert.equal(f.shown().length,0);});
 
 function navigationFixture(withResizeObserver = false, printOnly = false, initialSummary = false) {
