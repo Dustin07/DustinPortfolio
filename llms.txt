@@ -16,7 +16,13 @@
 - [PCC Structurals casting design](https://dustin07.github.io/DustinPortfolio/projects/gating-optimization.html#section-3): Three gating packages; two had favorable simulations at handoff, not measured production gains.
 - [AI-assisted research workflow](https://dustin07.github.io/DustinPortfolio/projects/ai-research-workflow.html#ai-record-heading): A concrete example of spotting a flawed comparison and preserving the reasoning behind the next step.
 
+## Graduate coursework (Fall 2026)
+
+- [Point Cloud Classification for Quality Inspection](https://dustin07.github.io/DustinPortfolio/projects/point-cloud-quality-inspection.html): Compared geometric-feature classifiers with PointNet++ on 30 test flanges in a team study.
+- [Thermal-Fluid and Heat Transfer Modeling](https://dustin07.github.io/DustinPortfolio/projects/transport-phenomena-modeling.html): Compared CFD temperature profiles with analytical references and studied finite-volume heat transfer.
+- [Product Discovery for Gym Onboarding](https://dustin07.github.io/DustinPortfolio/projects/gym-onboarding-product-discovery.html): A team product discovery project explored onboarding and retention after a prototype-led pivot.
+
 ## Optional
 
-- [Project archive](https://dustin07.github.io/DustinPortfolio/work.html): All 14 case studies.
+- [Project archive](https://dustin07.github.io/DustinPortfolio/work.html): All 17 case studies.
 - [Portfolio homepage and contact](https://dustin07.github.io/DustinPortfolio/contact.html): Research email, personal email, and LinkedIn.

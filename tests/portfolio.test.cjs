@@ -237,11 +237,12 @@ test('published library includes every case study',()=>{const f=fixture(undefine
 test('school affiliation filters separate Michigan from Oregon State and honor legacy links',()=>{
   const targets=(category)=>{const f=fixture('https://example.test/DustinPortfolio/?category='+category+'#project-library',null,false,realLibrary);return f.stored().matches.map(x=>x.href);};
   const michigan=targets('Michigan'),oregon=targets('OregonState');
-  assert.deepEqual(michigan,['projects/waam-thermal-planning.html','projects/ai-research-workflow.html']);
+  assert.deepEqual(michigan,['projects/waam-thermal-planning.html','projects/ai-research-workflow.html','projects/point-cloud-quality-inspection.html','projects/transport-phenomena-modeling.html','projects/gym-onboarding-product-discovery.html']);
   assert.ok(oregon.includes('projects/rocket-structures.html'));
   assert.ok(oregon.every(href=>!michigan.includes(href)));
   assert.deepEqual(targets('Academic').sort(),[...michigan,...oregon].sort());
 });
+test('fall Michigan coursework is independently searchable',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('coursework');assert.equal(f.shown().length,3);assert.deepEqual(f.stored().matches.map(x=>x.href),["projects/point-cloud-quality-inspection.html","projects/transport-phenomena-modeling.html","projects/gym-onboarding-product-discovery.html"]);});
 test('NASA category finds the separate monitoring and documentation projects',()=>{const f=fixture(undefined,null,false,realLibrary);f.click('NASA');assert.equal(f.shown().length,2);assert.ok(f.shown().some(x=>x.includes('Manufacturing Monitoring')));assert.ok(f.shown().some(x=>x.includes('Documentation Assistant')));});
 test('the real library saves matching destinations in displayed order',()=>{const f=fixture(undefined,null,false,realLibrary);f.click('Boeing');assert.deepEqual(f.stored().matches.map(item=>item.href),['projects/protective-covers.html','projects/ergonomic-tools.html']);f.search('TPU');assert.deepEqual(f.stored().matches.map(item=>item.href),['projects/protective-covers.html']);});
 test('clearing the selection removes its restricted navigation order',()=>{const f=fixture(undefined,null,false,realLibrary);f.click('Boeing');f.elements['#project-reset'].events.click();assert.equal(f.stored().matches,undefined);assert.equal(f.stored().category,'All');});
@@ -272,9 +273,10 @@ test('language-model search finds the documentation assistant independently',()=
 test('plain-language heat and cooling searches find current WAAM research',()=>{
   for(const query of ['heat','heat buildup','temperature','cooling','welding']){
     const f=fixture(undefined,null,false,realLibrary);f.search(query);
-    assert.equal(f.shown().length,1,query);
+    const expected=['projects/waam-thermal-planning.html',...(['heat','temperature'].includes(query)?['projects/transport-phenomena-modeling.html']:[])];
+    assert.equal(f.shown().length,expected.length,query);
     assert.match(f.shown()[0],/Thermal-Aware Toolpath Planning/);
-    assert.deepEqual(f.stored().matches.map(item=>item.href),['projects/waam-thermal-planning.html']);
+    assert.deepEqual(f.stored().matches.map(item=>item.href),expected);
   }
 });
 test('CAD search finds the actual part-modeling and tooling work',()=>{const f=fixture(undefined,null,false,realLibrary);f.search('CAD');assert.equal(f.shown().length,9);assert.ok(f.shown().every(text=>!/Manufacturing Monitoring|Documentation Assistant/.test(text)));});
@@ -418,32 +420,32 @@ test('table resize fallback preserves existing descriptions in both layouts',()=
 
 
 
-test('engineering-focus default leaves all projects available',()=>{const f=fixture(undefined,null,false,realLibrary);assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.shown().length,14);assert.equal(f.elements['#project-reset'].hidden,true);});
+test('engineering-focus default leaves all projects available',()=>{const f=fixture(undefined,null,false,realLibrary);assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.shown().length,17);assert.equal(f.elements['#project-reset'].hidden,true);});
 test('additive focus connects academic, NASA, and Boeing work',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('additive');assert.equal(f.shown().length,5);assert.ok(f.shown().some(x=>x.includes('Thermal-Aware')));assert.ok(f.shown().some(x=>x.includes('In-Space')));assert.ok(f.shown().some(x=>x.includes('Protective Covers')));assert.equal(f.context.location.searchParams.get('focus'),'additive');assert.equal(f.context.location.hash,'#project-library');assert.equal(f.stored().focus,'additive');assert.equal(f.stored().matches.length,5);});
-test('focus and employer categories intersect',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('analysis');assert.equal(f.shown().length,6);f.click('Academic');assert.equal(f.shown().length,5);assert.ok(f.shown().every(x=>!x.includes('Gating System')));});
-test('focus and exact keyword search combine without moving focus',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('analysis');f.search('MATLAB');assert.equal(f.shown().length,4);assert.equal(f.context.location.searchParams.get('focus'),'analysis');assert.equal(f.elements['#project-library'].scrollCalls,undefined);assert.equal(f.elements['#project-search'].focused,undefined);assert.equal(f.elements['#project-focus'].focused,undefined);});
-test('focus-only shared URLs reveal and position the library',()=>{const f=fixture('https://example.test/DustinPortfolio/?focus=testing',null,false,realLibrary);assert.equal(f.shown().length,2);assert.equal(f.elements['#project-library'].open,true);assert.equal(f.elements['#project-focus'].value,'testing');assert.equal(f.context.location.hash,'#project-library');assert.equal(f.elements['#project-library'].scrollCalls,1);});
+test('focus and employer categories intersect',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('analysis');assert.equal(f.shown().length,8);f.click('Academic');assert.equal(f.shown().length,7);assert.ok(f.shown().every(x=>!x.includes('Gating System')));});
+test('focus and exact keyword search combine without moving focus',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('analysis');f.search('MATLAB');assert.equal(f.shown().length,5);assert.equal(f.context.location.searchParams.get('focus'),'analysis');assert.equal(f.elements['#project-library'].scrollCalls,undefined);assert.equal(f.elements['#project-search'].focused,undefined);assert.equal(f.elements['#project-focus'].focused,undefined);});
+test('focus-only shared URLs reveal and position the library',()=>{const f=fixture('https://example.test/DustinPortfolio/?focus=testing',null,false,realLibrary);assert.equal(f.shown().length,3);assert.equal(f.elements['#project-library'].open,true);assert.equal(f.elements['#project-focus'].value,'testing');assert.equal(f.context.location.hash,'#project-library');assert.equal(f.elements['#project-library'].scrollCalls,1);});
 test('explicit section links keep their destination with focus filters',()=>{const f=fixture('https://example.test/DustinPortfolio/?focus=testing#research',null,false,realLibrary);assert.equal(f.context.location.hash,'#research');assert.equal(f.elements['#project-library'].scrollCalls,undefined);});
-test('Back restores the focus control and corresponding cards',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('analysis');f.context.location=new URL('https://example.test/DustinPortfolio/?focus=design#project-library');f.events.popstate();assert.equal(f.elements['#project-focus'].value,'design');assert.equal(f.shown().length,7);});
-test('clear filters resets focus, category, keyword and the URL',()=>{const f=fixture('https://example.test/DustinPortfolio/?focus=testing&category=Academic&q=PA6#project-library',null,false,realLibrary);assert.equal(f.shown().length,1);f.elements['#project-reset'].events.click();assert.equal(f.shown().length,14);assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.context.location.search,'');assert.equal(f.elements['#project-search'].focused,true);});
+test('Back restores the focus control and corresponding cards',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('analysis');f.context.location=new URL('https://example.test/DustinPortfolio/?focus=design#project-library');f.events.popstate();assert.equal(f.elements['#project-focus'].value,'design');assert.equal(f.shown().length,8);});
+test('clear filters resets focus, category, keyword and the URL',()=>{const f=fixture('https://example.test/DustinPortfolio/?focus=testing&category=Academic&q=PA6#project-library',null,false,realLibrary);assert.equal(f.shown().length,1);f.elements['#project-reset'].events.click();assert.equal(f.shown().length,17);assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.context.location.search,'');assert.equal(f.elements['#project-search'].focused,true);});
 test('widening an empty keyword search clears both focus and employer restrictions',()=>{const f=fixture(undefined,null,false,realLibrary);f.focus('testing');f.search('TPU');assert.equal(f.shown().length,0);assert.match(f.elements['#project-empty-message'].textContent,/Testing & Inspection/);assert.equal(f.elements['#project-expand-search'].hidden,false);f.elements['#project-expand-search'].events.click();assert.equal(f.shown().length,1);assert.equal(f.elements['#project-search'].value,'TPU');assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.context.location.searchParams.has('focus'),false);});
 test('case return links retain the engineering-focus filter',()=>{const links=caseReturnFixture({category:'All',focus:'analysis',query:''});for(const href of links){const url=new URL(href,'https://example.test/projects/case.html');assert.equal(url.searchParams.get('focus'),'analysis');assert.equal(url.hash,'#project-library');}});
 test('focus-only selections retain Next Result order',()=>{const f=caseNavigationFixture({...selectedBoeing,category:'All',focus:'additive'});assert.equal(f.next.attrs.href,'ergonomic-tools.html');assert.equal(f.next.attrs['aria-label'],'Next Matching Project: Ergonomic Attachments');});
-test('unknown focus values cannot create a stale filter or contextual next link',()=>{const f=fixture('https://example.test/DustinPortfolio/?focus=unknown',null,false,realLibrary);assert.equal(f.shown().length,14);assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.context.location.searchParams.has('focus'),false);const c=caseNavigationFixture({...selectedBoeing,category:'All',focus:'unknown'});assert.equal(c.next.attrs['aria-label'],'Next Project: Other Project');});
+test('unknown focus values cannot create a stale filter or contextual next link',()=>{const f=fixture('https://example.test/DustinPortfolio/?focus=unknown',null,false,realLibrary);assert.equal(f.shown().length,17);assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.context.location.searchParams.has('focus'),false);const c=caseNavigationFixture({...selectedBoeing,category:'All',focus:'unknown'});assert.equal(c.next.attrs['aria-label'],'Next Project: Other Project');});
 test('every published card has valid, nonduplicated engineering-focus memberships',()=>{const allowed=new Set(['additive','design','analysis','testing','software']);for(const card of realLibrary.cards){const values=card.dataset.focus.split(/\s+/);assert.ok(values.length>0);assert.equal(new Set(values).size,values.length);assert.ok(values.every(x=>allowed.has(x)));}});
 
 
 
 test('no-match recovery clears every restriction and returns focus to search',()=>{const f=fixture('https://example.test/DustinPortfolio/?category=PCC&focus=testing&q=unmatched&v=release#project-library');assert.equal(f.elements['#project-show-all'].hidden,false);assert.equal(f.elements['#project-expand-search'].hidden,true);f.elements['#project-show-all'].events.click();assert.equal(f.shown().length,4);assert.equal(f.elements['#project-search'].value,'');assert.equal(f.elements['#project-focus'].value,'All');assert.equal(f.elements['#project-search'].focused,true);assert.equal(f.context.location.search,'?v=release');assert.equal(f.context.location.hash,'#project-library');assert.equal(f.elements['#project-show-all'].hidden,true);assert.equal(f.stored().matches,undefined);});
 test('empty-state recovery offers one action and retains useful keyword widening',()=>{const f=fixture();assert.equal(f.elements['#project-show-all'].hidden,true);f.click('PCC');f.search('FEA');assert.equal(f.elements['#project-show-all'].hidden,true);assert.equal(f.elements['#project-expand-search'].hidden,false);f.search('unmatched');assert.equal(f.elements['#project-show-all'].hidden,false);assert.equal(f.elements['#project-expand-search'].hidden,true);});
-test('empty category-and-focus intersection can recover without a keyword',()=>{const f=fixture('https://example.test/DustinPortfolio/?category=NASA&focus=testing#project-library',null,false,realLibrary);assert.equal(f.shown().length,0);assert.equal(f.elements['#project-show-all'].hidden,false);f.elements['#project-show-all'].events.click();assert.equal(f.shown().length,14);});
+test('empty category-and-focus intersection can recover without a keyword',()=>{const f=fixture('https://example.test/DustinPortfolio/?category=NASA&focus=testing#project-library',null,false,realLibrary);assert.equal(f.shown().length,0);assert.equal(f.elements['#project-show-all'].hidden,false);f.elements['#project-show-all'].events.click();assert.equal(f.shown().length,17);});
 console.log(`${cases} portfolio regression tests passed.`);
 
 test('Selected Work keeps all cases, leading with the major internships below the Michigan feature',()=>{
   const rail=archive.match(/id="selected-projects"[^>]*>([\s\S]*?)<\/section>/)[1];
   const gallery=[...rail.matchAll(/href="(projects\/[^"]+\.html)"/g)].map(m=>m[1]);
-  assert.equal(gallery.length,14);
-  assert.equal(new Set(gallery).size,14);
+  assert.equal(gallery.length,17);
+  assert.equal(new Set(gallery).size,17);
   assert.deepEqual(gallery.slice(0,4),['projects/waam-thermal-planning.html','projects/nasa-manufacturing.html','projects/protective-covers.html','projects/gating-optimization.html']);
   assert.deepEqual([...gallery].sort(),realLibrary.cards.map(card=>card.href).sort());
   assert.match(archive,/id="selected-projects" role="region" aria-label="Scrollable project gallery" tabindex="0"/);
@@ -499,18 +501,18 @@ test('rapid gallery moves announce only the final card range',()=>{
   assert.equal(f.status.textContent,'Projects 3 to 4 of 4');
 });
 
-test('Michigan abbreviations find both Michigan projects',()=>{
+test('Michigan abbreviations find all Michigan projects',()=>{
   for(const query of ['U-M','U of M','UMich']){
     const f=fixture(undefined,null,false,realLibrary);
     f.search(query);
-    assert.deepEqual(f.shown().length,2,query);
-    assert.ok(f.shown().every(x=>/Thermal-Aware|AI in Engineering Research/.test(x)),query);
+    assert.deepEqual(f.shown().length,5,query);
+    assert.ok(f.shown().every(x=>/Thermal-Aware|AI in Engineering Research|Point Cloud Classification|Thermal-Fluid|Product Discovery/.test(x)),query);
   }
 });
 test('punctuation-only input does not persist a meaningless filter',()=>{
   const f=fixture(undefined,null,false,realLibrary);
   f.search('!!!');
-  assert.equal(f.shown().length,14);
+  assert.equal(f.shown().length,17);
   assert.equal(f.context.location.searchParams.has('q'),false);
   assert.equal(f.stored().query,'');
 });

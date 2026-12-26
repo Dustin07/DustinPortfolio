@@ -18,6 +18,9 @@ const pairs={
   'aircraft-aerodynamics':['rocket-propulsion','carabiner-fea'],
   'gating-optimization':['legacy-reverse-engineering','die-design'],
   'die-design':['gating-optimization','cnc-putter'],
+  'point-cloud-quality-inspection':['legacy-reverse-engineering','nasa-manufacturing'],
+  'transport-phenomena-modeling':['waam-thermal-planning','carabiner-fea'],
+  'gym-onboarding-product-discovery':['protective-covers','nasa-documentation-assistant'],
 };
 const home=fs.readFileSync(path.join(root,'work.html'),'utf8');
 const library=new Map([...home.matchAll(/<article class="project-card"[^>]*>([\s\S]*?)<\/article>/g)].map(([,card])=>{

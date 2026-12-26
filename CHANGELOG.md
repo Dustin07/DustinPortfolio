@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-26 — Add Fall 2026 Michigan coursework
+
+- Added ME 599 point-cloud quality inspection, ME 580 thermal-fluid modeling and ENTR 570 product discovery case studies. Separate team outcomes from individual contributions and distinguish course simulations, held-out dataset results and product concepts from industrial or physical validation.
+- Linked the three cases from the searchable archive, gallery, Experience timeline and public text index. Existing palette, design, home page, images, original documents and previous case content remain unchanged. Updated the previous last case's next-project link to preserve archive order.
+- Added related-work pairs, sitemap entries and checks for updated search results and case counts. Verify CI and the live pages separately.
+
 ## 2026-12-26 — Clarify the legacy tooling evidence
 
 - Corrected the PCC legacy reconstruction case to name PolyWorks for scan-to-CAD comparison, and removed the Geomagic Design X tag from this project only. Clarified the difference between drawing reviews and full model reconstruction, and their existing drawing-update and tooling use. Removed the unsupported claim of no manufacturing disruption.

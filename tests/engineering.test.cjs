@@ -107,7 +107,7 @@ test('every project has its own reflection reachable from its contents',()=>{
 });
 
 test('every case offers a valid, specifically labeled project highlight shortcut',()=>{
-  const targets={'nasa-documentation-assistant':['assistant-approach','Explore the Approach'],'protective-covers':['section-4','View Outcome'],'rocket-structures':['section-5','View Results'],'legacy-reverse-engineering':['section-3','View Impact'],'ergonomic-tools':['section-4','View Outcome'],'carabiner-fea':['section-4','View Results'],'cnc-putter':['section-4','View Machining Plan'],'rocket-propulsion':['section-8','View Key Results'],'aircraft-aerodynamics':['section-2','View My Contribution'],'gating-optimization':['section-3','View Deliverables'],'die-design':['section-3','View Deliverables']};
+  const targets={'nasa-documentation-assistant':['assistant-approach','Explore the Approach'],'protective-covers':['section-4','View Outcome'],'rocket-structures':['section-5','View Results'],'legacy-reverse-engineering':['section-3','View Impact'],'ergonomic-tools':['section-4','View Outcome'],'carabiner-fea':['section-4','View Results'],'cnc-putter':['section-4','View Machining Plan'],'rocket-propulsion':['section-8','View Key Results'],'aircraft-aerodynamics':['section-2','View My Contribution'],'gating-optimization':['section-3','View Deliverables'],'die-design':['section-3','View Deliverables'],'point-cloud-quality-inspection':['section-3','View Results'],'transport-phenomena-modeling':['section-3','View Results'],'gym-onboarding-product-discovery':['section-3','View Outcome']};
   assert.equal(Object.keys(targets).length,cards.length-3);
   for(const name of ['waam-thermal-planning','nasa-manufacturing']){
     const html=read('projects/'+name+'.html');
@@ -274,3 +274,6 @@ test('the NASA case and archive identify Jetson Thor and distinguish its referen
   assert.match(nasa,/creativecommons\.org\/licenses\/by-sa\/4\.0/);
   assert.match(archive,/NVIDIA Jetson Thor · Holoscan · Operator LEDs/);
 });
+
+// Coursework comparison is a small team dataset, not a production claim.
+test('graduate inspection comparison uses consistent held-out denominators and caveats',()=>{const h=read('projects/point-cloud-quality-inspection.html');const data=rows(h);assert.equal(data.length,5);for(const row of data){const correct=Number(row[1].split('/')[0]);near(correct/30*100,Number(row[2].replace('%','')),.01);}assert.match(h,/does not establish production accuracy/);assert.match(h,/team reviewed the work/);});
