@@ -132,6 +132,7 @@ test('project and home navigation use one set of labels and a clear return',()=>
     const html=read(file);
     const nav=html.match(/<nav class="shell nav"[^>]*>[\s\S]*?<\/nav>/)[0];
     assert.deepEqual([...nav.matchAll(/((?:work|experience|contact)\.html)"(?: aria-current="page")?>([^<]+)<\/a>/g)].map(match=>match[2]),['Projects','Experience','Contact'],file);
+    assert.match(nav,/href="(?:\.\.\/)?index\.html#research">Research<\/a>|href="#research">Research<\/a>/,file);
     assert.doesNotMatch(nav,/#about">/);
     assert.match(nav,/<a class="brand" href="[^"]+">Dustin Leung<\/a>/);
     assert.doesNotMatch(nav,/<b>DL<\/b>/);

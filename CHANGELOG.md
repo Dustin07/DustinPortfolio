@@ -24,6 +24,14 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-26 — Make the project index easier to reach
+
+- Made the project-index jump visible next to the gallery heading, with keyboard focus and narrow-screen wrapping.
+- Removed the fixed description height in archive cards, keeping headings aligned without unnecessary blank space.
+- Restored the Research navigation link on every project case and outside-engineering page. Kept navigation labels consistent across the portfolio.
+- Clarified Dustin’s graduate research role and first-principles approach, and added the decision to separate thermal calculations, deposition and optimization in the WAAM case. No new experimental result is claimed.
+- Updated navigation and archive regression assertions and stylesheet cache keys.
+
 ## 2026-12-26 — Add technical depth to the coursework cases
 
 - Expanded ME 599 with data preparation, the shared split, training-only feature selection, the selected physical features, PointNet++ model complexity, and a specific borderline defect limitation. Expanded ME 580 with CFD comparison methods, observed transport trends and limitations, plus thermal modeling in MATLAB. Expanded ENTR 570 with customer-discovery reasoning, the paper prototype and planned validation.

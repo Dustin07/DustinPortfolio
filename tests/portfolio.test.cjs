@@ -192,7 +192,7 @@ test('the front page features NASA and Boeing and links the dedicated archive an
   assert.match(home,/href="experience.html">Experience/);
   const feature=home.match(/<section class="shell front-selected"[\s\S]*?<\/section>/)[0];
   assert.deepEqual([...feature.matchAll(/href="(projects\/[^"]+)"/g)].map(m=>m[1]),['projects/nasa-manufacturing.html','projects/protective-covers.html']);
-  assert.match(archive,/class="work-skip sr-only" href="#project-grid"/);
+  assert.match(archive,/class="work-skip" href="#project-grid"/);
   assert.match(archive,/<span class="sr-only" role="status" data-work-status>/);
 });
 test('the dedicated experience page shows the timeline without a disclosure',()=>{
@@ -530,7 +530,8 @@ for(const [name,html] of [['Projects',archive],['Experience and education',exper
 test('archive controls precede the gallery, with a skip to the non-gallery list',()=>{
   assert.ok(archive.indexOf('id="project-search"')<archive.indexOf('id="selected-projects"'));
   assert.ok(archive.indexOf('aria-label="Filter Projects by Affiliation"')<archive.indexOf('id="selected-projects"'));
-  assert.match(archive,/<a class="work-skip sr-only" href="#project-grid">/);
+  assert.match(archive,/<a class="work-skip" href="#project-grid">Browse project index/);
+  assert.doesNotMatch(archive,/class="work-skip sr-only"/);
   assert.match(archive,/<title id="archive-nasa-pipeline">.*Jetson Thor inference.*operator LEDs/);
 });
 test('the homepage offers the original PDF next to the portrait',()=>{

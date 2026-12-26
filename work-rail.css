@@ -1,7 +1,9 @@
 /* Selected Work uses native overflow; touch, keyboard and no-JS scanning still work. */
 .portfolio-home .work-rail-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:1rem}
 .portfolio-home .work-rail-heading h2{margin:0;min-width:0}
-.work-skip.sr-only:focus{position:static;display:inline-flex;align-items:center;width:auto;height:auto;min-height:44px;margin:0 0 .4rem;padding:0 .45rem;overflow:visible;clip-path:none;white-space:normal}
+.portfolio-archive .work-rail-label{display:flex;align-items:center;flex-wrap:wrap;gap:0 .85rem;min-width:0}
+.portfolio-archive .work-skip{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--muted);font-size:.85rem;text-decoration:underline;text-underline-offset:.2em}
+.portfolio-archive .work-skip:hover,.portfolio-archive .work-skip:focus-visible{color:var(--ink)}
 .portfolio-home #more-work{scroll-margin-top:var(--header-offset,5rem)}
 .work-rail-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .work-rail-position{color:#465769;font-size:.79rem;min-width:4.7rem;text-align:right;font-variant-numeric:tabular-nums}
@@ -35,6 +37,7 @@
 }
 @media(max-width:520px){
  .portfolio-home .work-rail-heading{gap:6px}
+ .portfolio-archive .work-rail-heading{flex-wrap:wrap}
  .portfolio-home .work-rail-heading h2{font-size:clamp(1.16rem,5vw,1.4rem);line-height:1.2}
  .work-rail-tools{gap:2px}
  .work-rail-position{font-size:.75rem;white-space:nowrap}
@@ -347,6 +350,7 @@
  }
  .portfolio-archive #project-grid .project-card p {
   margin-block:0;
+  min-height:0;
   max-inline-size:58ch;
   line-height:1.5;
  }
