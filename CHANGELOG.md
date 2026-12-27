@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-27 — Add quiet depth around engineering imagery
+
+- Added ambient-occlusion-inspired contact and ambient shadows around the documentary hero photograph, selected archive photographic/CAD mounts and relevant case-study reference images. The effect is CSS presentation only, not a new 3D render or simulated geometry lighting.
+- Original source pixels, chart colors, captions, data, controls, signature, page structure and static neutral palette remain unchanged. Narrow widths use a smaller shadow; print and forced colors omit it.
+- Updated `palette.css` and refreshed content-hash links across all 23 pages. Local link, asset versions, project navigation, contrast, figure-viewer, engineering-data, related-work and PDF-integrity checks passed. Cloud local browser preview was unavailable; verify CI and deployed visual behavior separately.
+
 ## 2026-12-26 — Give the portfolio an editorial rhythm
 
 - Kept the signature and aluminum/graphite palette, with a lighter full-width selected-work band and asymmetric typography/layout, reusing verified short project evidence labels. The documentary photo remains the visual center of the homepage.
