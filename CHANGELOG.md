@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-27 — Restore original visual evidence to graduate coursework cases
+
+- Added five Dustin-reviewed, source-captioned WebP crops from the original ME 599, ME 580, and ENTR 570 coursework reports. The quality inspection case shows flange conditions and feature extraction; the transport case shows CFD outlet profiles and transient temperature fields; the product discovery case shows the proposed GuideMe ecosystem.
+- Preserved team attribution, numerical-versus-physical validation boundaries, and the separate temperature color scales. Only the five reviewed image crops were selected for this public update; full reports, private source bank, and other figures remain private.
+- Changed three project HTML pages, five image assets, and this record. Local site links/metadata, portfolio, engineering, related-work, figure viewer and asset-version checks passed. Production deployment and live inspection remain a separate gate.
+
 ## 2026-12-27 — Add quiet depth around engineering imagery
 
 - Added ambient-occlusion-inspired contact and ambient shadows around the documentary hero photograph, selected archive photographic/CAD mounts and relevant case-study reference images. The effect is CSS presentation only, not a new 3D render or simulated geometry lighting.
