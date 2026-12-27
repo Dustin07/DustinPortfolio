@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-27 — Align portfolio rhythm and visual evidence
+
+- Applied Avery's desktop design review: tightened the hero spacing and widened its copy, restored a balanced portrait and three natural affiliation lines, and brought the selected-work section closer to the introduction without changing the lab photograph or links.
+- Changed the desktop archive rail to two complete projects rather than a clipped third title; mobile peeking and existing navigation remain unchanged. Tightened the five coursework image caption spacings, preserved unobscured original figures, and kept selection-label widths stable with a restrained pointer-hover transition that honors motion preferences.
+- Files: index.html, work-rail.css, palette.css, mechanically refreshed asset versions across 23 pages, and this record. All 15 local JavaScript suites, 12 asset tests and site integrity checks passed. Production deployment and actual viewport inspection remain separate gates.
+
 ## 2026-12-27 — Make coursework evidence easier to read and explore
 
 - Clarified the problem statements for each graduate coursework case and shortened caption source references while preserving group-work and simulation/proposal boundaries.

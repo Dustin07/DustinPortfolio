@@ -167,3 +167,15 @@
   .figure-inspection .figure-choices {display: none}
   .figure-inspection .figure-reading p:nth-child(n) {display: block; color: black}
 }
+
+/* Let coursework captions sit closer to the original evidence. */
+@media screen {
+ .case-shell .engineering-figure:has(img:is([src*="/me599-"],[src*="/me580-"],[src*="/entr570-"])) {border-radius:3px}
+ .case-shell .engineering-figure:has(img:is([src*="/me599-"],[src*="/me580-"],[src*="/entr570-"])) .figure-zoom-cue {margin:6px 14px 0 auto;border-radius:4px}
+ .case-shell .engineering-figure:has(img:is([src*="/me599-"],[src*="/me580-"],[src*="/entr570-"])) figcaption {padding:10px 16px 16px;font-size:.875rem;line-height:1.5}
+ .figure-choices label,.figure-choices label:has(input:checked) {font-weight:600}
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ html:not(.motion-disabled) .figure-choices label {transition:background-color 160ms ease,border-color 160ms ease}
+ html:not(.motion-disabled) .figure-choices label:not(:has(input:checked)):hover {background:#eef0f1;border-color:#89969c}
+}

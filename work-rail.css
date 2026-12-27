@@ -482,3 +482,17 @@
 @media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
  html:not(.motion-disabled) .portfolio-archive .portfolio-feature-link:hover .portfolio-feature-waam img{transform:scale(1.025)}
 }
+
+/* Desktop composition: full project titles, compact hero, unbroken affiliation. */
+@media screen and (min-width:1080px) and (forced-colors:none) {
+ .portfolio-front .cell-hero {padding-block:clamp(40px,4vw,58px);row-gap:clamp(28px,2.6vw,38px)}
+ .portfolio-front .cell-hero-lead {letter-spacing:-.045em;line-height:1.045}
+ .portfolio-front .cell-hero-description {max-width:34ch;line-height:1.55;text-wrap:pretty}
+ .portfolio-front .cell-hero-portrait {width:clamp(116px,9.5vw,132px)}
+ .portfolio-front .cell-hero-byline {gap:20px}
+ .portfolio-front .front-selected {padding-block:clamp(36px,3.5vw,52px)}
+}
+@media screen and (min-width:900px) {
+ .portfolio-archive .portfolio-selected-grid {--work-gap:clamp(24px,2.5vw,36px)}
+ .portfolio-archive .portfolio-selected-grid>* {flex-basis:calc((100% - var(--work-gap))/2)}
+}
