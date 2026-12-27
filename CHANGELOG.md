@@ -24,6 +24,13 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-27 — Put engineering evidence earlier in the viewing experience
+
+- Based on Avery's six-practitioner benchmark, linked the homepage research lead directly to the existing, matched five-layer modeled comparison, keeping the 4.7% mean plate temperature spread reduction with the 64-second simulated-time cost and physical-validation caveat. Replaced the homepage NASA tools list with the documented separation of camera acquisition and inference.
+- Added three already-published coursework visuals to the gallery with intact aspect ratios and concise team/model/concept context. No new assets, private reports, or third-party reference images were added. Kept all 17 destinations and gallery behavior.
+- Unified the WAAM comparison into one editorial composition, toned down the illustrative heading, and paired the existing public Michigan cell photo with the representative CAD illustration, preserving exact chart values, uncertainty, and source qualifications.
+- Files: homepage, gallery, WAAM case, work-rail.css, case-evidence.css, six mechanically versioned pages, engineering regression checks, and this record. All 15 JavaScript suites, 12 asset tests, 23-page/773-reference/36-image checks, and related-work verification passed. Live desktop and production deployment still to verify.
+
 ## 2026-12-27 — Align portfolio rhythm and visual evidence
 
 - Applied Avery's desktop design review: tightened the hero spacing and widened its copy, restored a balanced portrait and three natural affiliation lines, and brought the selected-work section closer to the introduction without changing the lab photograph or links.

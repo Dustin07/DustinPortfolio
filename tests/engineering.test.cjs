@@ -67,7 +67,8 @@ test('Michigan research is the single homepage lead and first archive entry',()=
 test('the homepage leads with the WAAM cell, preserves the portrait and links the NASA case',()=>{
   const hero=home.match(/<section class="cell-hero"[\s\S]*?<\/section>/)[0];
   assert.match(hero,/Robotic metal printing/);
-  assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html">Explore weld sequencing /);
+  assert.match(hero,/class="cell-hero-primary" href="projects\/waam-thermal-planning\.html#comparison-readout">Compare weld sequences /);
+  assert.match(hero,/five-layer simulation[\s\S]*4\.7%[\s\S]*64 additional seconds[\s\S]*Physical validation is pending/);
   assert.match(hero,/dustin-leung-headshot\.jpg/);
   assert.match(hero,/waam-cell-in-operation\.webp/);
   assert.match(hero,/<figcaption>The Michigan WAAM cell in operation<\/figcaption>/);
@@ -281,3 +282,11 @@ test('graduate inspection comparison uses consistent held-out denominators and c
 
 // Preserve the evidence boundaries and substantive coursework methods.
 test('course case details preserve scope and numerical evidence',()=>{const q=read('projects/point-cloud-quality-inspection.html');assert.match(q,/60 training parts and 30 held-out test parts/);assert.match(q,/2,048 points/);assert.match(q,/Maximum hole clearance/);assert.match(q,/Maximum bump height/);assert.match(q,/held-out comparison also informed selection/);assert.match(q,/not an end-to-end inspection time/);const t=read('projects/transport-phenomena-modeling.html');assert.match(t,/0\.6, 1\.0 and 3\.0/);assert.match(t,/not experimentally validated predictions/);const g=read('projects/gym-onboarding-product-discovery.html');assert.match(g,/paper workout path covering three machines/);assert.match(g,/future digital features, not part of the paper prototype/);assert.match(g,/did not demonstrate a retention improvement/);});
+
+test('coursework gallery uses the reviewed engineering visuals and retains evidence context',()=>{
+  for (const asset of ['me599-flange-conditions.webp','me580-transient-model.webp','entr570-guideme-ecosystem.webp']) assert.match(archive,new RegExp('images/'+asset.replace('.','\\.')));
+  assert.match(archive,/Three flange conditions · Team study · 30 test parts/);
+  assert.match(archive,/Separate temperature scales/);
+  assert.match(archive,/GuideMe · Proposed team concept/);
+  assert.match(read('projects/waam-thermal-planning.html'),/waam-cell-evidence-pair[\s\S]*waam-cell-in-operation\.webp[\s\S]*waam-cell-illustration\.webp/);
+});

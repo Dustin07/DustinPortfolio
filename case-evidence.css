@@ -81,3 +81,22 @@
  .case-disclosure-icon::after {transform:rotate(90deg)}
  .waam-examples[open]>summary .case-disclosure-icon::after {visibility:hidden}
 }
+
+/* Treat the matched WAAM result as one composition; the sketch is supporting evidence. */
+@media screen and (forced-colors:none) {
+ .case-shell .waam-proof {border-block:1px solid var(--case-rule);margin-bottom:clamp(1.5rem,3vw,2.75rem);padding-block:clamp(.9rem,2vw,1.5rem)}
+ .case-shell .waam-proof>.lead-evidence {border:0;padding:0;margin:0}
+ .case-shell .waam-proof>figure.lead-evidence h2 {font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.25;font-weight:600;margin:.25rem 0 1rem}
+ .case-shell .waam-proof .waam-results figure {border-top:1px solid var(--case-rule)}
+ .case-shell .waam-proof .waam-result-row b {font-variant-numeric:tabular-nums}
+}
+@media screen and (min-width:1001px) and (forced-colors:none) {
+ .case-shell .waam-proof>figure.lead-evidence {border-left:1px solid var(--case-rule);padding-left:clamp(1rem,2.2vw,1.8rem)}
+}
+@media screen and (max-width:1000px) and (forced-colors:none) {
+ .case-shell .waam-proof>figure.lead-evidence {border-top:1px solid var(--case-rule);padding-top:1rem}
+}
+@media screen and (min-width:1080px) {
+ .waam-cell-evidence-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+ .waam-cell-evidence-pair .engineering-figure img {max-height:none;object-fit:contain}
+}

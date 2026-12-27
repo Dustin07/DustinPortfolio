@@ -496,3 +496,9 @@
  .portfolio-archive .portfolio-selected-grid {--work-gap:clamp(24px,2.5vw,36px)}
  .portfolio-archive .portfolio-selected-grid>* {flex-basis:calc((100% - var(--work-gap))/2)}
 }
+
+/* Preserve the full engineering artifact in coursework previews. */
+@media screen {
+ .portfolio-archive .work-image-coursework {background:var(--site-paper,#f2f2f2)}
+ .portfolio-archive .work-image-coursework img {object-fit:contain}
+}
