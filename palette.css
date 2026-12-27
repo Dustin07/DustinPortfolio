@@ -136,3 +136,34 @@
   }
  }
 }
+
+/* Coursework evidence: native radio comparison, no animation or script. */
+.figure-inspection {
+  margin: -14px 0 30px; padding: 14px 16px 16px;
+  border: 1px solid #c9cdd0; border-radius: 6px; min-inline-size: 0;
+  background: #f8f9fa; color: #292d30;
+}
+.figure-inspection legend {font-size: .82rem; font-weight: 650; padding: 0 6px}
+.figure-choices {display: flex; flex-wrap: wrap; gap: 8px}
+.figure-choices label {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 12px; min-height: 44px; border: 1px solid #c8ced1;
+  border-radius: 5px; cursor: pointer; font-size: .86rem; line-height: 1.3;
+}
+.figure-choices input {accent-color: #344c56; margin: 0}
+.figure-choices label:has(input:checked) {border-color: #344c56; background: #e2e9eb; font-weight: 650}
+.figure-choices label:focus-within {outline: 2px solid #344c56; outline-offset: 2px}
+.figure-reading p {margin: 14px 0 0; color: #292d30; font-size: .9rem; line-height: 1.45}
+.figure-reading strong {display: block; font-size: clamp(1.2rem,2.6vw,1.6rem); font-variant-numeric: tabular-nums}
+.figure-reading span {display: block; margin-top: 3px}
+@supports selector(:has(*)) {
+  .figure-inspection .figure-reading p {display: none}
+  .figure-inspection:has(.figure-choices label:nth-child(1) input:checked) .figure-reading p:nth-child(1),
+  .figure-inspection:has(.figure-choices label:nth-child(2) input:checked) .figure-reading p:nth-child(2),
+  .figure-inspection:has(.figure-choices label:nth-child(3) input:checked) .figure-reading p:nth-child(3) {display: block}
+}
+@media print {
+  .figure-inspection {background: white; break-inside: avoid; color: black}
+  .figure-inspection .figure-choices {display: none}
+  .figure-inspection .figure-reading p:nth-child(n) {display: block; color: black}
+}

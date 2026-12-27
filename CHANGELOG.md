@@ -24,6 +24,12 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-27 — Make coursework evidence easier to read and explore
+
+- Clarified the problem statements for each graduate coursework case and shortened caption source references while preserving group-work and simulation/proposal boundaries.
+- Added native, keyboard-accessible figure comparisons for the ME 599 clearance/bump training examples and the ME 580 inlet-velocity profiles, using values already shown in the approved plots. The original images and click-to-enlarge viewer are unchanged; no JavaScript or tracking added. Printed and older-browser fallback shows all values.
+- Files: three coursework cases, palette.css, mechanically refreshed asset hashes across 23 pages, and this record. Local portfolio, stylesheet, engineering, figure viewer, related-work, links/metadata and asset checks passed. Live behavior still needs verification after deployment.
+
 ## 2026-12-27 — Restore original visual evidence to graduate coursework cases
 
 - Added five Dustin-reviewed, source-captioned WebP crops from the original ME 599, ME 580, and ENTR 570 coursework reports. The quality inspection case shows flange conditions and feature extraction; the transport case shows CFD outlet profiles and transient temperature fields; the product discovery case shows the proposed GuideMe ecosystem.
