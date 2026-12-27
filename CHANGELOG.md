@@ -24,6 +24,11 @@ Current user instructions take precedence. A new request can deliberately replac
 - Keep employer descriptions within the existing public material or explicit user-supplied sharing authority.
 - Do not publish temporary localhost verification fixtures or private progress records into the site.
 
+## 2026-12-27 — Resolve a capstone report wording inconsistency
+
+- Removed the disputed annealing setpoint from the case study because the original report's planned procedure and reported implementation disagree. Retained the documented duration groups, baseline, measured results, print settings and original PDF.
+- Files: `projects/rocket-structures.html` and this record. All 16 local JavaScript test suites, 12 asset tests, site checks, related-work links and asset versions passed. Production CI and live verification remain separate gates.
+
 ## 2026-12-27 — Put engineering evidence earlier in the viewing experience
 
 - Based on Avery's six-practitioner benchmark, linked the homepage research lead directly to the existing, matched five-layer modeled comparison, keeping the 4.7% mean plate temperature spread reduction with the 64-second simulated-time cost and physical-validation caveat. Replaced the homepage NASA tools list with the documented separation of camera acquisition and inference.
